@@ -1,0 +1,43 @@
+{
+  "title": "Contact page",
+  "sections": [
+    {
+      "id": "content",
+      "type": "page_content",
+      "props": {
+        "page": "current",
+        "width": "wide"
+      }
+    },
+    {
+      "id": "contact",
+      "type": "contact_details",
+      "props": {
+        "eyebrow": "",
+        "heading": "Visit or write",
+        "intro": "",
+        "address": "",
+        "hours": ""
+      }
+    },
+    {
+      "id": "commission",
+      "type": "commission_request",
+      "hidden": true,
+      "props": {
+        "eyebrow": "Commissions",
+        "heading": "Commission a work",
+        "text": "Tell us about the piece you have in mind: what it shows, how big it should be and where it will live.",
+        "availability": "",
+        "price_note": "",
+        "steps": [],
+        "button_label": "Request a commission",
+        "subject": "Commission request",
+        "questions": "What would you like made?\nSize:\nWhere will it live?\nBudget:\nWhen would you like it?",
+        "link_href": "",
+        "deposit_heading": "Place a deposit",
+        "tone": "muted"
+      }
+    }
+  ]
+}

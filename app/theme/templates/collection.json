@@ -1,0 +1,42 @@
+{
+  "title": "Collection",
+  "sections": [
+    {
+      "id": "intro",
+      "type": "collection_intro",
+      "props": {
+        "collection": "current",
+        "show_count": "hide",
+        "show_children": "show",
+        "image": "hide",
+        "heading": ""
+      }
+    },
+    {
+      "id": "works",
+      "type": "gallery_grid",
+      "props": {
+        "eyebrow": "",
+        "heading": "",
+        "link_label": "",
+        "link_href": "/products",
+        "layout": "wall",
+        "columns": "3",
+        "phone_columns": "2",
+        "frame": "portrait",
+        "mat": "none",
+        "show_price": "show",
+        "show_count": "show",
+        "show_sort": "show",
+        "show_filters": "show",
+        "search_box": "hide",
+        "tone": "page",
+        "products": {
+          "from": "collection",
+          "collection": "current",
+          "limit": 24
+        }
+      }
+    }
+  ]
+}

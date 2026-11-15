@@ -1,0 +1,64 @@
+{
+  "title": "Artist page",
+  "sections": [
+    {
+      "id": "profile",
+      "type": "artist_profile",
+      "props": {
+        "collection": "current",
+        "eyebrow": "",
+        "portrait": "show",
+        "show_count": "show",
+        "parts": "first_open",
+        "link_label": "",
+        "link_href": "",
+        "tone": "page"
+      }
+    },
+    {
+      "id": "works",
+      "type": "gallery_grid",
+      "props": {
+        "eyebrow": "",
+        "heading": "Works",
+        "link_label": "",
+        "link_href": "/products",
+        "layout": "wall",
+        "columns": "3",
+        "phone_columns": "2",
+        "frame": "portrait",
+        "mat": "none",
+        "show_price": "show",
+        "show_count": "hide",
+        "show_sort": "show",
+        "show_filters": "hide",
+        "search_box": "hide",
+        "tone": "page",
+        "products": {
+          "from": "collection",
+          "collection": "current",
+          "limit": 24
+        }
+      }
+    },
+    {
+      "id": "commission",
+      "type": "commission_request",
+      "hidden": true,
+      "props": {
+        "eyebrow": "Commissions",
+        "heading": "Commission a work",
+        "text": "Tell us about the piece you have in mind: what it shows, how big it should be and where it will live.",
+        "availability": "",
+        "price_note": "",
+        "steps": [],
+        "button_label": "Request a commission",
+        "subject": "Commission request",
+        "questions": "What would you like made?\nSize:\nWhere will it live?\nBudget:\nWhen would you like it?",
+        "link_href": "",
+        "deposit_heading": "Place a deposit",
+        "tone": "muted"
+      }
+    }
+  ]
+}

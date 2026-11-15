@@ -1,0 +1,2437 @@
+{
+  "format": 1,
+  "theme": "theme-art",
+  "store": {
+    "name": "Wrackline Editions",
+    "tagline": "Paintings, prints and pots from the shoreline",
+    "currency": "USD",
+    "locale": "en-US",
+    "email": "studio@wrackline.example",
+    "phone": "(978) 555-0193",
+    "address": {
+      "address1": "41 Ropewalk Lane",
+      "city": "Merrow Point",
+      "state": "MA",
+      "zip": "01968",
+      "country": "US"
+    },
+    "ship_to": [
+      "US",
+      "CA",
+      "GB"
+    ],
+    "shipping": {
+      "name": "Standard shipping",
+      "price": 12,
+      "free_over": 150
+    },
+    "voice": "Quiet, exact and warm, like a good wall label: plain words, real materials and places, and how the work was made. No hype, no 'drops', no exclamation marks.",
+    "policies": {
+      "refund": "If a work isn't right for your wall, return it within 14 days of delivery, in its original packing, for a full refund of the price of the work. Email us first and we'll send a prepaid label within the US; return shipping from outside the US is paid by the buyer. Commissions, Print Club prints and gift cards can't be returned. If anything arrives damaged, photograph the packing and the work and email us within 48 hours; we'll replace it or refund it in full.",
+      "shipping": "Unframed prints ship rolled in a sturdy tube within 3 working days. Framed works, original paintings and ceramics ship crated and fully insured within 10 working days. US shipping is free on orders over $150; below that it is $12 for prints and calculated at checkout for framed and original work. We ship to Canada and the United Kingdom; duties and import taxes are paid by the buyer on delivery. Every parcel is tracked.",
+      "privacy": "We collect only what we need to fulfill your order and run the gallery: your name, email, shipping address and order history. Payments are handled by our payment provider; we never see or store your card number. We send email only if you sign up for the studio letter, and every email has an unsubscribe link. We don't sell or share your information with anyone except the carriers who deliver your order. Write to studio@wrackline.example to see, correct or delete what we hold about you.",
+      "terms": "All works are sold subject to availability. Images on this site are as color-accurate as we can make them, but screens vary and handmade work varies from piece to piece. Copyright and reproduction rights in every work stay with the artist; buying a work doesn't include the right to reproduce it. Edition sizes are fixed, and no further prints of a closed edition will be made. Prices are in US dollars. These terms are governed by the laws of the Commonwealth of Massachusetts."
+    }
+  },
+  "art_direction": "Fine-art gallery photography and faithful artwork reproductions for a small print studio and gallery on the New England coast. Color: the works carry estuary grays, sea-glass greens, deep ink blues, wet-sand ochre and salt white, with rare touches of coral and apricot; rooms stay neutral so the work leads. Rooms and studio: warm white walls, pale oak floors, gray limestone, linen and raw clay; soft north daylight, no harsh shadows, calm and spacious, plenty of empty wall. Artwork reproductions are straight-on, evenly lit and color-accurate, filling the frame edge to edge with no wall, frame or shadow unless the prompt asks for them; prints keep their paper border. The artworks are original, abstract or representational coastal subjects (tidal flats, salt marsh, sea fog, kelp, gulls, harbor lights), painted, printed, photographed or thrown by hand, never in the style of any named artist. Photographic and natural: a 35 to 50 mm lens feel for rooms, 90 mm for objects. People only as hands or seen from behind; faces never visible. Avoid: text, letters, numbers, signatures, logos, watermarks, labels, legible notes, brand marks, recognizable faces, clutter, oversaturated color, HDR, glossy CGI.",
+  "attributes": [
+    {
+      "id": "artist",
+      "name": "Artist",
+      "type": "select",
+      "visible": true,
+      "filterable": true,
+      "values": [
+        "Thea Marrick",
+        "Callum Ashgrove",
+        "Noor Haddington",
+        "Otis Pellow"
+      ]
+    },
+    {
+      "id": "year",
+      "name": "Year",
+      "type": "text",
+      "visible": true,
+      "filterable": false,
+      "values": []
+    },
+    {
+      "id": "medium",
+      "name": "Medium",
+      "type": "select",
+      "visible": true,
+      "filterable": true,
+      "values": [
+        "Oil on linen",
+        "Oil on board",
+        "Oil on paper",
+        "Archival pigment print",
+        "Screenprint",
+        "Linocut",
+        "Cyanotype",
+        "Risograph",
+        "Stoneware",
+        "Porcelain",
+        "Offset print"
+      ]
+    },
+    {
+      "id": "dimensions",
+      "name": "Dimensions",
+      "type": "text",
+      "visible": true,
+      "filterable": false,
+      "values": []
+    },
+    {
+      "id": "edition_size",
+      "name": "Edition size",
+      "type": "text",
+      "visible": true,
+      "filterable": false,
+      "values": []
+    },
+    {
+      "id": "signed",
+      "name": "Signed",
+      "type": "text",
+      "visible": true,
+      "filterable": false,
+      "values": []
+    },
+    {
+      "id": "certificate",
+      "name": "Certificate",
+      "type": "text",
+      "visible": true,
+      "filterable": false,
+      "values": []
+    },
+    {
+      "id": "orientation",
+      "name": "Orientation",
+      "type": "select",
+      "visible": false,
+      "filterable": true,
+      "values": [
+        "Portrait",
+        "Landscape",
+        "Square"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "slug": "originals",
+      "name": "Originals",
+      "description": "<p>Paintings and works on paper, each one of a kind, begun outdoors on the flats and marshes around Merrow Point and finished in the studio.</p>",
+      "parent": null,
+      "image": {
+        "prompt": "A quiet white-walled gallery room with three original oil paintings of coastal light hung far apart at eye level, a pale oak floor and a single low wooden bench, soft daylight from a high window; no people.",
+        "alt": "Original paintings in the gallery",
+        "size": "1536x1024"
+      }
+    },
+    {
+      "slug": "prints",
+      "name": "Limited-edition prints",
+      "description": "<p>Screenprints, linocuts and cyanotypes, pulled by hand in our back room in small editions.</p><p>Every print is signed and numbered by the artist, and editions are never reprinted.</p>",
+      "parent": null,
+      "image": {
+        "prompt": "A printmaker's plan chest with one wide drawer pulled open, holding a stack of hand-pulled screenprints and linocuts in sage, ochre and ink blue between sheets of tissue, in a bright studio with white walls; no writing.",
+        "alt": "Prints in a plan chest drawer",
+        "size": "1536x1024"
+      }
+    },
+    {
+      "slug": "photography",
+      "name": "Photography",
+      "description": "<p>Large-format photographs of the North Atlantic coast, printed on cotton rag in small editions, framed or unframed.</p>",
+      "parent": null,
+      "image": {
+        "prompt": "Three framed fine-art photographs of a misty coastline hung in a row on a warm white gallery wall, thin black frames with wide white mounts, a pale oak floor, soft even light; no people.",
+        "alt": "Framed photographs on a gallery wall",
+        "size": "1536x1024"
+      }
+    },
+    {
+      "slug": "ceramics",
+      "name": "Ceramics",
+      "description": "<p>Stoneware and porcelain thrown in the studio and fired in a wood kiln, with ash, celadon and shino glazes.</p>",
+      "parent": null,
+      "image": {
+        "prompt": "A long pale oak shelf in a whitewashed studio holding a row of wheel-thrown pots: a moon jar, bowls and tall vases in ash green, oatmeal and dark brown glazes, soft daylight from the left.",
+        "alt": "Pots on a studio shelf",
+        "size": "1536x1024"
+      }
+    },
+    {
+      "slug": "cards-and-framing",
+      "name": "Cards & framing",
+      "description": "<p>Postcards, frames, mounts and the print club: the small things that finish a wall.</p>",
+      "parent": null,
+      "image": {
+        "prompt": "A framer's workbench in a bright workshop with white walls: empty natural-oak and black picture frames, white mount boards and a roll of brown kraft paper, neatly arranged; no writing, no brand marks.",
+        "alt": "Frames and mounts on a workbench",
+        "size": "1536x1024"
+      }
+    },
+    {
+      "slug": "artists",
+      "name": "Artists",
+      "description": "<p>The four artists who show with Wrackline: a painter, a photographer, a printmaker and a potter, all working within a few miles of the shore.</p>",
+      "parent": null,
+      "image": {
+        "prompt": "Four artists' tools laid out with space between them on a pale oak table: a worn paintbrush and a palette knife with dried gray-green paint, a brass large-format camera lens, a rubber brayer rolled in ink blue, and a wooden potter's rib dusted with clay; soft daylight from above; no writing.",
+        "alt": "The tools of our four artists",
+        "size": "1536x1024"
+      }
+    },
+    {
+      "slug": "thea-marrick",
+      "name": "Thea Marrick",
+      "description": "<p>Thea Marrick paints the tidal flats and salt marshes east of Merrow Point, working outdoors at low water and finishing each canvas in the studio.</p><h2>Statement</h2><p>I paint what the water leaves behind: the marks in the sand, the light in a channel, the hour before the tide turns. Every painting starts outside, in whatever weather there is.</p><h2>Exhibitions</h2><ul><li>2026, Low Water (group), Wrackline Editions</li><li>2024, Saltings, Merrow Point Arts Center</li><li>2022, Weather Notes, Merrow River Arts Fair</li></ul><h2>Education</h2><p>BFA in Painting, 2011.</p>",
+      "parent": "artists",
+      "image": {
+        "prompt": "A painter seen from behind, face not visible, standing at a field easel on a windswept tidal flat at low water, painting a small canvas, wearing a weathered canvas jacket, a pale wide sky; natural light, documentary feel.",
+        "alt": "Thea Marrick painting on the flats",
+        "size": "1024x1536"
+      },
+      "theme_template": "artist"
+    },
+    {
+      "slug": "callum-ashgrove",
+      "name": "Callum Ashgrove",
+      "description": "<p>Callum Ashgrove photographs islands and harbors at first and last light on a large-format camera, one sheet of film at a time.</p><h2>Statement</h2><p>Long exposures turn the sea into a surface you can rest on. I go back to the same few places in every season and wait.</p><h2>Exhibitions</h2><ul><li>2026, Fog Signals, Wrackline Editions</li><li>2026, Low Water (group), Wrackline Editions</li><li>2023, Low Islands, Merrow Point Arts Center</li></ul><h2>Training</h2><p>Six years as a photographer's assistant, then a darkroom of his own.</p>",
+      "parent": "artists",
+      "image": {
+        "prompt": "A photographer seen from behind, head hidden under a dark focusing cloth, at a wooden large-format camera on a tripod on a rocky shore at dawn, soft mist over the sea; natural light.",
+        "alt": "Callum Ashgrove at his camera",
+        "size": "1024x1536"
+      },
+      "theme_template": "artist"
+    },
+    {
+      "slug": "noor-haddington",
+      "name": "Noor Haddington",
+      "description": "<p>Noor Haddington is a printmaker working in screenprint, linocut and cyanotype, and runs the Wrackline print studio.</p><h2>Statement</h2><p>I like the limits of a print: a few colors, a hand-cut stencil, the sun doing the work on a cyanotype. The marsh, the birds and the weed on the tideline are my subjects.</p><h2>Exhibitions</h2><ul><li>2027, Salt and Ink, Wrackline Editions (forthcoming)</li><li>2026, Low Water (group), Wrackline Editions</li><li>2025, Small Prints (group), Merrow Point Arts Center</li></ul><h2>Education</h2><p>MA in Printmaking, 2016.</p>",
+      "parent": "artists",
+      "image": {
+        "prompt": "A printmaker's hands pulling a squeegee across a silk screen in a bright print studio, sage-green ink spreading across the mesh, a drying rack of prints behind; face not shown; natural window light.",
+        "alt": "Noor Haddington pulling a print",
+        "size": "1024x1536"
+      },
+      "theme_template": "artist"
+    },
+    {
+      "slug": "otis-pellow",
+      "name": "Otis Pellow",
+      "description": "<p>Otis Pellow throws stoneware and porcelain and fires a wood kiln twice a year, glazing with ash from the beach fires on Gull Ledge.</p><h2>Statement</h2><p>The glaze does what the fire tells it. I make pots for daily use and a few large jars a year that are just for looking at.</p><h2>Exhibitions</h2><ul><li>2026, Low Water (group), Wrackline Editions</li><li>2025, Fire and Ash, Wrackline Editions</li><li>2023, Merrow River Arts Fair</li></ul><h2>Training</h2><p>Four years' apprenticeship at a country pottery.</p>",
+      "parent": "artists",
+      "image": {
+        "prompt": "A potter's clay-covered hands centering a ball of stoneware on a spinning wheel, viewed from slightly above, in a whitewashed studio with shelves of bisque pots behind; face not shown; soft window light.",
+        "alt": "Otis Pellow at the wheel",
+        "size": "1024x1536"
+      },
+      "theme_template": "artist"
+    }
+  ],
+  "products": [
+    {
+      "slug": "commission-deposit",
+      "name": "Commission Deposit",
+      "description_html": "<p>A deposit to begin a commission with one of our artists. Tell us your idea below; we write back within a week with sketches, a timeline and a price, and the deposit comes off the final invoice.</p><h3>If we can't agree</h3><p>If we can't settle on a design together, we refund the deposit in full.</p>",
+      "price": 250,
+      "sale_price": null,
+      "categories": [
+        "cards-and-framing"
+      ],
+      "tags": [],
+      "attributes": {},
+      "options": [
+        {
+          "name": "Artist",
+          "variant": false,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "Thea Marrick",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "Noor Haddington",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "Otis Pellow",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "Callum Ashgrove",
+              "price": 0,
+              "color": null
+            }
+          ]
+        },
+        {
+          "name": "Your idea",
+          "variant": false,
+          "required": true,
+          "input_type": "textarea",
+          "values": []
+        },
+        {
+          "name": "Size or space",
+          "variant": false,
+          "required": false,
+          "input_type": "text",
+          "values": []
+        }
+      ],
+      "stock": {
+        "tracking": false,
+        "level": null,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "An artist's worktable seen from above: loose pencil sketches of shorelines and birds on cream paper, a few watercolor color swatches, a pencil and a putty eraser on a pale oak table, soft daylight; no writing or legible notes.",
+          "alt": "Sketches for a commission",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "conservation-mount-a3",
+      "name": "Conservation Mount for A3",
+      "description_html": "<p>A bevel-cut, acid-free white mount with a window for an A3 print (29.7 × 42 cm), sized for a standard 40 × 50 cm frame.</p>",
+      "price": 28,
+      "sale_price": null,
+      "categories": [
+        "cards-and-framing"
+      ],
+      "tags": [],
+      "attributes": {},
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 40,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Product photograph of a bevel-cut white conservation mount board with an empty portrait window, lying on a plain pale gray felt surface beside a plain steel ruler without markings, soft daylight.",
+          "alt": "Conservation Mount for A3",
+          "size": "1024x1536"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "black-frame-50",
+      "name": "Black Frame, 50 × 50 cm",
+      "description_html": "<p>A thin black-stained oak frame with museum glass and a wide white mount, for a 50 × 50 cm print. Outer size 60 × 60 cm.</p>",
+      "price": 85,
+      "sale_price": null,
+      "categories": [
+        "cards-and-framing"
+      ],
+      "tags": [],
+      "attributes": {},
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 9,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Product photograph of an empty square thin black-stained oak picture frame with a wide white mount and clear glass, standing against a warm white wall, soft daylight, nothing inside the frame.",
+          "alt": "Black Frame, 50 × 50 cm",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "oak-frame-a2",
+      "name": "Oak Frame for A2",
+      "description_html": "<p>A solid natural-oak frame with museum glass and a white mount cut for an A2 print (42 × 59.4 cm). Outer size 52 × 69 cm. Made by our framer in the next town.</p>",
+      "price": 95,
+      "sale_price": null,
+      "categories": [
+        "cards-and-framing"
+      ],
+      "tags": [],
+      "attributes": {},
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 14,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Product photograph of an empty solid natural-oak picture frame with a white mount and clear glass, portrait, standing against a warm white wall on a pale oak floor, soft daylight, nothing inside the frame.",
+          "alt": "Oak Frame for A2",
+          "size": "1024x1536"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "postcards-set-of-eight",
+      "name": "Postcards, Set of Eight",
+      "description_html": "<p>Eight postcards of work from the gallery, 15 × 10.5 cm, printed on heavy uncoated card with plain backs.</p><p>Five sets or more cost $18 a set.</p>",
+      "price": 22,
+      "sale_price": null,
+      "categories": [
+        "cards-and-framing"
+      ],
+      "tags": [],
+      "attributes": {
+        "medium": "Offset print"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 120,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [
+        {
+          "min": 5,
+          "price": 18
+        }
+      ],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Top-down photograph of eight blank-backed art postcards fanned out on a pale gray linen surface, each showing a small coastal artwork (a fog photograph, a screenprinted marsh, a linocut bird, a blue cyanotype of seaweed), no writing or stamps, soft even daylight.",
+          "alt": "Postcards, Set of Eight",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "print-club",
+      "name": "Print Club",
+      "description_html": "<p>A new small print from one of our artists every three months, made only for members, signed and wrapped in tissue. Cancel whenever you like.</p><h3>How it works</h3><p>Each season's print is about 30 × 30 cm, in an edition sized to the club. The first one ships within a week of joining.</p>",
+      "price": 95,
+      "sale_price": null,
+      "categories": [
+        "cards-and-framing"
+      ],
+      "tags": [],
+      "attributes": {
+        "medium": "Screenprint"
+      },
+      "options": [],
+      "stock": {
+        "tracking": false,
+        "level": null,
+        "status": "in_stock"
+      },
+      "subscription_plans": [
+        {
+          "name": "Every 3 months",
+          "interval": "monthly",
+          "interval_count": 3,
+          "price": 95,
+          "trial_days": 0
+        }
+      ],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "A flat parcel wrapped in white tissue paper and tied with natural cotton tape, beside a rolled print and a small sprig of dried sea lavender on a pale oak table, soft daylight; no labels or writing.",
+          "alt": "A Print Club parcel",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null,
+      "subscription_only": true
+    },
+    {
+      "slug": "cormorant",
+      "name": "Cormorant",
+      "description_html": "<p>A cormorant drying its wings on a mooring post, cut from a single block. The edition has sold out.</p><h3>The print</h3><p>Black linocut on cream Japanese paper, 40 × 60 cm.</p>",
+      "price": 180,
+      "sale_price": null,
+      "categories": [
+        "noor-haddington",
+        "prints"
+      ],
+      "tags": [],
+      "attributes": {
+        "artist": "Noor Haddington",
+        "year": "2024",
+        "medium": "Linocut",
+        "dimensions": "40 × 60 cm",
+        "edition_size": "25",
+        "signed": "Signed and numbered in pencil",
+        "orientation": "Portrait"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 0,
+        "status": "out_of_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "gulls-over-the-flats",
+        "stone-and-ripple"
+      ],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Flat, straight-on, color-accurate reproduction of a black linocut on cream Japanese paper, portrait format: a cormorant standing on a post with its wings held out to dry, bold carved shapes, crisp white gouge marks in the black water below; a cream paper border all round. The artwork fills the whole image edge to edge; no wall, frame or shadow.",
+          "alt": "Cormorant, linocut",
+          "size": "1024x1536"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "night-harbor",
+      "name": "Night Harbor",
+      "description_html": "<p>The working harbor at midnight, the boats asleep on black water. The last five prints of the edition, at a lower price before it closes.</p><h3>The print</h3><p>Archival pigment print on cotton rag, A2, with a white border.</p>",
+      "price": 180,
+      "sale_price": 140,
+      "categories": [
+        "callum-ashgrove",
+        "photography"
+      ],
+      "tags": [],
+      "attributes": {
+        "artist": "Callum Ashgrove",
+        "year": "2023",
+        "medium": "Archival pigment print",
+        "dimensions": "A2 (42 × 59.4 cm)",
+        "edition_size": "50",
+        "signed": "Signed and numbered on the back",
+        "orientation": "Landscape"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 5,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "harbor-lights",
+        "breakwater-at-dawn"
+      ],
+      "cross_sells": [
+        {
+          "product": "oak-frame-a2",
+          "discount_percent": 10
+        }
+      ],
+      "images": [
+        {
+          "prompt": "Fine-art night photograph, landscape format: a small fishing harbor with still black water reflecting a few warm quayside lights, moored boats with plain unlettered hulls as dark silhouettes, a deep navy sky; long exposure, quiet. Full-bleed, no border.",
+          "alt": "Night Harbor",
+          "size": "1536x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "breakwater-at-dawn",
+      "name": "Breakwater at Dawn",
+      "description_html": "<p>The old stone breakwater at Merrow Point at first light, the sea smoothed to silk by a three-minute exposure.</p><h3>The print</h3><p>Archival pigment print on cotton rag, 90 × 60 cm, in an edition of 15.</p>",
+      "price": 460,
+      "sale_price": null,
+      "categories": [
+        "callum-ashgrove",
+        "photography"
+      ],
+      "tags": [],
+      "attributes": {
+        "artist": "Callum Ashgrove",
+        "year": "2024",
+        "medium": "Archival pigment print",
+        "dimensions": "90 × 60 cm",
+        "edition_size": "15",
+        "signed": "Signed and numbered on the back",
+        "orientation": "Landscape",
+        "certificate": "Included"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 6,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "low-water-harris",
+        "night-harbor"
+      ],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Fine-art photograph, landscape format: a long stone breakwater running out into a glassy sea at dawn, mist lying on the water, a faint pink band above the horizon; long exposure smoothing the water into silk; quiet, nearly monochrome blue-gray. Full-bleed, no border.",
+          "alt": "Breakwater at Dawn",
+          "size": "1536x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "harbor-lights",
+      "name": "Harbor Lights",
+      "description_html": "<p>A two-color risograph of the harbor light on a winter night, printed in coral and teal.</p><h3>The print</h3><p>Risograph on 170 gsm recycled paper, A3. An open edition, signed by the artist.</p>",
+      "price": 45,
+      "sale_price": null,
+      "categories": [
+        "noor-haddington",
+        "prints"
+      ],
+      "tags": [],
+      "attributes": {
+        "artist": "Noor Haddington",
+        "year": "2025",
+        "medium": "Risograph",
+        "dimensions": "A3 (29.7 × 42 cm)",
+        "edition_size": "Open edition",
+        "signed": "Signed and numbered in pencil",
+        "orientation": "Portrait"
+      },
+      "options": [],
+      "stock": {
+        "tracking": false,
+        "level": null,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "night-harbor",
+        "seaweed-cyanotype-no-7"
+      ],
+      "cross_sells": [
+        {
+          "product": "conservation-mount-a3",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "Flat, straight-on, color-accurate reproduction of a two-color risograph print, portrait format: a simplified night harbor with a lighthouse beam drawn as fluorescent coral shapes over a teal sea and sky, visible riso grain and slight misregistration; an off-white paper border; no letters or numbers. The artwork fills the whole image edge to edge; no wall, frame or shadow.",
+          "alt": "Harbor Lights, risograph",
+          "size": "1024x1536"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "small-works-set",
+      "name": "Small Works Set",
+      "description_html": "<p>A first piece for a new wall: the Harbor Lights risograph, its mount and a set of eight postcards, together for less than apart.</p>",
+      "price": 80,
+      "sale_price": null,
+      "categories": [
+        "cards-and-framing",
+        "prints"
+      ],
+      "tags": [],
+      "attributes": {},
+      "options": [],
+      "stock": {
+        "tracking": false,
+        "level": null,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [
+        {
+          "product": "harbor-lights",
+          "quantity": 1
+        },
+        {
+          "product": "conservation-mount-a3",
+          "quantity": 1
+        },
+        {
+          "product": "postcards-set-of-eight",
+          "quantity": 1
+        }
+      ],
+      "up_sells": [],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Top-down photograph of a small set of artworks laid out on pale gray linen with generous space: a portrait risograph of a night harbor in coral and teal, a white mount board and a fan of art postcards; soft daylight, no writing.",
+          "alt": "The Small Works Set",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null,
+      "type": "bundle"
+    },
+    {
+      "slug": "shoreline-vase-tall",
+      "name": "Shoreline Vase, Tall",
+      "description_html": "<p>A tall vase with an oatmeal glaze that breaks to rust at the rim. Sold; similar vases come out of each firing.</p>",
+      "price": 380,
+      "sale_price": null,
+      "categories": [
+        "otis-pellow",
+        "ceramics"
+      ],
+      "tags": [],
+      "attributes": {
+        "artist": "Otis Pellow",
+        "year": "2025",
+        "medium": "Stoneware",
+        "dimensions": "34 × 14 × 14 cm",
+        "edition_size": "1",
+        "signed": "Stamped with the potter's seal"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 0,
+        "status": "out_of_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "ash-glaze-moon-jar",
+        "rock-pool-bowl"
+      ],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Studio product photograph, portrait: a tall slender stoneware vase with a speckled oatmeal glaze breaking to rust at the rim, fine horizontal throwing lines, on a pale limestone plinth against a warm white wall, soft side light.",
+          "alt": "Shoreline Vase, Tall",
+          "size": "1024x1536"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "estuary-in-march",
+      "name": "Estuary in March",
+      "description_html": "<p>A cold March afternoon on the Merrow River estuary: pewter cloud, straw-colored reeds and a sliver of blue water at the turn of the tide.</p><h3>About the painting</h3><p>Oil on gesso panel, unframed. Signed on the back, with a certificate of authenticity.</p>",
+      "price": 1150,
+      "sale_price": null,
+      "categories": [
+        "thea-marrick",
+        "originals"
+      ],
+      "tags": [],
+      "attributes": {
+        "artist": "Thea Marrick",
+        "year": "2025",
+        "medium": "Oil on board",
+        "dimensions": "45 × 30 cm",
+        "edition_size": "1",
+        "signed": "Signed on the back",
+        "certificate": "Included",
+        "orientation": "Landscape"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 0,
+        "status": "out_of_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "channel-at-slack-water",
+        "wet-sand-study-ii"
+      ],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Flat, straight-on, color-accurate reproduction of an original oil painting on board, landscape format: an estuary in early spring under a heavy pewter sky, a band of pale straw-colored reeds on the left, brown mudflats and a sliver of cold blue water; thick impasto in the sky, thin scraped passages in the mud; umber, slate and straw. The artwork fills the whole image edge to edge; no wall, frame or shadow.",
+          "alt": "Estuary in March, oil on board",
+          "size": "1536x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "small-dishes-set-of-three",
+      "name": "Small Dishes, Set of Three",
+      "description_html": "<p>Three hand-pressed dishes for salt, olives or rings, glazed sea-glass green inside.</p><h3>Care</h3><p>Dishwasher safe.</p>",
+      "price": 48,
+      "sale_price": null,
+      "categories": [
+        "otis-pellow",
+        "ceramics"
+      ],
+      "tags": [],
+      "attributes": {
+        "artist": "Otis Pellow",
+        "medium": "Stoneware",
+        "dimensions": "10 cm across, 2 cm high"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 30,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "rock-pool-bowl"
+      ],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Studio product photograph of three small hand-pressed stoneware dishes with uneven rims, glazed sea-glass green inside and raw speckled clay outside, overlapping on a linen cloth on a pale oak table, soft daylight from above.",
+          "alt": "Small Dishes, Set of Three",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "rock-pool-bowl",
+      "name": "Rock Pool Bowl",
+      "description_html": "<p>A thin porcelain bowl for soup, fruit or nothing at all, glazed in one of three colors from the studio's shelves.</p><h3>Care</h3><p>Dishwasher and microwave safe.</p>",
+      "price": 86,
+      "sale_price": null,
+      "categories": [
+        "otis-pellow",
+        "ceramics"
+      ],
+      "tags": [],
+      "attributes": {
+        "artist": "Otis Pellow",
+        "medium": "Porcelain",
+        "dimensions": "16 cm across, 7 cm high"
+      },
+      "options": [
+        {
+          "name": "Glaze",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "Celadon",
+              "price": 0,
+              "color": "#a9c3b0"
+            },
+            {
+              "name": "Tenmoku",
+              "price": 0,
+              "color": "#4a2c1f"
+            },
+            {
+              "name": "Shino",
+              "price": 0,
+              "color": "#e9d9c4"
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "tracking": true,
+        "level": 18,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "small-dishes-set-of-three",
+        "ash-glaze-moon-jar"
+      ],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Studio product photograph of three thin porcelain bowls in celadon green, dark tenmoku brown and creamy shino white, nested at different heights on a pale oak table against a warm white wall, soft daylight, gentle reflections in the glaze.",
+          "alt": "Rock Pool Bowls in three glazes",
+          "size": "1024x1024"
+        },
+        {
+          "prompt": "A celadon-green porcelain bowl holding a few ripe pears on a linen-covered kitchen table by a window, soft morning light, a plain stoneware jug out of focus behind; no writing.",
+          "alt": "A Rock Pool Bowl in use",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "small-weather-i",
+      "name": "Small Weather I",
+      "description_html": "<p>One of a run of small paintings made in the car with the door open, on days when the weather was too much for an easel.</p><h3>About the work</h3><p>Oil on heavy cotton paper. Ships flat in a portfolio, ready to frame.</p>",
+      "price": 420,
+      "sale_price": null,
+      "categories": [
+        "thea-marrick",
+        "originals"
+      ],
+      "tags": [],
+      "attributes": {
+        "artist": "Thea Marrick",
+        "year": "2026",
+        "medium": "Oil on paper",
+        "dimensions": "20 × 25 cm",
+        "edition_size": "1",
+        "signed": "Signed on the back",
+        "certificate": "Included",
+        "orientation": "Portrait"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 1,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "wet-sand-study-ii",
+        "channel-at-slack-water"
+      ],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Flat, straight-on, color-accurate reproduction of a small oil painting on heavy cotton paper, portrait format: a squall moving across the sea, a dark slate cloud trailing a curtain of rain over a strip of bright green-gray water, a thin white line of surf; quick, energetic strokes; a narrow off-white paper border. The artwork fills the whole image edge to edge; no wall, frame or shadow.",
+          "alt": "Small Weather I, oil on paper",
+          "size": "1024x1536"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "channel-at-slack-water",
+      "name": "Channel at Slack Water",
+      "description_html": "<p>The pause between tides, when the channel below the Neck stops moving and holds the whole sky.</p><h3>About the painting</h3><p>Oil on gesso panel in a plain oak tray frame. Signed on the back, with a certificate of authenticity.</p>",
+      "price": 1450,
+      "sale_price": null,
+      "categories": [
+        "thea-marrick",
+        "originals"
+      ],
+      "tags": [],
+      "attributes": {
+        "artist": "Thea Marrick",
+        "year": "2026",
+        "medium": "Oil on board",
+        "dimensions": "40 × 40 cm",
+        "edition_size": "1",
+        "signed": "Signed on the back",
+        "certificate": "Included",
+        "orientation": "Square"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 1,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "saltings-gray-morning",
+        "small-weather-i"
+      ],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Flat, straight-on, color-accurate reproduction of an original square oil painting on board, square format: a narrow tidal channel seen from a low bank at slack water, perfectly still, reflecting a pale blue-gray sky between dark mud banks and olive marsh grass; soft blended brushwork with a few crisp highlights; slate, olive and pale blue. The artwork fills the whole image edge to edge; no wall, frame or shadow.",
+          "alt": "Channel at Slack Water, oil on board",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "ebb-late-light",
+      "name": "Ebb, Late Light",
+      "description_html": "<p>Painted over three evening low tides on the flats below Gull Ledge, as the last light turned the wet sand apricot and the channel went silver.</p><h3>About the painting</h3><p>Oil on Belgian linen, stretched on a cedar frame and ready to hang. Signed on the back, with a certificate of authenticity.</p>",
+      "price": 2400,
+      "sale_price": null,
+      "categories": [
+        "thea-marrick",
+        "originals"
+      ],
+      "tags": [],
+      "attributes": {
+        "artist": "Thea Marrick",
+        "year": "2026",
+        "medium": "Oil on linen",
+        "dimensions": "60 × 90 cm",
+        "edition_size": "1",
+        "signed": "Signed on the back",
+        "certificate": "Included",
+        "orientation": "Portrait"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 1,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "saltings-gray-morning",
+        "ash-glaze-moon-jar"
+      ],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Flat, straight-on, color-accurate reproduction of an original oil painting on linen, portrait format: a tidal flat at low water in the last evening light; broad bands of wet sand mirror a pale apricot and dove-gray sky, a thin silver channel winds toward a low horizon in the upper third; loose, confident horizontal brushstrokes, visible linen weave; muted grays, ochres and soft rose. The artwork fills the whole image edge to edge; no wall, frame or shadow.",
+          "alt": "Ebb, Late Light, oil on linen",
+          "size": "1024x1536"
+        },
+        {
+          "prompt": "A calm living room seen straight on, warm white walls and a pale oak floor; a portrait-format oil painting of a tidal flat at evening, apricot sky over silver wet sand, hangs alone above a low oak sideboard holding a single gray stoneware bowl; soft north daylight, plenty of empty wall.",
+          "alt": "Ebb, Late Light above a sideboard",
+          "size": "1536x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "stone-and-ripple",
+      "name": "Stone and Ripple",
+      "description_html": "<p>Ripples around a single stone, cut in two blocks. Printing in December; pre-orders ship in the first week of January.</p><h3>The print</h3><p>Two-color linocut on cream Japanese paper, 30 × 30 cm.</p>",
+      "price": 120,
+      "sale_price": null,
+      "categories": [
+        "noor-haddington",
+        "prints"
+      ],
+      "tags": [],
+      "attributes": {
+        "artist": "Noor Haddington",
+        "year": "2026",
+        "medium": "Linocut",
+        "dimensions": "30 × 30 cm",
+        "edition_size": "50",
+        "signed": "Signed and numbered in pencil",
+        "orientation": "Square"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 50,
+        "status": "preorder"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "salt-marsh-i",
+        "rock-pool-bowl"
+      ],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Flat, straight-on, color-accurate reproduction of a two-color linocut, square format: concentric rings of ripples around a single stone, carved in deep blue and soft gray on cream paper, visible carving marks; a cream paper border; purely graphic, no letters or numbers. The artwork fills the whole image edge to edge; no wall, frame or shadow.",
+          "alt": "Stone and Ripple, linocut",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "sea-fog-gull-ledge",
+      "name": "Sea Fog, Gull Ledge",
+      "description_html": "<p>Fog came in off the water at Gull Ledge and took the horizon away; one marker post was all that was left.</p><h3>The print</h3><p>Archival pigment print on cotton rag in two square sizes, unframed or in natural oak with museum glass.</p>",
+      "price": 280,
+      "sale_price": null,
+      "categories": [
+        "callum-ashgrove",
+        "photography"
+      ],
+      "tags": [],
+      "attributes": {
+        "artist": "Callum Ashgrove",
+        "year": "2025",
+        "medium": "Archival pigment print",
+        "dimensions": "50 × 50 cm",
+        "edition_size": "25",
+        "signed": "Signed and numbered on the back",
+        "orientation": "Square",
+        "certificate": "Included"
+      },
+      "options": [
+        {
+          "name": "Size",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "50 × 50 cm",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "70 × 70 cm",
+              "price": 140,
+              "color": null
+            }
+          ]
+        },
+        {
+          "name": "Frame",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "Unframed",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "Natural oak",
+              "price": 110,
+              "color": "#c8a479"
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "tracking": true,
+        "level": 11,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "kelp-forest",
+        "low-water-harris"
+      ],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Square fine-art photograph: dense sea fog over a flat shingle point, a single weathered wooden marker post in the middle distance, sea and sky dissolving into the same pale gray; minimal, soft, high-key. Full-bleed, no border.",
+          "alt": "Sea Fog, Gull Ledge",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "seaweed-cyanotype-no-7",
+      "name": "Seaweed, Cyanotype No. 7",
+      "description_html": "<p>Seaweed from the tideline laid on hand-coated paper and printed by the sun. No two prints in the edition are quite alike.</p><h3>The print</h3><p>Cyanotype on cotton rag, 30 × 45 cm.</p>",
+      "price": 150,
+      "sale_price": null,
+      "categories": [
+        "noor-haddington",
+        "prints"
+      ],
+      "tags": [],
+      "attributes": {
+        "artist": "Noor Haddington",
+        "year": "2026",
+        "medium": "Cyanotype",
+        "dimensions": "30 × 45 cm",
+        "edition_size": "12",
+        "signed": "Signed and numbered in pencil",
+        "orientation": "Portrait"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 7,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "kelp-forest",
+        "harbor-lights"
+      ],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Flat, straight-on, color-accurate reproduction of a cyanotype on hand-coated cotton rag paper, portrait format: delicate branching seaweed silhouettes in white on deep Prussian blue, soft brushed edges where the emulsion was coated by hand; a white paper border. The artwork fills the whole image edge to edge; no wall, frame or shadow.",
+          "alt": "Seaweed, Cyanotype No. 7",
+          "size": "1024x1536"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "saltings-gray-morning",
+      "name": "Saltings, Gray Morning",
+      "description_html": "<p>The largest painting in the Low Water series: the salt marsh at dawn under low cloud, its creeks cut silver through the grass.</p><h3>About the painting</h3><p>Oil on Belgian linen on a deep cedar stretcher, ready to hang. Ships crated and insured, with a certificate of authenticity.</p>",
+      "price": 3800,
+      "sale_price": null,
+      "categories": [
+        "thea-marrick",
+        "originals"
+      ],
+      "tags": [],
+      "attributes": {
+        "artist": "Thea Marrick",
+        "year": "2026",
+        "medium": "Oil on linen",
+        "dimensions": "100 × 100 cm",
+        "edition_size": "1",
+        "signed": "Signed on the back",
+        "certificate": "Included",
+        "orientation": "Square"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 1,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "salt-marsh-i",
+        "ash-glaze-moon-jar"
+      ],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Flat, straight-on, color-accurate reproduction of a large square oil painting on linen, square format: salt marsh creeks at dawn under low gray cloud, winding silver channels cutting through green-brown marsh grass, broad gestural strokes and thin glazes, the top third a soft luminous gray; sage, olive, pewter and bone. The artwork fills the whole image edge to edge; no wall, frame or shadow.",
+          "alt": "Saltings, Gray Morning, oil on linen",
+          "size": "1024x1024"
+        },
+        {
+          "prompt": "Extreme close-up of the surface of an oil painting on linen: thick ridges of sage-green and pewter paint dragged with a palette knife, the linen weave showing through thin glazes, raking side light revealing the texture.",
+          "alt": "Detail of the paint surface",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "gulls-over-the-flats",
+      "name": "Gulls over the Flats",
+      "description_html": "<p>A flock lifting off the mudflats at the turn of the tide, printed in five layers.</p><h3>The print</h3><p>Five-color screenprint, 75 × 50 cm, on your choice of paper: smooth cotton, or a soft Japanese kozo that shows its fibers.</p>",
+      "price": 320,
+      "sale_price": null,
+      "categories": [
+        "noor-haddington",
+        "prints"
+      ],
+      "tags": [],
+      "attributes": {
+        "artist": "Noor Haddington",
+        "year": "2025",
+        "medium": "Screenprint",
+        "dimensions": "75 × 50 cm",
+        "edition_size": "40",
+        "signed": "Signed and numbered in pencil",
+        "orientation": "Landscape",
+        "certificate": "Included"
+      },
+      "options": [
+        {
+          "name": "Paper",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "Smooth cotton, 300 gsm",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "Japanese kozo",
+              "price": 40,
+              "color": null
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "tracking": true,
+        "level": 22,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "salt-marsh-i",
+        "stone-and-ripple"
+      ],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Flat, straight-on, color-accurate reproduction of a screenprint on white paper, landscape format: a flock of gulls as small white and gray shapes wheeling over wide ochre mudflats under a pale blue sky, layered flat color with fine ink texture; a white paper border all round. The artwork fills the whole image edge to edge; no wall, frame or shadow.",
+          "alt": "Gulls over the Flats, screenprint",
+          "size": "1536x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "kelp-forest",
+      "name": "Kelp Forest",
+      "description_html": "<p>Looking up through a kelp forest off Hake Island toward a bright, broken surface.</p><h3>The print</h3><p>Archival pigment print on cotton rag in two sizes.</p>",
+      "price": 240,
+      "sale_price": null,
+      "categories": [
+        "callum-ashgrove",
+        "photography"
+      ],
+      "tags": [],
+      "attributes": {
+        "artist": "Callum Ashgrove",
+        "year": "2026",
+        "medium": "Archival pigment print",
+        "dimensions": "40 × 60 cm",
+        "edition_size": "30",
+        "signed": "Signed and numbered on the back",
+        "orientation": "Portrait"
+      },
+      "options": [
+        {
+          "name": "Size",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "40 × 60 cm",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "60 × 90 cm",
+              "price": 180,
+              "color": null
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "tracking": true,
+        "level": 19,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "seaweed-cyanotype-no-7",
+        "sea-fog-gull-ledge"
+      ],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Portrait fine-art underwater photograph looking up through a kelp forest toward a bright rippled surface, long golden-brown fronds rising through green water, soft shafts of light and fine floating particles; calm and painterly. Full-bleed, no border.",
+          "alt": "Kelp Forest",
+          "size": "1024x1536"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "ash-glaze-moon-jar",
+      "name": "Ash Glaze Moon Jar",
+      "description_html": "<p>Thrown in two halves and joined, then wood-fired for thirty hours; the ash settled thickest on the shoulder and ran green.</p><h3>Care</h3><p>For display. Dust with a soft dry cloth.</p>",
+      "price": 540,
+      "sale_price": null,
+      "categories": [
+        "otis-pellow",
+        "ceramics"
+      ],
+      "tags": [],
+      "attributes": {
+        "artist": "Otis Pellow",
+        "year": "2026",
+        "medium": "Stoneware",
+        "dimensions": "28 × 26 × 26 cm",
+        "edition_size": "1",
+        "signed": "Stamped with the potter's seal"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 1,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "rock-pool-bowl",
+        "small-dishes-set-of-three"
+      ],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Studio product photograph of a wheel-thrown stoneware moon jar, round and slightly asymmetric, with a runny wood-ash glaze in olive and gray pooling green at the shoulder over toasted orange clay, on a pale limestone plinth against a warm white wall, soft daylight from the left.",
+          "alt": "Ash Glaze Moon Jar",
+          "size": "1024x1024"
+        },
+        {
+          "prompt": "A round stoneware moon jar with a runny olive-green wood-ash glaze seen from above and to one side, showing the glaze pooling on the shoulder and the unglazed toasted foot, on a pale limestone plinth, soft daylight.",
+          "alt": "Ash Glaze Moon Jar from above",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "low-water-harris",
+      "name": "Low Water, Harris",
+      "description_html": "<p>A forty-minute exposure at low water on a Hebridean beach, made on a still, overcast morning with nobody else in sight.</p><h3>The print</h3><p>Archival pigment print on 310 gsm cotton rag with a white border, in three sizes. Framed prints come in solid oak or white-painted ash with museum glass.</p>",
+      "price": 160,
+      "sale_price": null,
+      "categories": [
+        "callum-ashgrove",
+        "photography"
+      ],
+      "tags": [],
+      "attributes": {
+        "artist": "Callum Ashgrove",
+        "year": "2025",
+        "medium": "Archival pigment print",
+        "dimensions": "A3 (29.7 × 42 cm)",
+        "edition_size": "50",
+        "signed": "Signed and numbered on the back",
+        "orientation": "Landscape",
+        "certificate": "Included"
+      },
+      "options": [
+        {
+          "name": "Size",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "A3 (29.7 × 42 cm)",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "A2 (42 × 59.4 cm)",
+              "price": 90,
+              "color": null
+            },
+            {
+              "name": "A1 (59.4 × 84.1 cm)",
+              "price": 220,
+              "color": null
+            }
+          ]
+        },
+        {
+          "name": "Frame",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "Unframed",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "Black oak",
+              "price": 120,
+              "color": "#1d1b19"
+            },
+            {
+              "name": "Natural oak",
+              "price": 120,
+              "color": "#c8a479"
+            },
+            {
+              "name": "White",
+              "price": 110,
+              "color": "#f4f2ee"
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "tracking": true,
+        "level": 38,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "sea-fog-gull-ledge",
+        "breakwater-at-dawn"
+      ],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Fine-art landscape photograph, landscape format: a wide empty beach at low water on a Hebridean island, pale turquoise shallows, ribbed white sand, a low dark headland on the horizon under a soft overcast sky; long exposure, calm and minimal. Full-bleed photograph, no border.",
+          "alt": "Low Water, Harris",
+          "size": "1536x1024"
+        },
+        {
+          "prompt": "A fine-art photograph of a calm, empty beach at low water, pale turquoise shallows and a low dark headland under an overcast sky, framed in a thin black oak frame with a wide white mount, hanging alone on a warm white wall, straight on, soft daylight, a gentle shadow under the frame.",
+          "alt": "Low Water, Harris, framed in black oak",
+          "size": "1536x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "wet-sand-study-ii",
+      "name": "Wet Sand Study II",
+      "description_html": "<p>One of a series of quick studies made on the beach in under an hour, looking straight down at ripples of wet sand holding the sky.</p><h3>About the work</h3><p>Oil on heavy cotton paper with a deckled edge. Ships flat in a portfolio, ready to frame.</p>",
+      "price": 680,
+      "sale_price": null,
+      "categories": [
+        "thea-marrick",
+        "originals"
+      ],
+      "tags": [],
+      "attributes": {
+        "artist": "Thea Marrick",
+        "year": "2026",
+        "medium": "Oil on paper",
+        "dimensions": "30 × 45 cm",
+        "edition_size": "1",
+        "signed": "Signed on the back",
+        "certificate": "Included",
+        "orientation": "Portrait"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 1,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "ebb-late-light",
+        "seaweed-cyanotype-no-7"
+      ],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Flat, straight-on, color-accurate reproduction of a small oil study on heavy cotton paper, portrait format: rippled wet sand seen from directly above, reflecting a pale sky, a few dark pebbles near the bottom; quick wet-into-wet strokes in warm gray and ochre with glints of white; the soft deckled paper edge visible as a narrow off-white border all round. The artwork fills the whole image edge to edge; no wall, frame or shadow.",
+          "alt": "Wet Sand Study II, oil on paper",
+          "size": "1024x1536"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "salt-marsh-i",
+      "name": "Salt Marsh I",
+      "description_html": "<p>Three colors pulled by hand, one stencil each, over a long day at the press. The first of a new series about the marsh behind the studio.</p><h3>The print</h3><p>Three-color screenprint on smooth 300 gsm cotton paper, 50 × 50 cm with a white border. Ships flat.</p>",
+      "price": 240,
+      "sale_price": null,
+      "categories": [
+        "noor-haddington",
+        "prints"
+      ],
+      "tags": [],
+      "attributes": {
+        "artist": "Noor Haddington",
+        "year": "2026",
+        "medium": "Screenprint",
+        "dimensions": "50 × 50 cm",
+        "edition_size": "30",
+        "signed": "Signed and numbered in pencil",
+        "orientation": "Square",
+        "certificate": "Included"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 12,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "gulls-over-the-flats",
+        "saltings-gray-morning"
+      ],
+      "cross_sells": [
+        {
+          "product": "black-frame-50",
+          "discount_percent": 10
+        }
+      ],
+      "images": [
+        {
+          "prompt": "Flat, straight-on, color-accurate reproduction of a three-color screenprint on white cotton paper, square format: flat interlocking shapes of sage green, mustard and ink blue forming a stylized salt marsh with meandering channels under a pale sky; slight misregistration and ink texture typical of hand printing; a white paper border all round. The artwork fills the whole image edge to edge; no wall, frame or shadow.",
+          "alt": "Salt Marsh I, screenprint",
+          "size": "1024x1024"
+        },
+        {
+          "prompt": "A square three-color screenprint of a stylized salt marsh in sage green, mustard and ink blue, in a thin black frame with a white mount, leaning against a warm white wall on a pale oak floor beside a small stack of paper, soft daylight.",
+          "alt": "Salt Marsh I, framed",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    }
+  ],
+  "pages": [
+    {
+      "slug": "about",
+      "title": "About Wrackline",
+      "template": null,
+      "content_html": "<p>Wrackline Editions is a small gallery and print studio on Ropewalk Lane in Merrow Point, Massachusetts, showing four artists who work within a few miles of the shore: a painter, a photographer, a printmaker and a potter.</p><p>The prints are pulled in the back room, the pots come out of a wood kiln up the road, and everything we sell is signed, numbered where it belongs to an edition, and packed by hand.</p><h2>Visit</h2><p>The gallery is open Thursday to Sunday, 10 am to 5 pm, and by appointment.</p>"
+    },
+    {
+      "slug": "artists",
+      "title": "Artists",
+      "template": "artists",
+      "content_html": "<p>Four artists, one stretch of coast. Each shows new work with us every year.</p>"
+    },
+    {
+      "slug": "commissions",
+      "title": "Commissions",
+      "template": "commissions",
+      "content_html": "<p>Each of our artists takes a few commissions a year: a painting of a place that matters to you, a print edition for a celebration, a set of pots for a table.</p>"
+    },
+    {
+      "slug": "exhibitions",
+      "title": "Exhibitions",
+      "template": "exhibitions",
+      "content_html": "<p>Shows through the year in the gallery on Ropewalk Lane, talks in the print studio, and the open studio every fall.</p>"
+    },
+    {
+      "slug": "studio",
+      "title": "The studio",
+      "template": "studio",
+      "content_html": "<p>How the work is made, from the first sketch on the beach to the last signature in pencil.</p>"
+    },
+    {
+      "slug": "contact",
+      "title": "Contact",
+      "template": "contact",
+      "content_html": "<p>Write to us about a work, a commission or a visit. We answer within two working days.</p><p>41 Ropewalk Lane, Merrow Point, Massachusetts. Open Thursday to Sunday, 10 am to 5 pm.</p>"
+    },
+    {
+      "slug": "sizes-and-framing",
+      "title": "Sizes and framing",
+      "template": null,
+      "content_html": "<p>Our prints come in standard paper sizes, so they fit ready-made frames as well as ours.</p><ul><li>A3: 29.7 × 42 cm (11.7 × 16.5 in)</li><li>A2: 42 × 59.4 cm (16.5 × 23.4 in)</li><li>A1: 59.4 × 84.1 cm (23.4 × 33.1 in)</li></ul><h2>Our frames</h2><p>Solid oak or white-painted ash, with museum glass that cuts glare and UV light, and an acid-free mount. Framed prints ship crated within ten working days.</p><h2>Hanging</h2><p>Hang a work with its center about 145 cm (57 in) from the floor, and leave a hand's width between works in a group.</p>"
+    },
+    {
+      "slug": "shipping-and-returns",
+      "title": "Shipping and returns",
+      "template": null,
+      "content_html": "<p>Unframed prints ship rolled in a sturdy tube within three working days. Framed works, originals and ceramics ship crated and insured within ten.</p><h2>Returns</h2><p>If a work isn't right for your wall, send it back within 14 days of delivery, in its original packing, for a full refund. Commissions and Print Club prints can't be returned.</p>"
+    }
+  ],
+  "blog": {
+    "slug": "journal",
+    "title": "Studio journal",
+    "posts": [
+      {
+        "slug": "six-days-on-harris",
+        "title": "Six days on Harris with a large-format camera",
+        "date": "2026-09-30",
+        "tags": [
+          "Photography"
+        ],
+        "content_html": "<p>Callum spent a week on a Hebridean beach waiting for the light to go flat and the sea to go still. He came back with nine sheets of film and one photograph he loves.</p><h2>Waiting</h2><p>Most of the week was weather. The picture that became Low Water, Harris took forty minutes on the last morning, with the tide right out and not a breath of wind.</p><h2>Printing it</h2><p>Back in the darkroom it took a month of proofs to get the turquoise of the shallows right without losing the white of the sand.</p>",
+        "image": {
+          "prompt": "A large-format wooden camera on a tripod on a white sand beach at low water on a Hebridean island, turquoise shallows and a dark headland behind, overcast soft light; no people.",
+          "alt": "A large-format camera on the beach",
+          "size": "1536x1024"
+        }
+      },
+      {
+        "slug": "pulling-the-first-proofs",
+        "title": "Pulling the first proofs of Salt Marsh",
+        "date": "2026-10-14",
+        "tags": [
+          "Printmaking",
+          "Studio"
+        ],
+        "content_html": "<p>Three colors, three stencils and one very long day at the press. Noor on getting the first proofs of Salt Marsh I right, and why the third color took eleven tries.</p><h2>The green</h2><p>The sage had to sit between the marsh grass and the sky without fighting either. We mixed it nine times before lunch.</p><h2>Registration</h2><p>A hand-pulled edition is never perfectly registered, and we like it that way: a hair of white between two colors is how you know a person made it.</p>",
+        "image": {
+          "prompt": "Rows of freshly printed screenprint proofs of a salt marsh in sage, mustard and ink blue laid out on a long table in a bright studio, a squeegee resting beside them; no writing.",
+          "alt": "Proofs of Salt Marsh I on the studio table",
+          "size": "1536x1024"
+        }
+      },
+      {
+        "slug": "forty-glaze-tiles",
+        "title": "Forty glaze tiles, three keepers",
+        "date": "2026-10-28",
+        "tags": [
+          "Ceramics"
+        ],
+        "content_html": "<p>Before every firing Otis tests new glazes on small tiles. This fall he made forty. Three made it onto pots.</p><h2>Ash</h2><p>The best of them uses ash from the beach fires on Gull Ledge, which runs green where it pools. It's on the moon jar in the gallery now.</p>",
+        "image": {
+          "prompt": "Forty small square ceramic glaze test tiles laid out in a grid on a pale oak table, each a different ash green, celadon, tenmoku brown or shino cream glaze, some crackled, soft daylight from above; no writing on the tiles.",
+          "alt": "Glaze test tiles",
+          "size": "1536x1024"
+        }
+      }
+    ]
+  },
+  "menus": {
+    "main_menu": [
+      {
+        "name": "Shop",
+        "type": "url",
+        "value": "/products",
+        "items": [
+          {
+            "name": "Originals",
+            "type": "category",
+            "value": "originals",
+            "items": []
+          },
+          {
+            "name": "Limited-edition prints",
+            "type": "category",
+            "value": "prints",
+            "items": []
+          },
+          {
+            "name": "Photography",
+            "type": "category",
+            "value": "photography",
+            "items": []
+          },
+          {
+            "name": "Ceramics",
+            "type": "category",
+            "value": "ceramics",
+            "items": []
+          },
+          {
+            "name": "Cards & framing",
+            "type": "category",
+            "value": "cards-and-framing",
+            "items": []
+          }
+        ]
+      },
+      {
+        "name": "Artists",
+        "type": "page",
+        "value": "artists",
+        "items": [
+          {
+            "name": "Thea Marrick",
+            "type": "category",
+            "value": "thea-marrick",
+            "items": []
+          },
+          {
+            "name": "Callum Ashgrove",
+            "type": "category",
+            "value": "callum-ashgrove",
+            "items": []
+          },
+          {
+            "name": "Noor Haddington",
+            "type": "category",
+            "value": "noor-haddington",
+            "items": []
+          },
+          {
+            "name": "Otis Pellow",
+            "type": "category",
+            "value": "otis-pellow",
+            "items": []
+          }
+        ]
+      },
+      {
+        "name": "Exhibitions",
+        "type": "page",
+        "value": "exhibitions",
+        "items": []
+      },
+      {
+        "name": "Commissions",
+        "type": "page",
+        "value": "commissions",
+        "items": []
+      },
+      {
+        "name": "Journal",
+        "type": "url",
+        "value": "/blogs/journal",
+        "items": []
+      },
+      {
+        "name": "About",
+        "type": "page",
+        "value": "about",
+        "items": []
+      }
+    ],
+    "footer_menu": [
+      {
+        "name": "Gallery",
+        "type": "page",
+        "value": "about",
+        "items": [
+          {
+            "name": "About",
+            "type": "page",
+            "value": "about",
+            "items": []
+          },
+          {
+            "name": "Exhibitions",
+            "type": "page",
+            "value": "exhibitions",
+            "items": []
+          },
+          {
+            "name": "The studio",
+            "type": "page",
+            "value": "studio",
+            "items": []
+          },
+          {
+            "name": "Contact",
+            "type": "page",
+            "value": "contact",
+            "items": []
+          }
+        ]
+      },
+      {
+        "name": "Help",
+        "type": "page",
+        "value": "shipping-and-returns",
+        "items": [
+          {
+            "name": "Shipping and returns",
+            "type": "page",
+            "value": "shipping-and-returns",
+            "items": []
+          },
+          {
+            "name": "Sizes and framing",
+            "type": "page",
+            "value": "sizes-and-framing",
+            "items": []
+          },
+          {
+            "name": "Commissions",
+            "type": "page",
+            "value": "commissions",
+            "items": []
+          }
+        ]
+      },
+      {
+        "name": "Shop",
+        "type": "url",
+        "value": "/products",
+        "items": [
+          {
+            "name": "Originals",
+            "type": "category",
+            "value": "originals",
+            "items": []
+          },
+          {
+            "name": "Prints",
+            "type": "category",
+            "value": "prints",
+            "items": []
+          },
+          {
+            "name": "Photography",
+            "type": "category",
+            "value": "photography",
+            "items": []
+          },
+          {
+            "name": "Ceramics",
+            "type": "category",
+            "value": "ceramics",
+            "items": []
+          }
+        ]
+      }
+    ]
+  },
+  "home_images": [
+    {
+      "key": "installation",
+      "size": "1536x1024",
+      "use": "home 'installation' (installation_view) image, with three hotspot blocks on the three works; also items[0].image of the exhibitions sections (home, page.exhibitions)",
+      "alt": "A tidal-flat painting, a salt-marsh print and a breakwater photograph in the gallery",
+      "prompt": "A white-walled gallery room seen straight on: three artworks hung in a row at eye level with generous space between them: a tall portrait oil painting of an evening tidal flat in apricot and gray on the left, a square framed screenprint of a sage, mustard and blue salt marsh in the center, and a wide framed photograph of a misty stone breakwater at dawn on the right; pale oak floor, a low bench, soft daylight; no people, no wall labels."
+    },
+    {
+      "key": "wall_room",
+      "size": "1536x1024",
+      "use": "product 'wall-view' (wall_view) room: the wall every work is shown on, to scale",
+      "alt": "A calm living room wall above a low oak sideboard",
+      "prompt": "A calm living room seen straight on: a wide expanse of completely empty warm white wall, about ten feet of it in view, above a long low oak sideboard holding a gray stoneware bowl and a small stack of books with plain spines; pale oak floor, soft north daylight; nothing hangs on the wall."
+    },
+    {
+      "key": "studio",
+      "size": "1024x1536",
+      "use": "home 'studio' (studio_note) image",
+      "alt": "Our print studio: the etching press, stacks of paper and prints drying on a line",
+      "prompt": "A whitewashed print studio with a tall north window: a hand-cranked etching press, a long table with stacks of paper, a line of prints pegged up to dry and a plant on the sill; quiet and orderly, no people."
+    },
+    {
+      "key": "process_draw",
+      "size": "1024x1536",
+      "use": "'process' (process_story) steps[0].image on home and page.studio",
+      "alt": "Sketching the shoreline in pencil, sitting in the dune grass",
+      "prompt": "Close-up of a hand sketching a shoreline in pencil in a small sketchbook, resting on dune grass with the sea softly blurred behind; face not shown; natural light; the sketch is a few loose lines, no writing."
+    },
+    {
+      "key": "process_screen",
+      "size": "1024x1536",
+      "use": "'process' (process_story) steps[1].image on home and page.studio",
+      "alt": "Coating a silk screen with emulsion in the darkroom",
+      "prompt": "Gloved hands coating a silk screen with light-sensitive emulsion from a metal coating trough, in the dim, warm-lit darkroom corner of a print studio; no writing, face not shown."
+    },
+    {
+      "key": "process_pull",
+      "size": "1024x1536",
+      "use": "'process' (process_story) steps[2].image on home and page.studio",
+      "alt": "Lifting a freshly pulled salt-marsh print from the printing bed",
+      "prompt": "A freshly pulled screenprint of a sage, mustard and blue salt marsh being lifted off the printing bed by hands in cotton gloves, the wet ink catching the light, in a bright studio; face not shown."
+    }
+  ],
+  "section_content": [
+    {
+      "_how": "Entries the pipeline merges into the build's templates and groups after import: for every template (or group) an entry names, each section's props by section id (the section's other props stay). {\"$image\": key} is home_images[key] once generated. Two entry keys outside sections (the validator ignores them; they never become props): \"unhide\" lists section ids the template ships hidden that this store fills, so set hidden false on them; \"blocks\" gives a section's blocks [{type, props}] (installation hotspot pins: x and y are percent of the photo in steps of 5; check them against the generated photo).",
+      "templates": [
+        "home"
+      ],
+      "unhide": [
+        "installation",
+        "process",
+        "exhibitions",
+        "commission"
+      ],
+      "blocks": {
+        "installation": [
+          {
+            "type": "hotspot",
+            "props": {
+              "product": "ebb-late-light",
+              "x": "20",
+              "y": "45"
+            }
+          },
+          {
+            "type": "hotspot",
+            "props": {
+              "product": "salt-marsh-i",
+              "x": "50",
+              "y": "45"
+            }
+          },
+          {
+            "type": "hotspot",
+            "props": {
+              "product": "breakwater-at-dawn",
+              "x": "80",
+              "y": "45"
+            }
+          }
+        ]
+      },
+      "sections": {
+        "featured": {
+          "product": "ebb-late-light"
+        },
+        "installation": {
+          "eyebrow": "On now in the gallery",
+          "heading": "Low Water, installed",
+          "text": "Work by three of our artists as it hangs on Ropewalk Lane this season.",
+          "image": {
+            "$image": "installation"
+          },
+          "link_label": "Visit the exhibition",
+          "link_href": "/pages/exhibitions"
+        },
+        "studio": {
+          "image": {
+            "$image": "studio"
+          },
+          "signature": "Noor, Thea, Callum and Otis"
+        },
+        "process": {
+          "text": "Every print in the shop is made in our back room, by hand, from the first sketch to the last signature.",
+          "steps": [
+            {
+              "image": {
+                "$image": "process_draw"
+              },
+              "title": "Draw",
+              "text": "Every print starts as pencil sketches on the shore, worked up in the studio."
+            },
+            {
+              "image": {
+                "$image": "process_screen"
+              },
+              "title": "Expose",
+              "text": "One screen for each color, coated by hand and exposed to light."
+            },
+            {
+              "image": {
+                "$image": "process_pull"
+              },
+              "title": "Pull",
+              "text": "Each color is pulled across the whole edition in a single day, then every print is signed and numbered."
+            }
+          ],
+          "post": "pulling-the-first-proofs"
+        },
+        "exhibitions": {
+          "items": [
+            {
+              "title": "Low Water: new work from the shore",
+              "venue": "Wrackline Editions, Merrow Point",
+              "start": "2026-11-07",
+              "end": "2027-06-27",
+              "note": "All four of our artists, rehung as works sell",
+              "image": {
+                "$image": "installation"
+              },
+              "link": "/pages/exhibitions"
+            },
+            {
+              "title": "Printmaking talk with Noor Haddington",
+              "venue": "The print studio, Ropewalk Lane",
+              "start": "2027-02-13",
+              "end": "",
+              "note": "6 pm, free; book a seat by email"
+            },
+            {
+              "title": "Salt and Ink: prints by Noor Haddington",
+              "venue": "Wrackline Editions, Merrow Point",
+              "start": "2027-07-10",
+              "end": "2027-09-19",
+              "note": "Opening evening July 10, 5 to 8 pm"
+            },
+            {
+              "title": "Open studio weekend",
+              "venue": "The print studio, Ropewalk Lane",
+              "start": "2027-10-02",
+              "end": "2027-10-03",
+              "note": "Printing demonstrations at 11 am and 3 pm"
+            },
+            {
+              "title": "Fog Signals: photographs by Callum Ashgrove",
+              "venue": "Wrackline Editions, Merrow Point",
+              "start": "2026-05-02",
+              "end": "2026-07-12"
+            },
+            {
+              "title": "Fire and Ash: new pots by Otis Pellow",
+              "venue": "Wrackline Editions, Merrow Point",
+              "start": "2025-10-04",
+              "end": "2025-12-21"
+            },
+            {
+              "title": "Saltings: paintings by Thea Marrick",
+              "venue": "Merrow Point Arts Center",
+              "start": "2024-05-11",
+              "end": "2024-06-30"
+            }
+          ],
+          "show_past": "hide"
+        },
+        "commission": {
+          "availability": "Taking commissions for spring 2027",
+          "price_note": "Paintings from $1,800 · pots from $400",
+          "link_href": "/pages/commissions",
+          "steps": [
+            {
+              "title": "Tell us your idea",
+              "text": "What it shows, how big it should be and where it will live."
+            },
+            {
+              "title": "Agree the details",
+              "text": "Size, materials, timing and price, settled before any work begins."
+            },
+            {
+              "title": "Made for you",
+              "text": "Made by hand in the studio and sent to you when it is finished."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "templates": [
+        "product"
+      ],
+      "sections": {
+        "artwork": {
+          "promises": [
+            {
+              "icon": "box",
+              "text": "Prints ship rolled in a tube within 3 working days"
+            },
+            {
+              "icon": "clock",
+              "text": "Framed works and originals ship crated within 10 days"
+            },
+            {
+              "icon": "return",
+              "text": "Returns within 14 days"
+            },
+            {
+              "icon": "shield",
+              "text": "Signed by the artist"
+            }
+          ],
+          "notes": [
+            {
+              "title": "Shipping and framing",
+              "body": "Unframed prints ship rolled in a sturdy tube. Framed works, originals and ceramics ship crated and insured.\n\nOur frames are solid oak or white-painted ash with museum glass and an acid-free mount."
+            },
+            {
+              "title": "Care",
+              "body": "Hang out of direct sunlight and away from damp walls. Dust the frame with a dry cloth."
+            }
+          ],
+          "guide": "sizes-and-framing"
+        },
+        "wall-view": {
+          "room": {
+            "$image": "wall_room"
+          },
+          "wall_width": "300",
+          "spot_x": "50",
+          "spot_y": "35",
+          "text": "Choose a size to see the work at true scale."
+        }
+      }
+    },
+    {
+      "templates": [
+        "page.commissions"
+      ],
+      "unhide": [
+        "questions"
+      ],
+      "sections": {
+        "commission": {
+          "availability": "Taking commissions for spring 2027",
+          "price_note": "Paintings from $1,800 · pots from $400",
+          "deposit": "commission-deposit"
+        },
+        "questions": {
+          "items": [
+            {
+              "question": "How long does a commission take?",
+              "answer": "Most take eight to twelve weeks from the day we agree the details. Large paintings and wood-fired pots can take longer."
+            },
+            {
+              "question": "Will I see the work before it's finished?",
+              "answer": "Yes. We send sketches before we start and photos as the work takes shape, and you're welcome to visit the studio."
+            },
+            {
+              "question": "Can I commission a print edition?",
+              "answer": "Yes: for a wedding, an anniversary or a company, Noor can design and print a small signed edition, from 20 prints."
+            },
+            {
+              "question": "What does the deposit cover?",
+              "answer": "The deposit starts the work and comes off the final price. If we can't agree on a design, we refund it."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "templates": [
+        "page.exhibitions"
+      ],
+      "sections": {
+        "exhibitions": {
+          "items": [
+            {
+              "title": "Low Water: new work from the shore",
+              "venue": "Wrackline Editions, Merrow Point",
+              "start": "2026-11-07",
+              "end": "2027-06-27",
+              "note": "All four of our artists, rehung as works sell",
+              "image": {
+                "$image": "installation"
+              }
+            },
+            {
+              "title": "Printmaking talk with Noor Haddington",
+              "venue": "The print studio, Ropewalk Lane",
+              "start": "2027-02-13",
+              "end": "",
+              "note": "6 pm, free; book a seat by email"
+            },
+            {
+              "title": "Salt and Ink: prints by Noor Haddington",
+              "venue": "Wrackline Editions, Merrow Point",
+              "start": "2027-07-10",
+              "end": "2027-09-19",
+              "note": "Opening evening July 10, 5 to 8 pm"
+            },
+            {
+              "title": "Open studio weekend",
+              "venue": "The print studio, Ropewalk Lane",
+              "start": "2027-10-02",
+              "end": "2027-10-03",
+              "note": "Printing demonstrations at 11 am and 3 pm"
+            },
+            {
+              "title": "Fog Signals: photographs by Callum Ashgrove",
+              "venue": "Wrackline Editions, Merrow Point",
+              "start": "2026-05-02",
+              "end": "2026-07-12"
+            },
+            {
+              "title": "Fire and Ash: new pots by Otis Pellow",
+              "venue": "Wrackline Editions, Merrow Point",
+              "start": "2025-10-04",
+              "end": "2025-12-21"
+            },
+            {
+              "title": "Saltings: paintings by Thea Marrick",
+              "venue": "Merrow Point Arts Center",
+              "start": "2024-05-11",
+              "end": "2024-06-30"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "templates": [
+        "page.studio"
+      ],
+      "sections": {
+        "process": {
+          "steps": [
+            {
+              "image": {
+                "$image": "process_draw"
+              },
+              "title": "Draw",
+              "text": "Every print starts as pencil sketches on the shore, worked up in the studio."
+            },
+            {
+              "image": {
+                "$image": "process_screen"
+              },
+              "title": "Expose",
+              "text": "One screen for each color, coated by hand and exposed to light."
+            },
+            {
+              "image": {
+                "$image": "process_pull"
+              },
+              "title": "Pull",
+              "text": "Each color is pulled across the whole edition in a single day, then every print is signed and numbered."
+            }
+          ],
+          "post": "pulling-the-first-proofs"
+        }
+      }
+    },
+    {
+      "groups": [
+        "header"
+      ],
+      "sections": {
+        "announcement": {
+          "text": "Low Water: new work from the shore, on now in the gallery",
+          "link_label": "Plan a visit",
+          "link_href": "/pages/exhibitions"
+        }
+      }
+    },
+    {
+      "groups": [
+        "footer"
+      ],
+      "sections": {
+        "footer": {
+          "tagline": "Paintings, prints and pots from the shoreline.",
+          "note": "Gallery open Thursday to Sunday, 10 am to 5 pm"
+        }
+      }
+    }
+  ],
+  "theme_settings_notes": "Fill after import (the props are in section_content; this says what else the pipeline must do). 1. IMPORT ORDER: products are listed oldest first; create them in that order so home 'new-work' (gallery_grid, newest first) shows the last eight: salt-marsh-i, wet-sand-study-ii, low-water-harris, ash-glaze-moon-jar, kelp-forest, gulls-over-the-flats, saltings-gray-morning, seaweed-cyanotype-no-7. 2. ARTIST PAGES: set the category template to 'artist' (theme_template on the four artist categories, an addition to format v1) so they use collection.artist.json. 3. PRIMARY CATEGORY: each work lists its artist category first; keep it first (category_index order), because the product page links the artist's name to it and 'More works' (related) shows that artist. 4. SECTIONS: apply section_content (entries for templates home, product, page.commissions, page.exhibitions, page.studio and groups header, footer). Two entry keys are new: 'unhide' (home installation, process, exhibitions, commission; page.commissions questions ship hidden and must be shown) and 'blocks' (home installation's three hotspot pins). home 'installation' pins: check x/y against the generated photo (left painting, center screenprint, right photograph). product 'wall-view': set spot_x/spot_y to the middle of the empty wall above the sideboard (now 50/35), and wall_width to the wall's real width in cm if the photo shows more or less than about 300 cm. 5. STOCK: 'stone-and-ripple' is a pre-order (stock_preorder on, 50 units). Sold: estuary-in-march, cormorant, shoreline-vase-tall. On sale: night-harbor ($180 to $140). Products with variants (Size, Frame, Paper, Glaze) need every variant in stock: split stock.level across the variants (at least 3 each). 6. PLANS: 'print-club' is subscription only (subscription_only: true), $95 every 3 months. 7. SWATCHES: the 'color' on Frame and Glaze option values are swatch colors. 8. IMAGES: portrait works use 1024x1536 (gpt-image's portrait size, priced like 1536x1024), because the theme shows every work at its own shape; a portrait painting must be a portrait image. 9. EXHIBITIONS: the dates keep 'Low Water' on now until 2027-06-27 and the talk upcoming until 2027-02-13; past shows stay. 10. CONTACT: store email studio@wrackline.example (a reserved, undeliverable domain) receives the commission emails; fine for a demo."
+}

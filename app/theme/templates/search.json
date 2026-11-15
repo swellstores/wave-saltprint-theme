@@ -1,0 +1,56 @@
+{
+  "title": "Search",
+  "sections": [
+    {
+      "id": "results",
+      "type": "gallery_grid",
+      "props": {
+        "eyebrow": "",
+        "heading": "",
+        "link_label": "",
+        "link_href": "/products",
+        "layout": "wall",
+        "columns": "4",
+        "phone_columns": "2",
+        "frame": "portrait",
+        "mat": "none",
+        "show_price": "show",
+        "show_count": "show",
+        "show_sort": "show",
+        "show_filters": "show",
+        "search_box": "show",
+        "tone": "page",
+        "products": {
+          "from": "search",
+          "limit": 24
+        }
+      }
+    },
+    {
+      "id": "new-work",
+      "type": "gallery_grid",
+      "props": {
+        "eyebrow": "",
+        "heading": "New work",
+        "link_label": "View all",
+        "link_href": "/products",
+        "layout": "wall",
+        "columns": "4",
+        "phone_columns": "2",
+        "frame": "portrait",
+        "mat": "none",
+        "show_price": "show",
+        "show_count": "show",
+        "show_sort": "show",
+        "show_filters": "show",
+        "search_box": "hide",
+        "tone": "page",
+        "products": {
+          "from": "all",
+          "sort": "newest",
+          "limit": 4
+        }
+      }
+    }
+  ]
+}

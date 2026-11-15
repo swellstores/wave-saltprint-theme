@@ -1,0 +1,75 @@
+{
+  "$format": 1,
+  "artwork": {
+    "$label": "Artworks",
+    "$notes": {
+      "edition_of": "Edition line on a work ({size} is filled in)",
+      "edition_left": "Edition line when the number left is known ({count} and {size} are filled in)",
+      "unique": "Edition line on a one-of-a-kind work",
+      "sold": "Red-dot label on a one-of-a-kind work that has sold",
+      "zoom": "Button that opens a work's photo at full size",
+      "photos": "List of a work's photos (screen readers)",
+      "about": "Heading of a work's description",
+      "details": "Heading of a work's attributes table",
+      "size_cm": "A size in centimetres ({width} and {height} are filled in)",
+      "size_in": "A size in inches ({width} and {height} are filled in)",
+      "ask": "Link on a sold work's page that writes to the store about similar work"
+    },
+    "edition_of": "Edition of {size}",
+    "edition_left": "{count} of {size} left",
+    "unique": "Unique work",
+    "sold": "Sold",
+    "zoom": "Zoom",
+    "photos": "Photos",
+    "about": "About the work",
+    "details": "Details",
+    "size_cm": "{width} × {height} cm",
+    "size_in": "{width} × {height} in",
+    "ask": "Ask about similar work"
+  },
+  "wall_view": {
+    "$label": "Wall view",
+    "$notes": {
+      "scale": "Caption under a work shown at true scale ({width} is the wall's width)",
+      "figure": "The person drawn beside a work for scale (screen readers; {height} is filled in)",
+      "sizes": "Name of the size choices beside the wall view (screen readers)",
+      "size": "One size choice in the wall view ({name} and {size} are filled in)",
+      "from": "A size's lowest price when its frames differ ({price} is filled in)"
+    },
+    "scale": "Shown to scale on a wall {width} wide",
+    "figure": "A person {height} tall, for scale",
+    "sizes": "Sizes",
+    "size": "{name}, {size}",
+    "from": "From {price}"
+  },
+  "exhibition": {
+    "$label": "Exhibitions and events",
+    "$notes": {
+      "now_on": "Label on an exhibition or event that is on now",
+      "upcoming": "Heading above exhibitions and events still to come",
+      "past": "Heading above past exhibitions and events",
+      "until": "End date of an exhibition that is on now ({date} is filled in)"
+    },
+    "now_on": "Now on",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "until": "Until {date}"
+  },
+  "gallery": {
+    "$label": "Gallery",
+    "$notes": {
+      "count": "Number of works on a collection or artist page ({count} is filled in)"
+    },
+    "count": {
+      "one": "{count} work",
+      "other": "{count} works"
+    }
+  },
+  "commission": {
+    "$label": "Commissions",
+    "$notes": {
+      "call": "Phone link beside a commission request ({phone} is filled in)"
+    },
+    "call": "Or call {phone}"
+  }
+}

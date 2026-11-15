@@ -1,0 +1,70 @@
+{
+  "fields": [
+    {
+      "type": "field_group",
+      "label": "Header",
+      "fields": [
+        { "id": "sticky_header", "label": "Keep the header in view while scrolling", "type": "toggle", "default": true }
+      ]
+    },
+    {
+      "type": "field_group",
+      "label": "Wall labels",
+      "description": "Each work's label lines, read from its attributes: on cards, on the featured work and on the work's own page.",
+      "fields": [
+        {
+          "id": "artist_attribute", "label": "Attribute that names the artist", "type": "text", "default": "Artist",
+          "description": "Shown above every work's title, and linked to the artist's page on the work's page. Leave it empty in a one-artist shop."
+        },
+        {
+          "id": "edition_attribute", "label": "Attribute that holds the edition size", "type": "text", "default": "Edition size",
+          "description": "50 shows as Edition of 50, and 1 as Unique work. Words such as Open edition show as written. Leave it empty for no edition line."
+        },
+        {
+          "id": "card_details", "label": "Attributes under the title on cards", "type": "text", "default": "Year, Medium",
+          "description": "Attribute names in order, separated by commas. The featured work and the work's page set their own."
+        }
+      ]
+    },
+    {
+      "type": "field_group",
+      "label": "Works in grids",
+      "fields": [
+        {
+          "id": "card_second_photo", "label": "Show the second photo on hover", "type": "toggle", "default": false,
+          "description": "With a mouse, pointing at a work shows its second photo, such as the work framed or in a room."
+        },
+        {
+          "id": "card_swatches", "label": "Frame or colour swatches under each work", "type": "toggle", "default": false,
+          "description": "From the first option whose values have swatch colours or images, such as frames."
+        },
+        {
+          "id": "card_quick_add", "label": "Add button under works with nothing to choose", "type": "toggle", "default": false,
+          "description": "For postcards and open prints. A work with sizes or frames to choose links to its page instead."
+        }
+      ]
+    },
+    {
+      "type": "field_group",
+      "label": "The work's page",
+      "fields": [
+        {
+          "id": "size_units", "label": "Size on the wall label", "type": "select", "default": "both",
+          "options": [
+            { "value": "both", "label": "As written, with the other unit beside it" },
+            { "value": "as_written", "label": "As written only" }
+          ],
+          "description": "The other unit is inches beside a size in centimetres, and centimetres beside one in inches."
+        },
+        {
+          "id": "quantity_box", "label": "Quantity box", "type": "toggle", "default": false,
+          "description": "Turn it on when shoppers buy several of a print or an object. Originals sell one at a time."
+        },
+        {
+          "id": "sold_enquiry", "label": "Ask about similar work, on a sold work's page", "type": "toggle", "default": true,
+          "description": "A link that writes to the store's support email, under the red dot."
+        }
+      ]
+    }
+  ]
+}

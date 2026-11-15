@@ -1,0 +1,70 @@
+{
+  "title": "Product",
+  "sections": [
+    {
+      "id": "artwork",
+      "type": "artwork_details",
+      "props": {
+        "product": "current",
+        "details": "Year, Medium, Dimensions",
+        "dimensions": "Dimensions",
+        "facts": "Signed, Certificate",
+        "wall": "muted",
+        "addons": {
+          "from": "cross_sells",
+          "limit": 2
+        },
+        "pairs": {
+          "from": "up_sells",
+          "limit": 3
+        },
+        "promises": [],
+        "description": "open",
+        "show_details": "show",
+        "notes": []
+      }
+    },
+    {
+      "id": "wall-view",
+      "type": "wall_view",
+      "props": {
+        "product": "current",
+        "eyebrow": "",
+        "heading": "On the wall",
+        "text": "",
+        "wall_width": "300",
+        "spot_x": "50",
+        "spot_y": "40",
+        "size_option": "Size",
+        "dimensions": "Dimensions",
+        "frame": "thin",
+        "tone": "muted"
+      }
+    },
+    {
+      "id": "more-works",
+      "type": "gallery_grid",
+      "props": {
+        "eyebrow": "",
+        "heading": "More works",
+        "link_label": "",
+        "link_href": "/products",
+        "layout": "wall",
+        "columns": "4",
+        "phone_columns": "2",
+        "frame": "portrait",
+        "mat": "none",
+        "show_price": "show",
+        "show_count": "show",
+        "show_sort": "show",
+        "show_filters": "show",
+        "search_box": "hide",
+        "tone": "page",
+        "products": {
+          "from": "related",
+          "limit": 4
+        }
+      }
+    }
+  ]
+}

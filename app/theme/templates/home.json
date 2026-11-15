@@ -1,0 +1,152 @@
+{
+  "title": "Home",
+  "sections": [
+    {
+      "id": "featured",
+      "type": "featured_work",
+      "props": {
+        "product": "first",
+        "eyebrow": "Featured work",
+        "heading": "",
+        "text": "",
+        "link_label": "View the work",
+        "layout": "left",
+        "wall": "muted",
+        "details": "Year, Medium, Dimensions",
+        "show_price": "show",
+        "quick_add": "hide"
+      }
+    },
+    {
+      "id": "new-work",
+      "type": "gallery_grid",
+      "props": {
+        "eyebrow": "",
+        "heading": "New work",
+        "link_label": "View all",
+        "link_href": "/products",
+        "layout": "wall",
+        "columns": "4",
+        "phone_columns": "2",
+        "frame": "portrait",
+        "mat": "none",
+        "show_price": "show",
+        "show_count": "show",
+        "show_sort": "show",
+        "show_filters": "show",
+        "search_box": "hide",
+        "tone": "page",
+        "products": {
+          "from": "all",
+          "sort": "newest",
+          "limit": 8
+        }
+      }
+    },
+    {
+      "id": "artists",
+      "type": "artist_index",
+      "props": {
+        "eyebrow": "",
+        "heading": "Artists",
+        "text": "",
+        "collection": "artists",
+        "layout": "portraits",
+        "columns": "4",
+        "shape": "portrait",
+        "link_label": "",
+        "link_href": "",
+        "tone": "page"
+      }
+    },
+    {
+      "id": "collections",
+      "type": "collection_list",
+      "props": {
+        "eyebrow": "",
+        "heading": "Collections",
+        "link_label": "All collections",
+        "link_href": "/categories",
+        "collections": {
+          "from": "top",
+          "limit": 3
+        },
+        "page_list": "no"
+      }
+    },
+    {
+      "id": "installation",
+      "type": "installation_view",
+      "hidden": true,
+      "props": {
+        "eyebrow": "",
+        "heading": "",
+        "text": "",
+        "layout": "wide",
+        "link_label": "",
+        "link_href": "",
+        "tone": "page"
+      },
+      "blocks": []
+    },
+    {
+      "id": "studio",
+      "type": "studio_note",
+      "props": {
+        "page": "about",
+        "eyebrow": "The studio",
+        "heading": "",
+        "text": "",
+        "signature": "",
+        "link_label": "Read more",
+        "layout": "left",
+        "tone": "muted"
+      }
+    },
+    {
+      "id": "process",
+      "type": "process_story",
+      "hidden": true,
+      "props": {
+        "eyebrow": "From the studio",
+        "heading": "How the work is made",
+        "text": "",
+        "steps": [],
+        "link_label": "Read the full story",
+        "tone": "page"
+      }
+    },
+    {
+      "id": "exhibitions",
+      "type": "exhibition_list",
+      "hidden": true,
+      "props": {
+        "eyebrow": "",
+        "heading": "Exhibitions and events",
+        "text": "",
+        "items": [],
+        "show_past": "show",
+        "tone": "page"
+      }
+    },
+    {
+      "id": "commission",
+      "type": "commission_request",
+      "hidden": true,
+      "props": {
+        "eyebrow": "Commissions",
+        "heading": "Commission a work",
+        "text": "Tell us about the piece you have in mind: what it shows, how big it should be and where it will live.",
+        "availability": "",
+        "price_note": "",
+        "steps": [],
+        "button_label": "Request a commission",
+        "subject": "Commission request",
+        "questions": "What would you like made?\nSize:\nWhere will it live?\nBudget:\nWhen would you like it?",
+        "link_href": "",
+        "deposit_heading": "Place a deposit",
+        "tone": "muted"
+      }
+    }
+  ]
+}
