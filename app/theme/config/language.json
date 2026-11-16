@@ -513,6 +513,21 @@
     "privacy": "Privacy policy",
     "terms": "Terms of service"
   },
+  "age_gate": {
+    "$label": "Age confirmation",
+    "$notes": {
+      "title": "Question in the age confirmation prompt, for themes that turn it on. {age} is the minimum age set in the theme settings",
+      "text": "Words under the question in the age confirmation prompt",
+      "confirm": "Button that confirms the shopper’s age and closes the prompt",
+      "leave": "Button for a shopper under the minimum age",
+      "declined": "Message after a shopper answers No (when No has no link of its own)"
+    },
+    "title": "Are you {age} or older?",
+    "text": "Some products in this store are for adults only. Please confirm your age to continue.",
+    "confirm": "Yes, I’m {age} or older",
+    "leave": "No",
+    "declined": "Sorry, you need to be {age} or older to visit this store."
+  },
   "artwork": {
     "$label": "Artworks",
     "$notes": {
