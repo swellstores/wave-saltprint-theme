@@ -4,8 +4,6 @@
   "type": "theme",
   "version": "0.1.0",
   "description": "A gallery theme for artists, photographers, print shops and makers",
-  "price": 250,
-  "price_interval": "once",
   "theme": {
     "storefront": {
       "app": "wave"
