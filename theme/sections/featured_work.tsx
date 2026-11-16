@@ -85,10 +85,10 @@ export default function FeaturedWork(p: Props) {
           <div className="fw-wall">
             {work ? (
               <a className="fw-hang" href={work.url} tabIndex={-1} aria-hidden="true">
-                {shown ? <Image image={shown} alt="" sizes="(max-width: 899px) 92vw, 56vw" priority /> : <span className="fw-empty"><Icon name="sparkle" size={40} /></span>}
+                {shown ? <Image image={shown} alt="" sizes="(max-width: 899px) calc(100vw - 48px), (max-width: 1200px) calc(49.9vw - 48px), 552px" priority /> : <span className="fw-empty"><Icon name="sparkle" size={40} /></span>}
               </a>
             ) : (
-              <div className="fw-hang">{shown ? <Image image={shown} sizes="(max-width: 899px) 92vw, 56vw" priority /> : null}</div>
+              <div className="fw-hang">{shown ? <Image image={shown} sizes="(max-width: 899px) calc(100vw - 48px), (max-width: 1200px) calc(49.9vw - 48px), 552px" priority /> : null}</div>
             )}
           </div>
           <div className="fw-label">

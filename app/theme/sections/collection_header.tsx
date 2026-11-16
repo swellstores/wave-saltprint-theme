@@ -56,7 +56,7 @@ export default function CollectionHeader({ t, collection, heading, description, 
           <div className="uk-split" style={{ gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 'clamp(24px, 5vw, 64px)', alignItems: 'center' }}>
             {copy}
             <div className="uk-media" style={{ aspectRatio: '4 / 3', borderRadius: 'var(--uk-radius-image, var(--uk-radius-lg))' }}>
-              <Image image={image} sizes="(max-width: 900px) 100vw, 45vw" priority />
+              <Image image={image} sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1200px) calc(47.5vw - 48px), 520px" priority />
             </div>
           </div>
         ) : copy}

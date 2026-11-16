@@ -286,7 +286,7 @@ export default function ProductCard({ title, price, compare_price, note, swatche
     <a href={href} style={{ display: 'block', color: 'inherit', textDecoration: 'none' }}>
       <div className="uk-media" style={{ aspectRatio: '4 / 5', background: image ? undefined : 'radial-gradient(ellipse at 30% 20%, var(--uk-color-surface), ' + tint(fill) + ')' }}>
         {image ? (
-          <Image src={image.url} alt={image.alt ?? title} width={800} height={1000} sizes="(max-width: 900px) 50vw, 25vw" />
+          <Image src={image.url} alt={image.alt ?? title} width={800} height={1000} sizes="(max-width: 560px) calc(50vw - 30px), (max-width: 900px) calc(50vw - 36px), (max-width: 1200px) calc(33.33vw - 48px), 352px" />
         ) : (
           <svg viewBox="0 0 100 100" aria-hidden="true" style={{ width: '68%', height: 'auto' }}>
       

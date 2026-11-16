@@ -146,8 +146,8 @@ export default function GalleryGrid(p: Props) {
   };
   const heading = p.heading || (search ? t('search.search') : '');
   const level = heading ? 3 : 2;
-  const sizes = layout === 'salon' ? `(max-width: 699px) ${phone === 1 ? 100 : 50}vw, 33vw`
-    : `(max-width: 699px) ${phone === 1 ? 100 : 50}vw, (max-width: 1099px) ${Math.round(100 / Math.min(cols, 3))}vw, ${Math.round(100 / cols)}vw`;
+  const sizes = layout === 'salon' ? `(max-width: 699px) ${phone === 1 ? 'calc(100vw - 48px)' : 'calc(50vw - 32px)'}, 33vw`
+    : `(max-width: 699px) ${phone === 1 ? 'calc(100vw - 48px)' : 'calc(50vw - 32px)'}, (max-width: 1099px) ${Math.round(100 / Math.min(cols, 3))}vw, ${Math.round(100 / cols)}vw`;
   const countText = main && p.show_count !== 'hide' && !search ? t('gallery.count', { count: list.total }) || t('collection.count', { count: list.total }) : '';
   const filters = main && !search && p.show_filters !== 'hide' && (list.filters.length > 0 || chosen > 0);
   const sort = (main || (search && query)) && p.show_sort !== 'hide' ? (

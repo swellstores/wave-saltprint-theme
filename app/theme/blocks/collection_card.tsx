@@ -279,7 +279,7 @@ export default function CollectionCard({ title, text, href, image, artwork = 'da
   return (
     <a href={href} style={{ display: 'block', color: 'inherit', textDecoration: 'none' }}>
       <div className="uk-media" style={{ aspectRatio: '4 / 3', borderRadius: 'var(--uk-radius-image, var(--uk-radius-lg))' }}>
-        {image ? <Image src={image.url} alt={image.alt ?? title} width={1200} height={900} sizes="(max-width: 900px) 100vw, 33vw" /> : artwork === 'none' ? null : <Group name={artwork} />}
+        {image ? <Image src={image.url} alt={image.alt ?? title} width={1200} height={900} sizes="(max-width: 560px) calc(100vw - 48px), (max-width: 900px) calc(50vw - 40px), (max-width: 1200px) calc(33.33vw - 53px), 347px" /> : artwork === 'none' ? null : <Group name={artwork} />}
       </div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginTop: 18 }}>
         <h3 style={{ margin: 0, fontFamily: 'var(--uk-font-heading)', fontSize: 'var(--uk-heading-sm)', fontWeight: 600, color: 'var(--uk-color-heading)' }}>{title}</h3>

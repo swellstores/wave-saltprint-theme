@@ -110,7 +110,7 @@ export default function ProductDetails(p: Props) {
           <div style={{ position: 'sticky', top: 'calc(var(--uk-header-sticky, 0px) + 24px)' }}>
             <div className="uk-media" style={{ position: 'relative', aspectRatio: '1 / 1', borderRadius: 'var(--uk-radius-image, var(--uk-radius-lg))' }}>
               {main ? (
-                <Image image={main} sizes="(max-width: 900px) 100vw, 55vw" priority variantImage />
+                <Image image={main} sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1200px) calc(50.3vw - 51px), 552px" priority variantImage />
               ) : (
                 <span style={{ display: 'inline-grid', color: 'var(--uk-color-text-subtle)' }}><Icon name="bag" size={72} /></span>
               )}

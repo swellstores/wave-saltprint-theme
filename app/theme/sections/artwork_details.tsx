@@ -168,7 +168,7 @@ export default function ArtworkDetails(p: Props) {
         <div className="aw-grid">
           <div className="aw-media">
             <div className="aw-wall">
-              {main ? <Image image={main} alt={main.alt || item.name} sizes="(max-width: 899px) 100vw, 1200px" priority variantImage /> : <span className="aw-empty"><Icon name="sparkle" size={56} /></span>}
+              {main ? <Image image={main} alt={main.alt || item.name} sizes="(max-width: 899px) calc(100vw - 64px), (max-width: 1200px) calc(50.2vw - 48px), 556px" priority variantImage /> : <span className="aw-empty"><Icon name="sparkle" size={56} /></span>}
             </div>
             {main && t('artwork.zoom') ? (
               <details className="aw-zoom">

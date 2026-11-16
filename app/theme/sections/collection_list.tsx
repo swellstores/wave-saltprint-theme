@@ -44,7 +44,7 @@ function StoreCard({ collection: c, level }: { collection: CollectionData; level
     <a href={c.url} style={{ display: 'block', color: 'inherit', textDecoration: 'none' }}>
       <div className="uk-media" style={{ aspectRatio: '4 / 3', borderRadius: 'var(--uk-radius-image, var(--uk-radius-lg))' }}>
         {c.image ? (
-          <Image image={c.image} alt="" sizes="(max-width: 900px) 100vw, 33vw" />
+          <Image image={c.image} alt="" sizes="(max-width: 560px) calc(100vw - 48px), (max-width: 900px) calc(50vw - 40px), (max-width: 1200px) calc(33.33vw - 53px), 347px" />
         ) : (
           <span style={{ display: 'inline-grid', color: 'var(--uk-color-text-subtle)' }}><Icon name="bag" size={56} /></span>
         )}

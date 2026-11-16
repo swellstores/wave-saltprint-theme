@@ -41,7 +41,7 @@ export default function PostBody({ t, post, site }: Props) {
       {item.image ? (
         <Container>
           <div className="uk-media" style={{ aspectRatio: '16 / 9', margin: 'var(--uk-space-6) 0 0', borderRadius: 'var(--uk-radius-image, var(--uk-radius-lg))' }}>
-            <Image image={item.image} alt={item.image.alt === item.title ? '' : item.image.alt} sizes="(max-width: 1200px) 100vw, 1200px" priority={own} />
+            <Image image={item.image} alt={item.image.alt === item.title ? '' : item.image.alt} sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1200px) calc(100vw - 96px), 1104px" priority={own} />
           </div>
         </Container>
       ) : null}
