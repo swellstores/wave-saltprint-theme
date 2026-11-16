@@ -32,9 +32,9 @@ export const schema = {
     { id: 'legal', type: 'text', label: 'Legal line', retired: true },
     { id: 'locale_label', type: 'text', label: 'Country and currency', retired: true },
     { id: 'payments', type: 'list', label: 'Payment methods', max: 8, item: [{ id: 'label', type: 'text', label: 'Name' }], retired: true },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
   // Columns typed into the footer before it showed the store's footer menu: still shown after the menu's columns.
   blocks: { types: ['link_column'], max: 4 },
@@ -80,8 +80,8 @@ function column(item: MenuItem, i: number) {
 // and the social links from the theme settings (else the footer's own list), each an icon named by its network. The
 // newsletter sign-up is optional and shown only when the store takes email sign-ups; its outcome (the page's notice)
 // shows above the form. With none of it, there is no footer.
-// layout: columns (the brand beside the menu's columns), centered (everything in one centred column, the columns in a
-// centred row) or wordmark (columns, ending with the store's name set as large as the page's width allows). brand: the store's name, or the theme
+// layout: columns (the brand beside the menu's columns), centered (everything in one centered column, the columns in a
+// centered row) or wordmark (columns, ending with the store's name set as large as the page's width allows). brand: the store's name, or the theme
 // settings' logo (the name without one). The bottom bar shows the store's payment methods as their brands' marks
 // (ui-kit PaymentIcons), never words; show_payments hide: none. It also credits Swell with a link to swell.is, in the
 // merchant's words (Store text footer.powered_by; blanked: no credit).

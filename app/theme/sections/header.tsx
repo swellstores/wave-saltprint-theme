@@ -15,9 +15,9 @@ export const schema = {
     { id: 'home_label', type: 'text', label: 'Home link label (a logo without alt text)', retired: true },
     { id: 'error_message', type: 'text', label: 'Message when an action fails', retired: true },
     { id: 'store_name', type: 'text', label: 'Store name', retired: true },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
   // Links typed into the header before it showed the store's menu: still shown after the menu's links.
   blocks: { types: ['nav_link'], max: 8 },
@@ -67,11 +67,11 @@ function foldOf(menu: MenuData | null | undefined, links: number, logo: number, 
 // turn sticky_header off (site.theme_settings; without it, on). The platform wraps the section in its own element, as tall
 // as the header, so that wrapper is what sticks (styles below; a header's own position: sticky can't leave it), and the
 // skip link's target, inside it, scrolls the page to the top instead of sticking with it. Its ui-kit class
-// uk-header-sticky (uk-header-sticky--centered for the taller centred layout) sets --uk-header-sticky, which anchors and
+// uk-header-sticky (uk-header-sticky--centered for the taller centered layout) sets --uk-header-sticky, which anchors and
 // other sticky pieces clear (ui-kit.css).
 // layout centered: the logo in the middle of its row (search on the left, account and cart on the right), the menu on a
 // row of its own under it. over_hero yes: on the home page only, the header sits over the page's first section with no
-// background or rule and light text (its own text colour when set), and scrolls away with it; elsewhere it is as ever.
+// background or rule and light text (its own text color when set), and scrolls away with it; elsewhere it is as ever.
 export const styles = `
 &:has(.uk-header-sticky) { position: sticky; top: 0; z-index: 50; }
 &:has(.uk-header-sticky) [id="main-content"] { scroll-margin-top: 999999px; }

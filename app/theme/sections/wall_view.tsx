@@ -23,9 +23,9 @@ export const schema = {
     { id: 'dimensions', type: 'text', label: 'Attribute that holds the size, without a size option', default: 'Dimensions', fill: true },
     { id: 'frame', type: 'select', label: 'Frame drawn around the work', options: ['thin', 'mat', 'none'], default: 'thin' },
     { id: 'tone', type: 'select', label: 'Background', options: ['muted', 'page'], default: 'muted' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
 } as const;
 
@@ -40,7 +40,7 @@ type Props = {
 type Size = { name: string; w: number; h: number; unit: 'cm' | 'in'; sized: boolean; price: Money | null; from: boolean };
 const PAPER: Record<string, [number, number]> = { a0: [84.1, 118.9], a1: [59.4, 84.1], a2: [42, 59.4], a3: [29.7, 42], a4: [21, 29.7], a5: [14.8, 21] };
 const THREE_D = /\d\s*(?:cm|mm|in|"|″)?\s*[x×]\s*\d+(?:[.,]\d+)?\s*(?:cm|mm|in|"|″)?\s*[x×]\s*\d/i;
-// A size in centimetres from words like "50 × 70 cm", "16 x 20 in", "297 x 420 mm" or "A3"; null when it holds none.
+// A size in centimeters from words like "50 × 70 cm", "16 x 20 in", "297 x 420 mm" or "A3"; null when it holds none.
 function sizeOf(text: string, inches: boolean): { w: number; h: number; unit: 'cm' | 'in' } | null {
   const s = text.toLowerCase().replace(/(\d),(\d)/g, '$1.$2');
   const m = /(\d+(?:\.\d+)?)\s*(cm|mm|in|inch|inches|"|″)?\s*[x×]\s*(\d+(?:\.\d+)?)\s*(cm|mm|in|inch|inches|"|″)?/.exec(s);
@@ -124,7 +124,7 @@ export default function WallView(p: Props) {
   const dims = (s: Size) => (s.unit === 'in'
     ? t('artwork.size_in', { width: number(s.w / 2.54), height: number(s.h / 2.54) })
     : t('artwork.size_cm', { width: number(s.w), height: number(s.h) }));
-  // the wall, in centimetres: the merchant's photo's width, else a drawn wall wide and tall enough for the largest size
+  // the wall, in centimeters: the merchant's photo's width, else a drawn wall wide and tall enough for the largest size
   const photo: ImageData | null = p.room && typeof p.room === 'object' && p.room.url ? { url: p.room.url, alt: p.room.alt ?? '', width: p.room.width, height: p.room.height } : null;
   const given = Number.parseFloat(String(p.wall_width ?? '').replace(',', '.'));
   const widest = Math.max(...sizes8.map((s) => s.w));

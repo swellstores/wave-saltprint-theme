@@ -16,7 +16,7 @@ export const schema = {
     { id: 'compare_price', type: 'text', label: 'Price before sale' },
     { id: 'note', type: 'text', label: 'Note' },
     {
-      id: 'swatches', type: 'list', label: 'Colours', max: 6,
+      id: 'swatches', type: 'list', label: 'Colors', max: 6,
       item: [
         { id: 'swatch', type: 'select', label: 'Swatch', options: COLOUR_NAMES },
         { id: 'name', type: 'text', label: 'Name' },
@@ -26,7 +26,7 @@ export const schema = {
     { id: 'href', type: 'url', label: 'Link' },
     { id: 'image', type: 'image', label: 'Image' },
     { id: 'artwork', type: 'select', label: 'Artwork (without an image)', options: ARTWORK },
-    { id: 'colour', type: 'select', label: 'Artwork colour', options: COLOUR_NAMES },
+    { id: 'colour', type: 'select', label: 'Artwork color', options: COLOUR_NAMES },
   ],
 } as const;
 
@@ -39,7 +39,7 @@ const swatch = (name: string | undefined) => {
   return COLOURS[key] ?? COLOURS.forest;
 };
 
-// The tile behind a drawing: the product colour mixed into the sand tile at 12%.
+// The tile behind a drawing: the product color mixed into the sand tile at 12%.
 function tint(hex: string) {
   const base = [0xef, 0xe9, 0xdf];
   return '#' + base.map((b, i) => Math.round(b + (parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16) - b) * 0.12).toString(16).padStart(2, '0')).join('');

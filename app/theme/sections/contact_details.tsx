@@ -18,9 +18,9 @@ export const schema = {
     { id: 'hours_label', type: 'text', label: 'Hours label', retired: true },
     { id: 'hours', type: 'textarea', label: 'Opening hours (one line per line)' },
     { id: 'social_label', type: 'text', label: 'Social links label', retired: true },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
 } as const;
 

@@ -21,9 +21,9 @@ export const schema = {
     { id: 'details', type: 'text', label: 'Attributes on the label, in order (comma-separated)', default: 'Year, Medium, Dimensions', fill: true },
     { id: 'show_price', type: 'select', label: 'Price', options: ['show', 'hide'], default: 'show' },
     { id: 'quick_add', type: 'select', label: 'Add button (only for a work with nothing to choose)', options: ['hide', 'show'], default: 'hide' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
 } as const;
 

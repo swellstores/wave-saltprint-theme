@@ -3,7 +3,7 @@ import { Container, Heading, RichText } from 'ui-kit';
 
 // A content page from the store (Content › Pages in the dashboard): its title and its text, both written there. On a
 // content page's own address it is the page's own (the page's heading, h1); another page shown here has an h2. Wide:
-// lined up with the sections around it (the text still at most 72 characters a line); narrow: a centred column.
+// lined up with the sections around it (the text still at most 72 characters a line); narrow: a centered column.
 export const schema = {
   label: 'Page content',
   fields: [

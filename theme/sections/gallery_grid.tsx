@@ -28,9 +28,9 @@ export const schema = {
     { id: 'show_filters', type: 'select', label: 'Filters (a collection page)', options: ['show', 'hide'], default: 'show' },
     { id: 'search_box', type: 'select', label: 'Search box and result count (the search page)', options: ['hide', 'show'], default: 'hide' },
     { id: 'tone', type: 'select', label: 'Background', options: ['page', 'muted'], default: 'page' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
 } as const;
 

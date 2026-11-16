@@ -9,7 +9,7 @@ import { Breadcrumbs, Container, Icon, Image, ProductForm, RichText, safeUrl, Se
 // ("12 of 50 left" when Swell's count is known), and ticks for facts such as signed or certificate; then the buying
 // choices (sizes, frames and papers with their prices and swatches, add-ons), the merchant's service lines, up-sells,
 // the work's description, every attribute, the merchant's notes and a sizes and framing guide. All from the store.
-// The artist and edition attributes, the size's units, the quantity box and the sold work's enquiry link are the theme's
+// The artist and edition attributes, the size's units, the quantity box and the sold work's inquiry link are the theme's
 // own settings (site.theme_settings).
 export const schema = {
   label: 'Artwork details',
@@ -56,7 +56,7 @@ const namesOf = (v?: string) => String(v ?? '').split(',').map((s) => s.trim().t
 const attributeOf = (p: ProductData, name: string) => (p.attributes ?? []).find((x) => x && x.values.length && (x.name.trim().toLowerCase() === name || x.id.toLowerCase() === name));
 const attrOf = (p: ProductData, name: string) => attributeOf(p, name)?.values.join(', ') ?? '';
 
-// A size in centimetres from words like "50 × 70 cm", "16 x 20 in", "297 x 420 mm" or "A3" (unit: the size's own, else
+// A size in centimeters from words like "50 × 70 cm", "16 x 20 in", "297 x 420 mm" or "A3" (unit: the size's own, else
 // the store's: inches for a US store); null when it holds none.
 const PAPER: Record<string, [number, number]> = { a0: [84.1, 118.9], a1: [59.4, 84.1], a2: [42, 59.4], a3: [29.7, 42], a4: [21, 29.7], a5: [14.8, 21] };
 function sizeOf(text: string, inches: boolean): { w: number; h: number; unit: 'cm' | 'in' } | null {

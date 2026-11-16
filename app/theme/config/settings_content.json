@@ -35,8 +35,8 @@
           "description": "With a mouse, pointing at a work shows its second photo, such as the work framed or in a room."
         },
         {
-          "id": "card_swatches", "label": "Frame or colour swatches under each work", "type": "toggle", "default": false,
-          "description": "From the first option whose values have swatch colours or images, such as frames."
+          "id": "card_swatches", "label": "Frame or color swatches under each work", "type": "toggle", "default": false,
+          "description": "From the first option whose values have swatch colors or images, such as frames."
         },
         {
           "id": "card_quick_add", "label": "Add button under works with nothing to choose", "type": "toggle", "default": false,
@@ -54,7 +54,7 @@
             { "value": "both", "label": "As written, with the other unit beside it" },
             { "value": "as_written", "label": "As written only" }
           ],
-          "description": "The other unit is inches beside a size in centimetres, and centimetres beside one in inches."
+          "description": "The other unit is inches beside a size in centimeters, and centimeters beside one in inches."
         },
         {
           "id": "quantity_box", "label": "Quantity box", "type": "toggle", "default": false,

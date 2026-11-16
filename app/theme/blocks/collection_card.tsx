@@ -241,7 +241,7 @@ const ART: Record<string, (c: string) => ReactElement> = Object.fromEntries(
 );
 
 
-// Three products from the collection on a tinted ground: [artwork, colour] for the left, centre and right.
+// Three products from the collection on a tinted ground: [artwork, color] for the left, center and right.
 const GROUPS: Record<string, { ground: string; items: string[][] }> = {
   day: { ground: '#e3e8df', items: [['bottle', 'lake'], ['daypack', 'forest'], ['fleece', 'plum']] },
   overnight: { ground: '#ede3d6', items: [['lamp', 'amber'], ['tent', 'ochre'], ['pack', 'bark']] },

@@ -4,7 +4,7 @@ import { Breadcrumbs, Container, Heading, Icon, Image, pricesHiddenFor, ProductF
 
 // Everything about the product comes from the store: its name, photos, price, options, stock, attributes, purchase
 // options, bundle items, category and rating. The fields here are the merchant's own promises and notes; fixed words
-// come from Store text. The retired fields held a hand-made product (name, price, photos, colours,
+// come from Store text. The retired fields held a hand-made product (name, price, photos, colors,
 // sizes, reviews, specifications, links) or a badge every product would show: templates that still hold them save and
 // render, and they are not shown.
 export const schema = {
@@ -57,8 +57,8 @@ export const schema = {
     { id: 'quick_specs', type: 'list', label: 'Key specifications', retired: true, item: [{ id: 'label', type: 'text' }, { id: 'value', type: 'text' }] },
     { id: 'image', type: 'image', label: 'Image', retired: true },
     { id: 'artwork', type: 'text', label: 'Artwork', retired: true },
-    { id: 'colour_label', type: 'text', label: 'Colour label', retired: true },
-    { id: 'colours', type: 'list', label: 'Colours', retired: true, item: [{ id: 'swatch', type: 'text' }, { id: 'name', type: 'text' }] },
+    { id: 'colour_label', type: 'text', label: 'Color label', retired: true },
+    { id: 'colours', type: 'list', label: 'Colors', retired: true, item: [{ id: 'swatch', type: 'text' }, { id: 'name', type: 'text' }] },
     { id: 'size_label', type: 'text', label: 'Size label', retired: true },
     { id: 'sizes', type: 'list', label: 'Sizes', retired: true, item: [{ id: 'label', type: 'text' }] },
     { id: 'selected_size', type: 'text', label: 'Selected size', retired: true },

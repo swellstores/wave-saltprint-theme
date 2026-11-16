@@ -11,7 +11,7 @@
       "photos": "List of a work's photos (screen readers)",
       "about": "Heading of a work's description",
       "details": "Heading of a work's attributes table",
-      "size_cm": "A size in centimetres ({width} and {height} are filled in)",
+      "size_cm": "A size in centimeters ({width} and {height} are filled in)",
       "size_in": "A size in inches ({width} and {height} are filled in)",
       "ask": "Link on a sold work's page that writes to the store about similar work"
     },

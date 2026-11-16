@@ -13,8 +13,8 @@ export const schema = {
     { id: 'note', type: 'text', label: 'Small print' },
     { id: 'subscribed_message', type: 'text', label: 'Message after subscribing', retired: true },
     { id: 'subscribe_failed_message', type: 'text', label: 'Message when subscribing fails', retired: true },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
   ],
 } as const;
 
