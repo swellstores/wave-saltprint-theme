@@ -71,7 +71,7 @@ export const schema = {
 type Props = {
   blocks?: ReactElement[]; // core text blocks, under the buy box
   t: Translate; show_quantity?: string; pairs?: ProductList | null;
-  product?: ProductData | null; site?: SiteInfo;     show_attributes?: string;   points?: { icon?: string; text?: string }[]; details?: { title?: string; body?: string }[];
+  product?: ProductData | null; site?: SiteInfo;     show_attributes?: string;   points?: { icon?: 'truck' | 'return' | 'shield' | 'leaf' | 'clock' | 'check'; text?: string }[]; details?: { title?: string; body?: string }[];
 };
 
 // The gallery: the selected variant's photo (else the product's first) large, marked for the platform script, which

@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import type { ReactElement } from 'react';
-import type { ProductList, Translate } from 'ui-kit';
+import type { ProductList, SiteInfo, Translate } from 'ui-kit';
 import { Container, Heading, Pagination, pricesHiddenFor, ProductCard, QuickAdd, SearchBox, SortSelect } from 'ui-kit';
 
 // The shopper's search: a search box (with the store's suggestions as they type), then the results for their query
@@ -59,7 +59,7 @@ export const schema = {
 
 type Props = {
   t: Translate;
-    popular?: { label?: string; href?: string }[]; columns?: string; card?: string; products?: ProductList | null; show_sort?: string;
+    popular?: { label?: string; href?: string }[]; columns?: string; card?: string; products?: ProductList | null; show_sort?: string; site?: SiteInfo;
       blocks: ReactElement[];
 };
 

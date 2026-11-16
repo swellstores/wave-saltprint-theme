@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import type { ReactElement } from 'react';
-import type { ProductList, Translate } from 'ui-kit';
+import type { ProductList, SiteInfo, Translate } from 'ui-kit';
 import { ActiveFilters, Container, Eyebrow, FilterForm, Heading, Icon, Pagination, pricesHiddenFor, ProductCard, QuickAdd, sectionColours, SortSelect } from 'ui-kit';
 
 // The store's products (Store products). On a collection page's own list it also shows the list's count, sort, filters
@@ -61,7 +61,7 @@ export const schema = {
 type Props = {
   t: Translate; show_count?: string; card?: string;
   eyebrow?: string; heading?: string; link_label?: string; link_href?: string; columns?: string; tone?: string; products?: ProductList | null;
-  show_sort?: string;   show_filters?: string; background_colour?: string; text_colour?: string; accent_colour?: string;         blocks: ReactElement[];
+  show_sort?: string;   show_filters?: string; background_colour?: string; text_colour?: string; accent_colour?: string; site?: SiteInfo;         blocks: ReactElement[];
 };
 
 // The page's own list (a collection's, which has sort options) gets a bar with its count and sort, its filters behind a

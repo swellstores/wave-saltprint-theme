@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import type { ReactElement } from 'react';
-import type { CartData, ProductList, Translate } from 'ui-kit';
+import type { CartData, ProductList, SiteInfo, Translate } from 'ui-kit';
 import { CartNote, CartTotals, Container, CouponForm, Notice, pricesHiddenFor, SellList } from 'ui-kit';
 
 // The cart's totals (from the cart: subtotal, discount, shipping and tax once they are known, total), its coupon (a plain
@@ -37,7 +37,7 @@ export const schema = {
 
 type Props = {
   t: Translate;
-  cart?: CartData | null;   note?: string; cross_sells?: ProductList | null; show_note?: string;
+  cart?: CartData | null;   note?: string; cross_sells?: ProductList | null; show_note?: string; site?: SiteInfo;
   blocks?: ReactElement[];
 };
 
