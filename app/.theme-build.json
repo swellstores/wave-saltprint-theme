@@ -4,7 +4,7 @@
   "theme": "../../theme-art",
   "files": {
     ".gitignore": "733961d725dbb9949a0c56081b74be6b056cdca54a228e40141b6d051dd63ecb",
-    "DESCRIPTION.md": "acf1ae8c08d9ffa1bf349ed034ba27050fa9e59b95820b1f3ce5c7b3d742ccec",
+    "DESCRIPTION.md": "9a65a11875f1b6bc3e4313b7183256692dea2940b3d38c2ed8b90a7b8c056fb6",
     "swell.json": "cc94c2bbf6f1ba97d0be62da99ae9539d8719cc7ffb7d20abf2f44801a159fea",
     "theme/blocks/collection_card.tsx": "ad37d0f7982a46f931a5ea0cd1cb215a4186e41ac147c1dd4e3e099ab72f94f8",
     "theme/blocks/hotspot.tsx": "b6384925cc674f15cc1fb1e4c30edb10e668bcbdc4c84a7633f6fd219f21ba94",
