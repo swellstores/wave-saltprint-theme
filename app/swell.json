@@ -4,7 +4,6 @@
   "type": "theme",
   "version": "0.1.0",
   "description": "A gallery theme for artists, photographers, print shops and makers",
-  "full_description": "A gallery theme for artists, photographers, print shops, ceramicists and makers: every work shown whole, at its own proportions, with a wall label; sizes, frames and papers with their prices; numbered limited editions; artist pages; a wall view at true scale; studio stories, exhibitions and commissions.",
   "theme": {
     "storefront": {
       "app": "wave"
