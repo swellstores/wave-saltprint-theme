@@ -43,7 +43,7 @@
     "theme/sections/featured_work.tsx": "4996b9ddeca45aaed6f234dda4c0908d989a31818173cbd126461d998f832144",
     "theme/sections/footer.tsx": "e50dd7457eacdbf2afdb27a15c84eb84eeb02c068592e79dc63953bc8534a26f",
     "theme/sections/gallery_grid.tsx": "d9c63321a1ca669e7d6d6ccc25c05c6f55c7da97d42485811198129a9faa7c06",
-    "theme/sections/header.tsx": "8565715eda32561c7187b98c866eb7028d471368299aabf64feecf03baae6327",
+    "theme/sections/header.tsx": "8eee061282fadf5a284cf8d6671d253246eac234ac814ebff2c174869029de7b",
     "theme/sections/installation_view.tsx": "55f306d65b51615e0c5e8d294caca76faa293e49281a8873f0b2a6cf225ca491",
     "theme/sections/login_form.tsx": "a73a0ead218d61d47b86a4f480986746ae9951bdd358312604052a23dfc645be",
     "theme/sections/not_found.tsx": "a5537e1cf29b681264cdd66a787b2e655b6f0681f7fba05ed9fe08ca80269aa2",

@@ -72,8 +72,13 @@ function foldOf(menu: MenuData | null | undefined, links: number, logo: number, 
 // layout centered: the logo in the middle of its row (search on the left, account and cart on the right), the menu on a
 // row of its own under it. over_hero yes: on the home page only, the header sits over the page's first section with no
 // background or rule and light text (its own text color when set), and scrolls away with it; elsewhere it is as ever.
+// It is placed from the top of the platform's wrapper (header-over makes the wrapper its containing block), which is where
+// the header comes in the page: so under the header group's announcement bar when there is one (the bar stays in view,
+// the header over the top of the first section below it) and at the top of the page without one. The editor's frames
+// already place every section from its wrapper, so the canvas and the site agree.
 export const styles = `
 &:has(.uk-header-sticky) { position: sticky; top: 0; z-index: 50; }
+&:has(.header-over) { position: relative; }
 &:has(.uk-header-sticky) [id="main-content"] { scroll-margin-top: 999999px; }
 `;
 
@@ -131,7 +136,7 @@ export default function Header({ t, menu, site, blocks, layout, over_hero, ...co
     const centered = layout === 'centered';
     return (
       <>
-        <header className={sticky ? (centered ? 'uk-header-sticky uk-header-sticky--centered' : 'uk-header-sticky') : undefined} style={{ position: over ? 'absolute' : 'sticky', top: 0, left: over ? 0 : undefined, right: over ? 0 : undefined, zIndex: 50, background: over ? undefined : 'var(--uk-color-bg)', borderBottom: over ? undefined : '1px solid var(--uk-color-line)', ...sectionColours(over ? { ...colours, text_colour: colours.text_colour || '#ffffff' } : colours) }}>
+        <header className={over ? 'header-over' : sticky ? (centered ? 'uk-header-sticky uk-header-sticky--centered' : 'uk-header-sticky') : undefined} style={{ position: over ? 'absolute' : 'sticky', top: 0, left: over ? 0 : undefined, right: over ? 0 : undefined, zIndex: 50, background: over ? undefined : 'var(--uk-color-bg)', borderBottom: over ? undefined : '1px solid var(--uk-color-line)', ...sectionColours(over ? { ...colours, text_colour: colours.text_colour || '#ffffff' } : colours) }}>
           <Container>
             <div style={{ display: 'grid', gridTemplateColumns: centered ? 'minmax(0, 1fr) auto minmax(0, 1fr)' : 'auto minmax(0, 1fr) auto', alignItems: 'center', gap: 'clamp(8px, 3vw, 32px)', minHeight: 76 }}>
               {centered ? (
