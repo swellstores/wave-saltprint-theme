@@ -1,6 +1,6 @@
 {
   "note": "Written by wave/dev/build-theme.mjs. Do not edit files here: edit the core or the theme folder, then build.",
-  "core": "../../wave/theme-core",
+  "core": "../../theme-core",
   "theme": "../../theme-art",
   "files": {
     ".gitignore": "733961d725dbb9949a0c56081b74be6b056cdca54a228e40141b6d051dd63ecb",
@@ -55,7 +55,7 @@
     "theme/sections/product_details.tsx": "c5ffb21c1fab78e32f6cf8b933dd9a7b4699a7c54b7b0280035b29b499a576d1",
     "theme/sections/product_grid.tsx": "944c64f885ada7633ba441780853a60462d2a477ff687109331e87cffd657d89",
     "theme/sections/search_results.tsx": "b53c7decb404536571f528966765c7e123510863cd75f04c53fc8356021b277d",
-    "theme/sections/studio_note.tsx": "26d1572173fb01664dca8eed1eed155740ae4ef1d52636470389a2751889913e",
+    "theme/sections/studio_note.tsx": "3cb512b1ef00763319063cbf53b8a3254a66217aa0c855381e53933020f200cc",
     "theme/sections/wall_view.tsx": "5a8df84f059d4754bd12ef1be16b882d5dc912f0103646a711a2bfce3648f5a2",
     "theme/templates/account-login.json": "bcd28eb0a003b26774b0de1fcb1e4321803083099cb153b63d7f4d61d6d3cc6a",
     "theme/templates/account.json": "bea81cfb0f744380e6717081d7e8715ad32561576c5b9ce4ccde13dca99b8c2c",
@@ -65,7 +65,7 @@
     "theme/templates/categories.json": "4f3e4dfef7fdfccd119b75fa13761375e6dca8b04cfa006689d68015dcef2e76",
     "theme/templates/collection.artist.json": "84e9c968e3993099ce169b7eaf08b712de1da2cda1e9c18f6c1faaf999d8d4a0",
     "theme/templates/collection.json": "a377b0d0579d290eb9dd8aec702fd4ed417b77797a7ede8e38825fa798fa7d82",
-    "theme/templates/home.json": "c1d286626e820babd27a22c5a23e293616ac7ce52f23ba9d73ccc99d94d909d8",
+    "theme/templates/home.json": "2dcc3fa363fb4c6f4eae1c0b531a0462aa83312df42b562cab44f719bc242cea",
     "theme/templates/not-found.json": "076922e853005f49e999999de609e12ff5b5fb17aad6fc4ab8f42c9be5178201",
     "theme/templates/page.artists.json": "cccb2e46cdcd96788d48c0ccb993b457abc3da0cecd8a3483312feca68da484f",
     "theme/templates/page.commissions.json": "646ac498bea6699e8ad39c14f025d8a0e3cce297e7666b9f2faa81967b1bf27d",

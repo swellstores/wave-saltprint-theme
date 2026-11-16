@@ -13,7 +13,7 @@ export const schema = {
     { id: 'heading', type: 'text', label: 'Heading (blank: the page\'s title)' },
     { id: 'text', type: 'textarea', label: 'Text (blank: the page\'s opening paragraphs)' },
     { id: 'signature', type: 'text', label: 'Signature (e.g. the artist\'s name)' },
-    { id: 'link_label', type: 'text', label: 'Link to the page', default: 'Read more' },
+    { id: 'link_label', type: 'text', label: 'Link to the page', default: 'About the studio' },
     { id: 'layout', type: 'select', label: 'Photo side', options: ['left', 'right'], default: 'left' },
     { id: 'tone', type: 'select', label: 'Background', options: ['page', 'muted'], default: 'page' },
     { id: 'background_colour', type: 'color', label: 'Background color' },
