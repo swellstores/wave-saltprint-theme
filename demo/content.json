@@ -2239,37 +2239,6 @@
         "product"
       ],
       "sections": {
-        "artwork": {
-          "promises": [
-            {
-              "icon": "box",
-              "text": "Prints ship rolled in a tube within 3 working days"
-            },
-            {
-              "icon": "clock",
-              "text": "Framed works and originals ship crated within 10 days"
-            },
-            {
-              "icon": "return",
-              "text": "Returns within 14 days"
-            },
-            {
-              "icon": "shield",
-              "text": "Signed by the artist"
-            }
-          ],
-          "notes": [
-            {
-              "title": "Shipping and framing",
-              "body": "Unframed prints ship rolled in a sturdy tube. Framed works, originals and ceramics ship crated and insured.\n\nOur frames are solid oak or white-painted ash with museum glass and an acid-free mount."
-            },
-            {
-              "title": "Care",
-              "body": "Hang out of direct sunlight and away from damp walls. Dust the frame with a dry cloth."
-            }
-          ],
-          "guide": "sizes-and-framing"
-        },
         "wall-view": {
           "room": {
             "$image": "wall_room"
@@ -2279,6 +2248,121 @@
           "spot_y": "35",
           "text": "Choose a size to see the work at true scale."
         }
+      },
+      "blocks": {
+        "artwork": [
+          {
+            "type": "product_breadcrumbs"
+          },
+          {
+            "type": "artist_name"
+          },
+          {
+            "type": "product_title"
+          },
+          {
+            "type": "product_rating"
+          },
+          {
+            "type": "wall_label",
+            "props": {
+              "details": "Year, Medium, Dimensions",
+              "dimensions": "Dimensions",
+              "facts": "Signed, Certificate"
+            }
+          },
+          {
+            "type": "sold_notice"
+          },
+          {
+            "type": "product_price"
+          },
+          {
+            "type": "variant_picker"
+          },
+          {
+            "type": "purchase_options"
+          },
+          {
+            "type": "work_addons",
+            "props": {
+              "products": {
+                "from": "cross_sells",
+                "limit": 2
+              }
+            }
+          },
+          {
+            "type": "product_quantity"
+          },
+          {
+            "type": "add_to_cart"
+          },
+          {
+            "type": "service_lines",
+            "props": {
+              "promises": [
+                {
+                  "icon": "box",
+                  "text": "Prints ship rolled in a tube within 3 working days"
+                },
+                {
+                  "icon": "clock",
+                  "text": "Framed works and originals ship crated within 10 days"
+                },
+                {
+                  "icon": "return",
+                  "text": "Returns within 14 days"
+                },
+                {
+                  "icon": "shield",
+                  "text": "Signed by the artist"
+                }
+              ]
+            }
+          },
+          {
+            "type": "pairs_with",
+            "props": {
+              "products": {
+                "from": "up_sells",
+                "limit": 3
+              }
+            }
+          },
+          {
+            "type": "about_work",
+            "props": {
+              "open": "open"
+            }
+          },
+          {
+            "type": "work_details",
+            "props": {
+              "attributes": "show"
+            }
+          },
+          {
+            "type": "collapsible_row",
+            "props": {
+              "title": "Shipping and framing",
+              "text": "Unframed prints ship rolled in a sturdy tube. Framed works, originals and ceramics ship crated and insured.\n\nOur frames are solid oak or white-painted ash with museum glass and an acid-free mount."
+            }
+          },
+          {
+            "type": "collapsible_row",
+            "props": {
+              "title": "Care",
+              "text": "Hang out of direct sunlight and away from damp walls. Dust the frame with a dry cloth."
+            }
+          },
+          {
+            "type": "framing_guide",
+            "props": {
+              "guide": "sizes-and-framing"
+            }
+          }
+        ]
       }
     },
     {

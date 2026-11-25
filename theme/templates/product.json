@@ -6,23 +6,103 @@
       "type": "artwork_details",
       "props": {
         "product": "current",
-        "details": "Year, Medium, Dimensions",
-        "dimensions": "Dimensions",
-        "facts": "Signed, Certificate",
-        "wall": "muted",
-        "addons": {
-          "from": "cross_sells",
-          "limit": 2
+        "wall": "muted"
+      },
+      "blocks": [
+        {
+          "id": "product_breadcrumbs",
+          "type": "product_breadcrumbs",
+          "props": {}
         },
-        "pairs": {
-          "from": "up_sells",
-          "limit": 3
+        {
+          "id": "artist_name",
+          "type": "artist_name",
+          "props": {}
         },
-        "promises": [],
-        "description": "open",
-        "show_details": "show",
-        "notes": []
-      }
+        {
+          "id": "product_title",
+          "type": "product_title",
+          "props": {}
+        },
+        {
+          "id": "product_rating",
+          "type": "product_rating",
+          "props": {}
+        },
+        {
+          "id": "wall_label",
+          "type": "wall_label",
+          "props": {
+            "details": "Year, Medium, Dimensions",
+            "dimensions": "Dimensions",
+            "facts": "Signed, Certificate"
+          }
+        },
+        {
+          "id": "sold_notice",
+          "type": "sold_notice",
+          "props": {}
+        },
+        {
+          "id": "product_price",
+          "type": "product_price",
+          "props": {}
+        },
+        {
+          "id": "variant_picker",
+          "type": "variant_picker",
+          "props": {}
+        },
+        {
+          "id": "purchase_options",
+          "type": "purchase_options",
+          "props": {}
+        },
+        {
+          "id": "work_addons",
+          "type": "work_addons",
+          "props": {
+            "products": {
+              "from": "cross_sells",
+              "limit": 2
+            }
+          }
+        },
+        {
+          "id": "product_quantity",
+          "type": "product_quantity",
+          "props": {}
+        },
+        {
+          "id": "add_to_cart",
+          "type": "add_to_cart",
+          "props": {}
+        },
+        {
+          "id": "pairs_with",
+          "type": "pairs_with",
+          "props": {
+            "products": {
+              "from": "up_sells",
+              "limit": 3
+            }
+          }
+        },
+        {
+          "id": "about_work",
+          "type": "about_work",
+          "props": {
+            "open": "open"
+          }
+        },
+        {
+          "id": "work_details",
+          "type": "work_details",
+          "props": {
+            "attributes": "show"
+          }
+        }
+      ]
     },
     {
       "id": "wall-view",
