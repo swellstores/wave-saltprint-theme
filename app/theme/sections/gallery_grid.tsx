@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import type { ProductData, ProductList, SiteInfo, Translate } from 'ui-kit';
-import { ActiveFilters, Container, Eyebrow, FilterForm, Heading, Icon, Image, Pagination, Price, QuickAdd, SearchBox, sectionColours, SortSelect, Stars, SwatchDot } from 'ui-kit';
+import { ActiveFilters, CardRating, Container, Eyebrow, FilterForm, Heading, Icon, Image, Pagination, Price, QuickAdd, SearchBox, sectionColours, SortSelect, SwatchDot } from 'ui-kit';
 
 // Works as a gallery hangs them: each one whole, at its own proportions (never cropped), with a wall label under it:
 // the artist (an attribute the merchant names), the title, its rating (only from a reviews app), the attributes chosen
@@ -99,13 +99,7 @@ function Work({ p, level, priority, sizes, o, t }: {
         <div className="gg-cap">
           {artist ? <p className="gg-artist">{artist}</p> : null}
           {level === 3 ? <h3 className="gg-title">{p.name}</h3> : <h2 className="gg-title">{p.name}</h2>}
-          {p.rating && p.rating.count > 0 ? (
-            <p className="gg-rating">
-              <Stars average={p.rating.average} />
-              <span aria-hidden="true">{`(${p.rating.count})`}</span>
-              <span className="uk-visually-hidden">{t('product.rated', { average: p.rating.average, count: p.rating.count })}</span>
-            </p>
-          ) : null}
+          <CardRating rating={p.rating} label={(average, count) => t('product.rated', { average, count })} />
           {meta ? <p className="gg-meta">{meta}</p> : null}
           {edition ? <p className="gg-meta gg-edition">{edition}</p> : null}
           {(o.price && p.price) || status ? (
@@ -260,10 +254,10 @@ export const styles = `
 & .gg-cap { display: grid; gap: 3px; margin-top: var(--uk-space-4); }
 & .gg-artist { margin: 0; font-size: var(--uk-text-sm); font-weight: 600; letter-spacing: .01em; color: var(--uk-color-ink); }
 & .gg-title { margin: 0; font-family: var(--uk-font-heading); font-size: calc(var(--uk-text-md) + 2px); font-style: italic; font-weight: 400; line-height: 1.3; color: var(--uk-color-heading); text-wrap: balance; }
-& .gg-rating { display: flex; align-items: center; gap: 6px; margin: 0; font-size: var(--uk-text-xs); color: var(--uk-color-text-muted); }
-& .gg-rating .uk-stars { gap: 2px; color: var(--uk-color-highlight); }
-& .gg-rating .uk-stars > svg { stroke: none; }
-& .gg-rating .uk-stars > svg[fill="none"] { display: none; }
+& .uk-card-rating { display: flex; align-items: center; gap: 6px; margin: 0; font-size: var(--uk-text-xs); color: var(--uk-color-text-muted); line-height: inherit; }
+& .uk-card-rating .uk-stars { gap: 2px; color: var(--uk-color-highlight); }
+& .uk-card-rating .uk-stars > svg { stroke: none; }
+& .uk-card-rating .uk-stars > svg[fill="none"] { display: none; }
 & .gg-meta { margin: 0; font-size: var(--uk-text-sm); line-height: 1.45; color: var(--uk-color-text-muted); }
 & .gg-buy { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--uk-space-3); margin: 4px 0 0; font-size: var(--uk-text-sm); color: var(--uk-color-ink); font-variant-numeric: tabular-nums; }
 & .gg-buy .uk-price { font-weight: 400; }
