@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 import type { ImageData, ProductData, SiteInfo, Translate } from 'ui-kit';
-import { Container, Icon, Image, Price, QuickAdd, sectionColours } from 'ui-kit';
+import { Container, Icon, Image, Price, QuickAdd, sectionColours, Stars } from 'ui-kit';
 
-// One work hung large on a quiet wall, with its wall label beside it: the artist, the title, the attributes the
-// merchant picks, the edition and the price, and a link to the work. A new store shows its first work (the store's own
-// order), so the home page opens finished; the merchant can pick another, or hang a photo (an installation view) in its
-// place. The work's page holds the full buying choices. The artist and edition attributes are the theme's own settings
-// (site.theme_settings), shared with the cards and the work's page.
+// One work hung large on a quiet wall, with its wall label beside it: the artist, the title, its rating (only from a
+// reviews app), the attributes the merchant picks, the edition and the price, and a link to the work. A new store shows
+// its first work (the store's own order), so the home page opens finished; the merchant can pick another, or hang a
+// photo (an installation view) in its place. The work's page holds the full buying choices. The artist and edition
+// attributes are the theme's own settings (site.theme_settings), shared with the cards and the work's page.
 export const schema = {
   label: 'Featured work',
   fields: [
@@ -100,6 +100,13 @@ export default function FeaturedWork(p: Props) {
                 ? <p className="fw-work"><a href={work.url}>{work.name}</a></p>
                 : <Title top={top} className="fw-title fw-title--work"><a href={work.url}>{work.name}</a></Title>
             ) : null}
+            {work?.rating && work.rating.count > 0 ? (
+              <p className="fw-rating">
+                <Stars average={work.rating.average} />
+                <span aria-hidden="true">{`(${work.rating.count})`}</span>
+                <span className="uk-visually-hidden">{t('product.rated', { average: work.rating.average, count: work.rating.count })}</span>
+              </p>
+            ) : null}
             {meta.length ? <p className="fw-meta">{meta.map((m, i) => <span key={i}>{i ? <span className="uk-visually-hidden">, </span> : null}{m}</span>)}</p> : null}
             {edition ? <p className="fw-edition">{edition}</p> : null}
             {paragraphs.map((x, i) => <p key={i} className="fw-text">{x}</p>)}
@@ -138,6 +145,10 @@ export const styles = `
 & .fw-work { margin: 0; font-family: var(--uk-font-heading); font-size: var(--uk-heading-sm); font-style: italic; line-height: 1.25; color: var(--uk-color-heading); }
 & .fw-title a, & .fw-work a { color: inherit; text-decoration: none; }
 & .fw-title a:hover, & .fw-work a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
+& .fw-rating { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--uk-text-sm); color: var(--uk-color-text-muted); }
+& .fw-rating .uk-stars { gap: 2px; color: var(--uk-color-highlight); }
+& .fw-rating .uk-stars > svg { stroke: none; }
+& .fw-rating .uk-stars > svg[fill="none"] { display: none; }
 & .fw-meta { display: grid; gap: 2px; margin: var(--uk-space-2) 0 0; font-size: var(--uk-text-sm); color: var(--uk-color-text-muted); }
 & .fw-edition { margin: var(--uk-space-1) 0 0; font-size: var(--uk-text-sm); color: var(--uk-color-ink); }
 & .fw-text { margin: var(--uk-space-3) 0 0; color: var(--uk-color-text-muted); }

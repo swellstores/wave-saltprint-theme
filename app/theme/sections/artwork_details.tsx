@@ -60,6 +60,16 @@ export const schema = {
       { type: 'about_work', props: { open: 'open' } }, { type: 'work_details', props: { attributes: 'show' } },
     ],
     required: ['add_to_cart'],
+    migrate: [
+      { block: 'wall_label', props: { details: 'details', dimensions: 'dimensions', facts: 'facts' } },
+      { block: 'work_addons', props: { products: 'addons' } },
+      { block: 'pairs_with', props: { products: 'pairs' } },
+      { add: 'service_lines', props: { promises: 'promises' }, before: 'pairs_with' },
+      { block: 'about_work', when: { description: 'folded' }, set: { open: 'folded' } },
+      { block: 'work_details', when: { show_details: 'hide' }, set: { attributes: 'hide' } },
+      { add: 'collapsible_row', items: 'notes', props: { title: 'title', text: 'body' }, set: { open: 'closed' }, after: 'work_details' },
+      { add: 'framing_guide', props: { guide: 'guide' }, after: 'work_details' },
+    ],
   },
 } as const;
 
@@ -145,7 +155,7 @@ export const styles = `
 & .aw--sold :is([data-block-type="product_price"], [data-block-type="variant_picker"], [data-block-type="purchase_options"], [data-block-type="work_addons"], [data-block-type="product_quantity"], [data-block-type="add_to_cart"]) { display: none !important; }
 & .aw--noqty [data-block-type="product_quantity"] { display: none !important; }
 & .aw-info [data-block-type="product_title"] > .uk-heading { margin: 0 !important; font-family: var(--uk-font-heading); font-size: var(--uk-heading-lg); font-weight: 400; font-style: italic; line-height: 1.08; letter-spacing: -.012em; color: var(--uk-color-heading); text-wrap: balance; }
-& .aw-info [data-block-type="product_rating"] > p { gap: 8px !important; margin: 0 !important; }
+& .aw-info .uk-product-rating { gap: 8px; margin: 0; }
 & .aw-info [data-block-type="product_rating"] .uk-stars { gap: 2px; color: var(--uk-color-highlight); }
 & .aw-info [data-block-type="product_rating"] .uk-stars > svg { width: 14px; height: 14px; stroke: none; }
 & .aw-info [data-block-type="product_rating"] .uk-stars > svg[fill="none"] { display: none; }
@@ -155,7 +165,7 @@ export const styles = `
 & .aw-info .uk-option--swatches .uk-swatch { width: 22px; height: 22px; border-radius: 1px; margin-right: 10px; }
 & .aw-promises { display: grid; gap: var(--uk-space-2); margin: 0; padding: 0; list-style: none; font-size: var(--uk-text-sm); color: var(--uk-color-text-muted); }
 & .aw-promises .uk-icon { color: var(--uk-color-ink); }
-& .aw-info [data-block-type="pairs_with"] h2 { margin: 0 0 var(--uk-space-3) !important; font-size: 12px !important; font-weight: 600 !important; letter-spacing: .14em; text-transform: uppercase; color: var(--uk-color-text-muted) !important; }
+& .aw-info .uk-pairs-heading { margin: 0 0 var(--uk-space-3); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--uk-color-text-muted); }
 & .aw-prose { font-size: var(--uk-text-md); line-height: 1.65; }
 & .aw-prose > :last-child { margin-bottom: 0; }
 & .aw-guide { overflow-x: auto; font-size: var(--uk-text-sm); }
