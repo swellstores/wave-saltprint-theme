@@ -7,6 +7,7 @@ import { Hotspot, pricesHiddenFor } from 'ui-kit';
 const STEPS = ['5', '10', '15', '20', '25', '30', '35', '40', '45', '50', '55', '60', '65', '70', '75', '80', '85', '90', '95'];
 export const schema = {
   label: 'Product pin',
+  icon: 'pin',
   fields: [
     { id: 'product', type: 'product', label: 'Product' },
     { id: 'x', type: 'select', label: 'Across the photo (%)', options: STEPS, default: '50' },

@@ -3,7 +3,7 @@ import { pricesHiddenFor, ProductOptions, sectionProduct } from 'ui-kit';
 
 // A product section's block: the product's options (sizes, colors, text and add-on choices), in its section's one
 // product form wherever this block sits. Nothing for a product without options.
-export const schema = { label: 'Variant picker', icon: 'list', fields: [] } as const;
+export const schema = { label: 'Variant picker', icon: 'swatch', fields: [] } as const;
 
 type Props = { t: Translate; site?: SiteInfo; section?: SectionContext };
 

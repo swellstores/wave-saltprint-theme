@@ -5,6 +5,7 @@ import { RichText } from 'ui-kit';
 // saved before it was rich reads as before, its line breaks kept. Empty: nothing.
 export const schema = {
   label: 'Text',
+  icon: 'text',
   fields: [
     { id: 'text', type: 'richtext', label: 'Text' },
   ],

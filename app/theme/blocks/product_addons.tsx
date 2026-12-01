@@ -6,7 +6,7 @@ import { pricesHiddenFor, productFormId, quickAddable, sectionProduct } from 'ui
 // itself, at most two. Nothing without any, or while prices are hidden.
 export const schema = {
   label: 'Add-ons',
-  icon: 'list',
+  icon: 'checkbox',
   fields: [
     { id: 'products', type: 'product_list', label: 'Add-ons (the product\'s cross-sells)', max: 2, default: { from: 'cross_sells', limit: 2 } },
   ],

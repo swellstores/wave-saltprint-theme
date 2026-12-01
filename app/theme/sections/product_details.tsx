@@ -11,10 +11,21 @@ import { Container, Icon, Image, pricesHiddenFor, ProductInfo } from 'ui-kit';
 // product would show, or what blocks hold now (the quantity box, attributes, up-sells, promises and details: a template
 // from before blocks gets them as blocks, blocks-migrate.ts); templates that still hold them save and render, and they
 // are not shown.
+// The settings (2026-11-30) lay out the photos: their side, the gallery (thumbnails below or beside the large photo, or
+// every photo large in a stacked grid), the photos' shape and fit, a zoom, which column stays in view on wide screens
+// and the columns' widths. Their defaults are the layout from before them, markup and all: a setting only changes the
+// page when it is changed.
 export const schema = {
   label: 'Product details',
   fields: [
     { id: 'product', type: 'product', label: 'Product', default: 'current' },
+    { id: 'image_position', type: 'select', label: 'Photo position', options: ['left', 'right'], default: 'left' },
+    { id: 'gallery', type: 'select', label: 'Gallery', options: ['thumbnails below', 'thumbnails beside', 'stacked grid'], default: 'thumbnails below' },
+    { id: 'aspect', type: 'select', label: 'Photo shape', options: ['natural', 'square', 'portrait'], default: 'square' },
+    { id: 'fit', type: 'select', label: 'Photo fit (cover fills the shape, contain shows the whole photo)', options: ['cover', 'contain'], default: 'cover' },
+    { id: 'zoom', type: 'select', label: 'Photo zoom', options: ['off', 'on hover', 'on click'], default: 'off' },
+    { id: 'sticky', type: 'select', label: 'Stays in view while scrolling (wide screens)', options: ['photos', 'details', 'neither'], default: 'photos' },
+    { id: 'split', type: 'select', label: 'Column widths', options: ['photos wider', 'photos much wider', 'even', 'details wider'], default: 'photos wider' },
     { id: 'home_label', type: 'text', label: 'Breadcrumb: home link', retired: true },
     { id: 'breadcrumb_label', type: 'text', label: 'Breadcrumb name (for screen readers)', retired: true },
     { id: 'cta_label', type: 'text', label: 'Add to cart button', retired: true },
@@ -91,20 +102,62 @@ export const schema = {
 } as const;
 
 // The Title block's heading has no margin in a product column (ui-kit.css); here it keeps its room above the rating or
-// whatever follows it in the heading.
+// whatever follows it in the heading. The gallery stays in view beside the info column (under a sticky header:
+// --uk-header-sticky) only while there are two columns: on a phone (one column, ui-kit's .uk-split up to 900 px) it
+// scrolls with the page, never over the name and price. The settings' classes (never on a default layout): pd-right
+// (the photos in the second column), pd-stick-details or pd-stick-neither (the details column stays in view instead, or
+// neither; a stacked grid, long by design, never does), pd-beside (the thumbnails in a column beside the large photo on
+// wide screens, the outer side; below it on a phone), pd-stacked (the other photos large, two to a row), pd-contain (the
+// whole photo in its shape). A zoom is [data-site-zoom] on a large photo: "hover" zooms where the pointer is while it is
+// over the photo, "click" from a click to the next (a tap in either); the platform script moves the zoom's center with
+// the pointer (--uk-zoom-x, --uk-zoom-y) and keeps data-zoomed after a click; without it a hover zooms on the middle.
 export const styles = `
 & .uk-product-head > [data-block-type="product_title"]:has(~ [data-block]:not(:empty)) > .uk-heading:last-child { margin-bottom: .45em; }
+@media (min-width: 901px) { & .uk-split:not(.pd-stick-details):not(.pd-stick-neither) > .pd-gallery:not(.pd-stacked) { position: sticky; top: calc(var(--uk-header-sticky, 0px) + 24px); } }
+@media (min-width: 901px) { & .pd-stick-details > .uk-product-info { position: sticky; top: calc(var(--uk-header-sticky, 0px) + 24px); } }
+@media (min-width: 901px) { & .pd-right > .pd-gallery { order: 1; } }
+& .pd-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 12px; margin: 12px 0 0; padding: 0; list-style: none; }
+@media (min-width: 901px) { & .pd-beside { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; align-items: start; } }
+@media (min-width: 901px) { & .pd-beside > .pd-thumbs { order: -1; grid-template-columns: minmax(0, 1fr); align-content: start; align-self: stretch; margin: 0; overflow-y: auto; contain: size; scrollbar-width: thin; } }
+@media (min-width: 901px) { & .pd-right .pd-beside { grid-template-columns: minmax(0, 1fr) 88px; } }
+@media (min-width: 901px) { & .pd-right .pd-beside > .pd-thumbs { order: 1; } }
+& .pd-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; margin: 12px 0 0; padding: 0; list-style: none; }
+& .pd-contain .uk-media > img { object-fit: contain; }
+& [data-site-zoom] { cursor: zoom-in; }
+& [data-site-zoom] > img { transition: transform .25s ease; transform-origin: var(--uk-zoom-x, 50%) var(--uk-zoom-y, 50%); }
+& [data-site-zoom][data-zoomed] { cursor: zoom-out; }
+& [data-site-zoom][data-zoomed] > img { transform: scale(2); }
+@media (hover: hover) { & [data-site-zoom="hover"]:hover > img { transform: scale(2); } }
+@media (prefers-reduced-motion: reduce) { & [data-site-zoom] > img { transition: none; } }
 `;
 
-type Props = { blocks?: ReactElement[]; t: Translate; product?: ProductData | null; site?: SiteInfo };
+type Props = {
+  blocks?: ReactElement[]; t: Translate; product?: ProductData | null; site?: SiteInfo;
+  image_position?: string; gallery?: string; aspect?: string; fit?: string; zoom?: string; sticky?: string; split?: string;
+};
+
+// A select's value, else its default (a value no option names: a template from before a setting).
+const pick = <T extends string>(v: unknown, options: readonly T[], dflt: T): T => (options.includes(v as T) ? (v as T) : dflt);
+// The columns' shares (photos, details): "photos wider" is the layout from before the setting.
+const SPLITS: readonly [string, number, number][] = [['photos wider', 1.15, 1], ['photos much wider', 1.5, 1], ['even', 1, 1], ['details wider', 1, 1.25]];
+const SQUARE = '1 / 1';
+const PORTRAIT = '4 / 5';
+const THUMB = 88; // a thumbnail column's width beside the photo, and the gap after it (12)
+// The large photo's sizes: the whole width less the gutters on a phone; on wider screens its column's share of the
+// container's width (to 1200 px: 100vw less 96 px of gutters and a 6vw gap), less `less` px (a thumbnail column). A
+// stacked grid's other photos (half): half of that, less half the gap between them.
+const sizesOf = (share: number, less = 0, half = false) =>
+  `(max-width: 900px) calc(${half ? '50vw - 30px' : '100vw - 48px'}), (max-width: 1200px) calc(${(94 * share).toFixed(1)}vw - ${Math.round(96 * share + less)}px), ${Math.round(1032 * share - less)}px`;
 
 // The gallery: the selected variant's photo (else the product's first) large, marked for the platform script, which
-// swaps it for the chosen variant's; then every photo of the product, wrapping; a plain tile without one. Beside it:
-// the info column of blocks (ProductInfo: one product form for them all). Nothing but the blocks without a product.
+// swaps it for the chosen variant's; then every photo of the product as a thumbnail, wrapping (below it, or in a column
+// beside it), or (a stacked grid) every other photo large, two to a row; a plain tile without one. Beside it: the info
+// column of blocks (ProductInfo: one product form for them all). Nothing but the blocks without a product.
 // Only the page's own product (its address is the page's) has the page's heading (h1, the Title block's) and the primary
 // form (the one whose choice goes into the address). Each thumbnail links to its photo, which the platform script shows
 // in the large image instead (data-site-photo); its name is the photo's caption (its alt, when that is not the product's
-// name), else "Photo 2" in the store's words.
+// name), else "Photo 2" in the store's words. A natural shape is the large photo's own (a square without one); the
+// thumbnails stay square.
 export default function ProductDetails(p: Props) {
   const { t } = p;
   const item = p.product && typeof p.product === 'object' ? p.product : null;
@@ -112,29 +165,59 @@ export default function ProductDetails(p: Props) {
   const own = p.site?.page.kind === 'product' && item.url === p.site.page.path;
   const main = item.selected?.image ?? item.image;
   const photos = Array.isArray(item.images) ? item.images : [];
+  const right = pick(p.image_position, ['left', 'right'], 'left') === 'right';
+  const gallery = pick(p.gallery, ['thumbnails below', 'thumbnails beside', 'stacked grid'], 'thumbnails below');
+  const aspect = pick(p.aspect, ['natural', 'square', 'portrait'], 'square');
+  const contain = pick(p.fit, ['cover', 'contain'], 'cover') === 'contain';
+  const zoomTo = pick(p.zoom, ['off', 'on hover', 'on click'], 'off');
+  const zoom = zoomTo === 'on hover' ? 'hover' : zoomTo === 'on click' ? 'click' : undefined;
+  const sticky = pick(p.sticky, ['photos', 'details', 'neither'], 'photos');
+  const [, photoShare, detailShare] = SPLITS.find((x) => x[0] === p.split) ?? SPLITS[0];
+  const stacked = gallery === 'stacked grid';
+  const beside = gallery === 'thumbnails beside' && photos.length > 1;
+  const shapeOf = (ph: typeof main) => (aspect === 'portrait' ? PORTRAIT : aspect === 'natural' && ph?.width && ph.height ? `${ph.width} / ${ph.height}` : SQUARE);
+  const share = photoShare / (photoShare + detailShare);
+  const cols = right ? [detailShare, photoShare] : [photoShare, detailShare];
+  const split = ['uk-split', right && 'pd-right', sticky !== 'photos' && `pd-stick-${sticky}`].filter(Boolean).join(' ');
+  const galleryClass = ['pd-gallery', beside && 'pd-beside', stacked && 'pd-stacked', contain && 'pd-contain'].filter(Boolean).join(' ');
+  const radius = 'var(--uk-radius-image, var(--uk-radius-lg))';
+  // a stacked grid's other photos: every photo but the large one (with its place among the product's photos)
+  const rest = stacked ? photos.flatMap((ph, i) => (ph.url === main?.url ? [] : [{ ph, i }])) : [];
+  // the thumbnails, each a link to its photo
+  const thumbs = photos.map((ph, i) => (
+    <li key={i}>
+      <a href={ph.url} data-site-photo="" aria-current={ph.url === main?.url ? 'true' : undefined} className="uk-media" style={{ aspectRatio: '1 / 1', borderRadius: 'var(--uk-radius-sm)' }}>
+        <Image image={ph} alt={ph.alt && ph.alt !== item.name ? ph.alt : t('product.photo', { number: i + 1 }) || `${item.name} ${i + 1}`} sizes="120px" />
+      </a>
+    </li>
+  ));
   return (
     <section style={{ padding: 'var(--uk-space-7) 0 var(--uk-space-8)' }}>
       <Container>
-        <div className="uk-split" style={{ gridTemplateColumns: 'minmax(0, 1.15fr) minmax(0, 1fr)', gap: 'clamp(32px, 6vw, 72px)', alignItems: 'start' }}>
-          <div style={{ position: 'sticky', top: 'calc(var(--uk-header-sticky, 0px) + 24px)' }}>
-            <div className="uk-media" style={{ position: 'relative', aspectRatio: '1 / 1', borderRadius: 'var(--uk-radius-image, var(--uk-radius-lg))' }}>
+        <div className={split} style={{ gridTemplateColumns: `minmax(0, ${cols[0]}fr) minmax(0, ${cols[1]}fr)`, gap: 'clamp(32px, 6vw, 72px)', alignItems: 'start' }}>
+          <div className={galleryClass}>
+            <div className="uk-media" style={{ position: 'relative', aspectRatio: shapeOf(main), borderRadius: radius }} data-site-zoom={main ? zoom : undefined}>
               {main ? (
-                <Image image={main} sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1200px) calc(50.3vw - 51px), 552px" priority variantImage />
+                <Image image={main} sizes={sizesOf(share, beside ? THUMB + 12 : 0)} priority variantImage />
               ) : (
                 <span className='uk-media-icon' style={{ display: 'inline-grid', color: 'var(--uk-color-text-subtle)' }}><Icon name="bag" size={72} /></span>
               )}
             </div>
-            {photos.length > 1 ? (
-              <ul style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(88px, 1fr))', gap: 12, margin: '12px 0 0', padding: 0, listStyle: 'none' }}>
-                {photos.map((ph, i) => (
+            {stacked ? (rest.length ? (
+              <ul className="pd-stack">
+                {rest.map(({ ph, i }) => (
                   <li key={i}>
-                    <a href={ph.url} data-site-photo="" aria-current={ph.url === main?.url ? 'true' : undefined} className="uk-media" style={{ aspectRatio: '1 / 1', borderRadius: 'var(--uk-radius-sm)' }}>
-                      <Image image={ph} alt={ph.alt && ph.alt !== item.name ? ph.alt : t('product.photo', { number: i + 1 }) || `${item.name} ${i + 1}`} sizes="120px" />
-                    </a>
+                    <div className="uk-media" style={{ aspectRatio: shapeOf(ph), borderRadius: radius }} data-site-zoom={zoom}>
+                      <Image image={ph} alt={ph.alt && ph.alt !== item.name ? ph.alt : t('product.photo', { number: i + 1 }) || `${item.name} ${i + 1}`} sizes={sizesOf(share / 2, 6, true)} />
+                    </div>
                   </li>
                 ))}
               </ul>
-            ) : null}
+            ) : null) : photos.length < 2 ? null : beside ? (
+              <ul className="pd-thumbs">{thumbs}</ul>
+            ) : (
+              <ul style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(88px, 1fr))', gap: 12, margin: '12px 0 0', padding: 0, listStyle: 'none' }}>{thumbs}</ul>
+            )}
           </div>
           <ProductInfo
             product={item} primary={own} locale={p.site?.locale} blocks={p.blocks} style={{ paddingTop: 4 }}

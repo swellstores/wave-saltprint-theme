@@ -5,7 +5,7 @@ import { Icon } from 'ui-kit';
 // section's styles can change them.
 export const schema = {
   label: 'Promises',
-  icon: 'list',
+  icon: 'shield',
   fields: [
     {
       id: 'points', type: 'list', label: 'Promises', max: 4,

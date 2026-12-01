@@ -3,7 +3,7 @@ import { Breadcrumbs, sectionProduct } from 'ui-kit';
 
 // A product section's block: the trail Home › the product's category › the product, from the store. Nothing outside a
 // product section. Its room below is ui-kit.css's .uk-product-trail, so a section's styles can change it.
-export const schema = { label: 'Breadcrumbs', icon: 'text', fields: [] } as const;
+export const schema = { label: 'Breadcrumbs', icon: 'breadcrumbs', fields: [] } as const;
 
 type Props = { t: Translate; section?: SectionContext };
 

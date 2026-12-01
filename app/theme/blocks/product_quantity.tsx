@@ -2,7 +2,7 @@ import type { SectionContext, SiteInfo, Translate } from 'ui-kit';
 import { pricesHiddenFor, ProductQuantity, sectionProduct } from 'ui-kit';
 
 // A product section's block: the quantity box, from the product's least quantity in its steps.
-export const schema = { label: 'Quantity', icon: 'block', fields: [] } as const;
+export const schema = { label: 'Quantity', icon: 'quantity', fields: [] } as const;
 
 type Props = { t: Translate; site?: SiteInfo; section?: SectionContext };
 

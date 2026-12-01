@@ -3,7 +3,7 @@ import { pricesHiddenFor, ProductStock, sectionProduct } from 'ui-kit';
 
 // A product section's block: the selected variant's stock on a line of its own (in stock, sold out, pre-order,
 // backorder), kept with the variant chosen. With it, the price leaves out its own stock word.
-export const schema = { label: 'Stock', icon: 'package', fields: [] } as const;
+export const schema = { label: 'Stock', icon: 'check', fields: [] } as const;
 
 type Props = { t: Translate; site?: SiteInfo; section?: SectionContext };
 

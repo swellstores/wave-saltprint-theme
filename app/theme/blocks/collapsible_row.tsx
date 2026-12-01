@@ -8,7 +8,7 @@ import { Icon, RichText } from 'ui-kit';
 // (never words of its own about shipping or returns). Nothing without a title.
 export const schema = {
   label: 'Collapsible row',
-  icon: 'list',
+  icon: 'rows',
   fields: [
     { id: 'title', type: 'text', label: 'Title' },
     { id: 'text', type: 'richtext', label: 'Text' },
