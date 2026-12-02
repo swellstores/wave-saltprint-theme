@@ -55,7 +55,9 @@ export default function CollectionHeader({ t, collection, heading, description, 
         {image ? (
           <div className="uk-split" style={{ gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 'clamp(24px, 5vw, 64px)', alignItems: 'center' }}>
             {copy}
-            <div className="uk-media" style={{ aspectRatio: '4 / 3', borderRadius: 'var(--uk-radius-image, var(--uk-radius-lg))' }}>
+            {/* never wider than the category's own picture (a 243 px picture drawn 520 px wide was blurry): its column
+                holds it at its size, at the column's end */}
+            <div className="uk-media" style={{ aspectRatio: '4 / 3', borderRadius: 'var(--uk-radius-image, var(--uk-radius-lg))', width: image.width ? '100%' : undefined, maxWidth: image.width ? `${image.width}px` : undefined, justifySelf: image.width ? 'end' : undefined }}>
               <Image image={image} sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1200px) calc(47.5vw - 48px), 520px" priority />
             </div>
           </div>
