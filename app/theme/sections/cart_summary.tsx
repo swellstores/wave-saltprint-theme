@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import type { ReactElement } from 'react';
 import type { CartData, ProductList, SiteInfo, Translate } from 'ui-kit';
-import { CartNote, CartTotals, Container, CouponForm, Notice, pricesHiddenFor, SellList } from 'ui-kit';
+import { CartDrawerFoot, CartNote, CartTotals, Container, CouponForm, Icon, Notice, pricesHiddenFor, SellList } from 'ui-kit';
 
 // The cart's totals (from the cart: subtotal, discount, shipping and tax once they are known, total), its coupon (a plain
 // form to apply a code, or to remove the one applied; the platform script sends it without a page load) and the
@@ -10,6 +10,10 @@ import { CartNote, CartTotals, Container, CouponForm, Notice, pricesHiddenFor, S
 // lines (an empty cart, or one that couldn't be read) there is nothing to sum up, so nothing shows. The subtotal and the
 // total are ui-kit CartAmounts, so the platform script changes them the moment a quantity changes (the optimistic cart).
 // Upsell blocks sit beside the totals, and show with no lines too.
+// In the theme's own cart drawer (site.page.drawer; theme/templates/cart-drawer.json) it is the drawer's foot (ui-kit
+// CartDrawerFoot: the section stays at the drawer's bottom while the lines scroll): the coupon and the order note folded
+// away (open when a coupon was refused), the totals and Checkout. Its cross-sells and upsell blocks stay on the cart page:
+// give the drawer a product carousel for them. Everywhere else it is as it always was.
 export const schema = {
   label: 'Cart summary',
   fields: [
@@ -62,7 +66,7 @@ export default function CartSummary(p: Props) {
     <div style={{ flex: '1 1 320px', minWidth: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 'var(--uk-space-4)', alignItems: 'start' }}>{blocks}</div>
   ) : null;
   if (!cart || cart.unavailable || !Array.isArray(cart.items) || !cart.items.length) {
-    if (!upsells) return null;
+    if (!upsells || p.site?.page.drawer) return null;
     return (
       <section style={{ padding: '0 0 var(--uk-section-sm)' }}>
         <Container><div style={{ display: 'flex' }}>{upsells}</div></Container>
@@ -72,6 +76,28 @@ export default function CartSummary(p: Props) {
   const messages = { coupon_invalid: t('cart.coupon_invalid'), coupon_applied: t('cart.coupon_applied'), coupon_removed: t('cart.coupon_removed'), note_saved: t('cart.note_saved') };
   const totals = { subtotal: t('cart.subtotal'), discount: t('cart.discount'), shipping: t('cart.shipping'), tax: t('cart.tax'), total: t('cart.total') };
   const coupon = { coupon: t('cart.coupon'), coupon_line: (code: string) => t('cart.coupon_line', { code }), remove: t('common.remove'), apply: t('common.apply') };
+  if (p.site?.page.drawer) {
+    const fold = (label: string, open: boolean, body: ReactElement) => (
+      <details className="uk-disclosure" open={open || undefined} style={{ borderBottom: 0 }}>
+        <summary style={{ padding: '0 0 var(--uk-space-2)', fontSize: 'var(--uk-text-sm)', fontWeight: 500 }}>{label}<Icon name="chevron" size={16} /></summary>
+        {body}
+      </details>
+    );
+    return (
+      <section style={{ padding: 0 }}>
+        <Container>
+          <CartDrawerFoot>
+            {cart.coupon ? <CouponForm cart={cart} noticeId={noticeId} labels={coupon} /> : fold(t('cart.coupon'), cart.notice?.code === 'coupon_invalid', <CouponForm cart={cart} noticeId={noticeId} labels={coupon} />)}
+            {p.show_note === 'show' ? fold(t('cart.note'), !!cart.note || cart.notice?.code === 'note_saved', <CartNote cart={cart} noticeId={noticeId} labels={{ note: t('cart.note'), save: t('cart.note_save'), hint: t('cart.note_hint') }} />) : null}
+            <Notice id={noticeId} notice={cart.notice} messages={messages} />
+            <CartTotals cart={cart} labels={totals} />
+            {t('cart.checkout') ? <a className="uk-button uk-button--primary uk-button--full" href={cart.checkout_url}>{t('cart.checkout')}</a> : null}
+            {p.note ? <p style={{ margin: 0, fontSize: 'var(--uk-text-xs)', color: 'var(--uk-color-text-subtle)', textAlign: 'center' }}>{p.note}</p> : null}
+          </CartDrawerFoot>
+        </Container>
+      </section>
+    );
+  }
   return (
     <section style={{ padding: '0 0 var(--uk-section-sm)' }}>
       <Container>

@@ -10,6 +10,9 @@ import { CartAmount, cartLineId, cartLineText, CartQuantity, Container, Heading,
 // cart action's outcome is a notice in the store's words (Store text); a cart that couldn't be read shows that notice
 // instead of the empty cart. The unit price and the line total are ui-kit CartAmounts, so the platform script changes
 // them the moment a quantity changes (the optimistic cart), before the cart answers.
+// In the theme's own cart drawer (site.page.drawer; theme/templates/cart-drawer.json) it lays itself out for the drawer:
+// no heading (the drawer's head names the cart), the drawer's gutter, closer lines and smaller quantity controls, as
+// Wave's compact drawer has them. Everywhere else it is as it always was.
 export const schema = {
   label: 'Cart items',
   fields: [
@@ -44,7 +47,7 @@ type Props = {
 // One line: its image (decorative: the name beside it), name (a link when it is for sale), options (else variant), plan,
 // unit price and total, then its quantity controls and Remove on a row of their own (under the name and the total, so a
 // phone has room for them).
-function Line({ item, p, anchor }: { item: CartItem; p: Props; anchor: string }) {
+function Line({ item, p, anchor, drawer }: { item: CartItem; p: Props; anchor: string; drawer: boolean }) {
   const { t } = p;
   const name = item.product.name;
   const labels = { subscription: t('cart.subscription'), decrease: t('cart.decrease'), increase: t('cart.increase'), quantity: t('common.quantity'), update: t('cart.update'), remove: t('common.remove') };
@@ -52,7 +55,7 @@ function Line({ item, p, anchor }: { item: CartItem; p: Props; anchor: string })
   // the line's own product (its plans and quantity rules), when the cart's products list has it
   const product = p.products?.items?.find((x) => x.url === item.product.url);
   return (
-    <li id={cartLineId(anchor, item)} style={{ display: 'grid', gridTemplateColumns: '72px minmax(0, 1fr) auto', gap: 'var(--uk-space-3) var(--uk-space-4)', alignItems: 'start', padding: 'var(--uk-space-5) 0', borderBottom: '1px solid var(--uk-color-line)' }}>
+    <li id={cartLineId(anchor, item)} style={{ display: 'grid', gridTemplateColumns: '72px minmax(0, 1fr) auto', gap: 'var(--uk-space-3) var(--uk-space-4)', alignItems: 'start', padding: drawer ? 'var(--uk-space-4) 0' : 'var(--uk-space-5) 0', borderBottom: '1px solid var(--uk-color-line)' }}>
       <div className="uk-media" style={{ width: 72, height: 72, borderRadius: 'var(--uk-radius-sm)' }}>
         {item.product.image ? <Image image={item.product.image} alt="" width={144} height={144} sizes="72px" /> : null}
       </div>
@@ -66,7 +69,7 @@ function Line({ item, p, anchor }: { item: CartItem; p: Props; anchor: string })
       </div>
       <p style={{ margin: 0, fontWeight: 600, color: 'var(--uk-color-ink)', whiteSpace: 'nowrap' }}><CartAmount item={item} of="total" /></p>
       <div style={{ gridColumn: '2 / -1', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-        <CartQuantity item={item} anchor={anchor} labels={labels} step={product?.quantity?.step} min={product?.quantity?.min} />
+        <CartQuantity item={item} anchor={anchor} labels={labels} step={product?.quantity?.step} min={product?.quantity?.min} size={drawer ? 'sm' : undefined} />
         <SubscribeSwitch
           item={item} anchor={anchor} product={product}
           labels={{ switch: (percent: number | null) => (percent ? t('cart.switch_save', { percent }) : t('cart.switch')) }}
@@ -88,17 +91,18 @@ export default function CartItems(p: Props) {
   };
   const items = Array.isArray(cart.items) ? cart.items : [];
   const anchor = useId();
+  const drawer = p.site?.page.drawer === true;
   return (
-    <section id={anchor} style={{ padding: 'var(--uk-space-6) 0 var(--uk-space-4)' }}>
+    <section id={anchor} style={{ padding: drawer ? (items.length ? '0' : 'var(--uk-space-6) 0') : 'var(--uk-space-6) 0 var(--uk-space-4)' }}>
       <Container>
-        {t('cart.title') ? <Heading level={p.site?.page.kind === 'cart' ? 1 : 2} size="lg">{t('cart.title')}</Heading> : null}
+        {t('cart.title') && !drawer ? <Heading level={p.site?.page.kind === 'cart' ? 1 : 2} size="lg">{t('cart.title')}</Heading> : null}
         <Notice id={`${anchor}-notice`} notice={cart.notice} messages={messages} />
         {items.length ? (
-          <ul style={{ margin: 0, padding: 0, listStyle: 'none', borderTop: '1px solid var(--uk-color-line)' }}>
-            {items.map((item) => <Line key={item.id} item={item} p={p} anchor={anchor} />)}
+          <ul style={{ margin: 0, padding: 0, listStyle: 'none', borderTop: drawer ? undefined : '1px solid var(--uk-color-line)' }}>
+            {items.map((item) => <Line key={item.id} item={item} p={p} anchor={anchor} drawer={drawer} />)}
           </ul>
         ) : cart.empty && !cart.unavailable ? (
-          <div style={{ display: 'grid', gap: 'var(--uk-space-4)', justifyItems: 'start' }}>
+          <div style={{ display: 'grid', gap: 'var(--uk-space-4)', justifyItems: drawer ? 'center' : 'start', textAlign: drawer ? 'center' : undefined }}>
             {t('cart.empty') ? <p style={{ margin: 0, fontSize: 'var(--uk-text-md)', color: 'var(--uk-color-text-muted)' }}>{t('cart.empty')}</p> : null}
             {t('cart.continue') ? <a className="uk-button uk-button--primary" href={p.continue_href || '/products'}>{t('cart.continue')}</a> : null}
           </div>

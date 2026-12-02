@@ -35,7 +35,9 @@
       "note_save": "Button that saves the order note",
       "note_hint": "Line under the order note box, e.g. delivery instructions (blank: none)",
       "note_saved": "Message after the order note is saved",
-      "updating": "Line in the cart drawer while the cart is being updated"
+      "updating": "Line in the cart drawer while the cart is being updated",
+      "added_title": "Heading of the notification after adding to cart (when the theme shows one)",
+      "view_cart": "Cart link in that notification ({count} is filled in)"
     },
     "subtotal": "Subtotal",
     "discount": "Discount",
@@ -69,7 +71,9 @@
     "note_save": "Save note",
     "note_hint": "",
     "note_saved": "Note saved.",
-    "updating": "Updating your cart…"
+    "updating": "Updating your cart…",
+    "added_title": "Added to your cart",
+    "view_cart": "View cart ({count})"
   },
   "product": {
     "$label": "Product",
@@ -219,7 +223,12 @@
       "results": "Search result count ({count} and {query} are filled in)",
       "popular": "Label before popular searches",
       "empty": "Message when a search finds nothing",
-      "sort_best_match": "Sort menu choice on search: best match"
+      "sort_best_match": "Sort menu choice on search: best match",
+      "view_all": "Last row of the search box's suggestions, which opens the full results",
+      "suggest_products": "Heading over the products in the search box's suggestions",
+      "suggest_categories": "Heading over the matching categories in the search box's suggestions",
+      "suggest_empty": "The search box's suggestions when nothing matches ({query} is filled in)",
+      "suggest_hint": "Line under it, when nothing matches"
     },
     "search": "Search",
     "field": "Search the store",
@@ -229,7 +238,12 @@
     },
     "popular": "Popular",
     "empty": "No products match your search.",
-    "sort_best_match": "Best match"
+    "sort_best_match": "Best match",
+    "view_all": "View all results",
+    "suggest_products": "Products",
+    "suggest_categories": "Categories",
+    "suggest_empty": "No results for “{query}”",
+    "suggest_hint": "Check the spelling, or try fewer words."
   },
   "pagination": {
     "$label": "Pagination",

@@ -4,7 +4,9 @@ import { Carousel, carouselLabels, Container, Eyebrow, Heading, pricesHiddenFor,
 // The store's products (Store products) in a row the shopper swipes or scrolls (2026-11-27): ui-kit's Carousel, so every
 // card is in the page and works without any script; the platform script adds the arrows and dots. Per view: the cards a
 // wide screen shows at once (a tablet shows up to 3, a phone 2, or 1 for 2), with the next card's edge showing unless
-// turned off. Cards as the product grid's (the theme's swatches and quick add too). Nothing without products.
+// turned off. Cards as the product grid's (the theme's swatches and quick add too). Nothing without products. In the
+// theme's own cart drawer (site.page.drawer; e.g. "You may also like" from the cart's cross-sells): two per view at any
+// width, a small heading and the drawer's spacing.
 export const schema = {
   label: 'Product carousel',
   fields: [
@@ -45,22 +47,23 @@ export default function ProductCarousel(p: Props) {
   const sand = tone === 'sand';
   const space = sand ? 'var(--uk-section-md)' : 'var(--uk-section-sm)';
   const ts = p.site?.theme_settings ?? {};
+  const drawer = p.site?.page.drawer === true;
   const swatches = typeof ts.card_swatches === 'number' ? Math.max(0, Math.min(8, Math.round(ts.card_swatches))) : 0;
   const hidden = pricesHiddenFor(p.site, t('product.sign_in_prices'), { label: t('product.prices_pending'), href: p.site?.theme_settings?.apply_page });
-  const sizes = `(max-width: 560px) ${width(phone, '100vw - 48px')}, (max-width: 900px) ${width(tablet, '100vw - 48px')}, (max-width: 1200px) ${width(desktop, '100vw - 96px')}, ${Math.round((1104 - (desktop - 1) * 24) / desktop)}px`;
+  const sizes = drawer ? '(max-width: 480px) 45vw, 190px' : `(max-width: 560px) ${width(phone, '100vw - 48px')}, (max-width: 900px) ${width(tablet, '100vw - 48px')}, (max-width: 1200px) ${width(desktop, '100vw - 96px')}, ${Math.round((1104 - (desktop - 1) * 24) / desktop)}px`;
   return (
-    <section style={{ padding: `${head ? space : 'var(--uk-space-6)'} 0 ${space}`, background: sand ? 'var(--uk-color-muted-bg)' : undefined, ...sectionColours(p) }}>
+    <section style={{ padding: drawer ? 'var(--uk-space-5) 0' : `${head ? space : 'var(--uk-space-6)'} 0 ${space}`, background: sand ? 'var(--uk-color-muted-bg)' : undefined, ...sectionColours(p) }}>
       <Container>
         {head ? (
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', columnGap: 24, rowGap: 12, marginBottom: 'var(--uk-space-6)' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: drawer ? 'baseline' : 'flex-end', justifyContent: 'space-between', columnGap: 24, rowGap: 12, marginBottom: drawer ? 'var(--uk-space-4)' : 'var(--uk-space-6)' }}>
             <div>
               {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-              {heading ? <Heading>{heading}</Heading> : null}
+              {heading ? <Heading size={drawer ? 'sm' : undefined}>{heading}</Heading> : null}
             </div>
             {link_label ? <a className="uk-link" href={link_href}>{link_label}</a> : null}
           </div>
         ) : null}
-        <Carousel label={heading || undefined} labels={carouselLabels(t)} perView={{ phone, tablet, desktop }} peek={p.peek !== 'off'} loop={p.loop === 'yes'} autoplay={Number(p.autoplay) || undefined}>
+        <Carousel label={heading || undefined} labels={carouselLabels(t)} perView={drawer ? 2 : { phone, tablet, desktop }} peek={p.peek !== 'off'} loop={p.loop === 'yes'} autoplay={Number(p.autoplay) || undefined}>
           {items.map((x) => (
             <div key={x.id}>
               <ProductCard

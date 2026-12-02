@@ -1,16 +1,23 @@
 import type { ReactElement } from 'react';
-import { CartLink, Container, Icon, LocalizationMenu, NavMenu, Notice, sectionColours } from 'ui-kit';
+import { CartLink, Container, Icon, LocalizationMenu, NavMenu, Notice, PageLoadBar, sectionColours } from 'ui-kit';
 import type { MenuData, SiteInfo, Translate } from 'ui-kit';
 
 export const schema = {
   label: 'Header',
   fields: [
     { id: 'menu', type: 'menu', label: 'Menu', default: 'main_menu' },
-    { id: 'layout', type: 'select', label: 'Layout', options: ['left', 'centered'], default: 'left' },
+    // split (2026-12-02): the logo on the left, the menu in the middle of the row, search, account and cart on the right
+    { id: 'layout', type: 'select', label: 'Layout', options: ['left', 'centered', 'split'], default: 'left' },
     { id: 'over_hero', type: 'select', label: 'Over the home page\'s first section (a full-width hero image)', options: ['no', 'yes'], default: 'no' },
     // the shopper's language and currency switcher, here too (the footer always has it); shown only to stores with two or
     // more languages or currencies
     { id: 'localization', type: 'select', label: 'Language and currency switcher', options: ['hide', 'show'], default: 'hide' },
+    // the cart icon: the cart page, or the cart drawer (ui-kit CartLink opens="drawer"; while the theme's cart setting
+    // opens the drawer after an add, off the cart page; without the script, the cart page)
+    { id: 'cart_link', type: 'select', label: 'Cart icon opens', options: ['page', 'drawer'], default: 'page' },
+    // the bar while the next page loads: Wave's (standard), or the header's own hairline at the window's top (line: ui-kit
+    // PageLoadBar, in the progress tokens or the accent; theme-owned-ui.md Phase 6a)
+    { id: 'load_bar', type: 'select', label: 'Page-load bar', options: ['standard', 'line'], default: 'standard' },
     { id: 'menu_label', type: 'text', label: 'Menu button label', retired: true },
     { id: 'search_label', type: 'text', label: 'Search label', retired: true },
     { id: 'account_label', type: 'text', label: 'Account label', retired: true },
@@ -28,7 +35,7 @@ export const schema = {
 
 type Props = {
   t: Translate;
-  menu?: MenuData | null; layout?: string; over_hero?: string; localization?: string; background_colour?: string; text_colour?: string; accent_colour?: string;  site?: SiteInfo; blocks: ReactElement[];
+  menu?: MenuData | null; layout?: string; over_hero?: string; localization?: string; cart_link?: string; load_bar?: string; background_colour?: string; text_colour?: string; accent_colour?: string;  site?: SiteInfo; blocks: ReactElement[];
 };
 
 // A text's width at 16 px, generously: 16 px a CJK or other full-width character, 20 an emoji, 10.5 a capital, 8 any
@@ -81,7 +88,8 @@ function foldOf(menu: MenuData | null | undefined, links: number, logo: number, 
 // uk-header-sticky (uk-header-sticky--centered for the taller centered layout) sets --uk-header-sticky, which anchors and
 // other sticky pieces clear (ui-kit.css).
 // layout centered: the logo in the middle of its row (search on the left, account and cart on the right), the menu on a
-// row of its own under it. over_hero yes: on the home page only, the header sits over the page's first section with no
+// row of its own under it. layout split: the logo on the left and the menu in the middle of the row from 901 px (under it,
+// the menu's button beside the logo, as the left layout has it), the search button, account and cart on the right. over_hero yes: on the home page only, the header sits over the page's first section with no
 // background or rule and light text (its own text color when set), and scrolls away with it; elsewhere it is as ever.
 // It is placed from the top of the platform's wrapper (header-over makes the wrapper its containing block), which is where
 // the header comes in the page: so under the header group's announcement bar when there is one (the bar stays in view,
@@ -94,9 +102,11 @@ export const styles = `
 &:has(.header-over) { position: relative; }
 &:has(.uk-header-sticky) [id="main-content"] { scroll-margin-top: 999999px; }
 @media (min-width: 901px) { & { --hdr-logo-shrink: 0; } & .uk-menu-list > li > .uk-nav-link { white-space: nowrap; } }
+& .hdr-split { grid-template-columns: auto minmax(0, 1fr) auto; }
+@media (min-width: 901px) { & .hdr-split { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); } & .hdr-split > .hdr-nav { justify-content: center; } }
 `;
 
-export default function Header({ t, menu, site, blocks, layout, over_hero, localization, ...colours }: Props) {
+export default function Header({ t, menu, site, blocks, layout, over_hero, localization, cart_link, load_bar, ...colours }: Props) {
   const name = site?.store.name ?? '';
   const logo = site?.brand.logo ?? null;
   const width = site?.brand.logo_width ?? null;
@@ -149,22 +159,27 @@ export default function Header({ t, menu, site, blocks, layout, over_hero, local
       ) : null}
     </>
   );
-  if (layout === 'centered' || over) {
+  // the header's own page-load bar (load_bar line: ui-kit PageLoadBar, a hairline at the window's top; theme-owned-ui.md
+  // Phase 6a) in place of Wave's
+  const bar = load_bar === 'line' ? <PageLoadBar /> : null;
+  if (layout === 'centered' || layout === 'split' || over) {
     const centered = layout === 'centered';
+    const split = layout === 'split';
     return (
       <>
+        {bar}
         <header className={over ? 'header-over' : sticky ? (centered ? 'uk-header-sticky uk-header-sticky--centered' : 'uk-header-sticky') : undefined} style={{ position: over ? 'absolute' : 'sticky', top: 0, left: over ? 0 : undefined, right: over ? 0 : undefined, zIndex: 50, background: over ? undefined : 'var(--uk-color-bg)', borderBottom: over ? undefined : '1px solid var(--uk-color-line)', ...sectionColours(over ? { ...colours, text_colour: colours.text_colour || '#ffffff' } : colours) }}>
           <Container>
-            <div style={{ display: 'grid', gridTemplateColumns: centered ? 'minmax(0, 1fr) auto minmax(0, 1fr)' : 'auto minmax(0, 1fr) auto', alignItems: 'center', gap: 'clamp(8px, 3vw, 32px)', minHeight: 76 }}>
+            <div className={split ? 'hdr-split' : undefined} style={{ display: 'grid', gridTemplateColumns: split ? undefined : centered ? 'minmax(0, 1fr) auto minmax(0, 1fr)' : 'auto minmax(0, 1fr) auto', alignItems: 'center', gap: 'clamp(8px, 3vw, 32px)', minHeight: 76 }}>
               {centered ? (
                 <form action="/search" role="search" aria-label={t('search.search') || 'Search'} style={{ display: 'flex', alignItems: 'center', marginLeft: -8 }}>{searchButton}</form>
               ) : logoLink}
-              {centered ? logoLink : <div className={fold || undefined} style={{ display: 'flex', alignItems: 'center', minWidth: 0 }}><NavMenu menu={menu} label={t('navigation.menu')}>{blocks.map((b) => <li key={b.key}>{b}</li>)}</NavMenu></div>}
+              {centered ? logoLink : <div className={[fold, split ? 'hdr-nav' : ''].filter(Boolean).join(' ') || undefined} style={{ display: 'flex', alignItems: 'center', minWidth: 0 }}><NavMenu menu={menu} label={t('navigation.menu')}>{blocks.map((b) => <li key={b.key}>{b}</li>)}</NavMenu></div>}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4 }}>
                 {centered ? null : <form action="/search" role="search" aria-label={t('search.search') || 'Search'} style={{ display: 'flex', alignItems: 'center' }}>{searchButton}</form>}
                 {switcher}
                 {accountLink}
-                <CartLink label={t('cart.title')} />
+                <CartLink label={t('cart.title')} opens={cart_link === 'drawer' ? 'drawer' : undefined} />
               </div>
             </div>
             {centered ? (
@@ -180,6 +195,7 @@ export default function Header({ t, menu, site, blocks, layout, over_hero, local
   }
   return (
     <>
+      {bar}
       <header className={sticky ? 'uk-header-sticky' : undefined} style={{ position: 'sticky', top: 0, zIndex: 50, background: 'var(--uk-color-bg)', borderBottom: '1px solid var(--uk-color-line)', ...sectionColours(colours) }}>
         <Container>
           <div className={fold || undefined} style={{ display: 'flex', alignItems: 'center', gap: 'clamp(8px, 3vw, 44px)', minHeight: 76 }}>
@@ -206,7 +222,7 @@ export default function Header({ t, menu, site, blocks, layout, over_hero, local
                   <Icon name="user" size={20} />
                 </a>
               ) : null}
-              <CartLink label={t('cart.title')} />
+              <CartLink label={t('cart.title')} opens={cart_link === 'drawer' ? 'drawer' : undefined} />
             </div>
           </div>
         </Container>
