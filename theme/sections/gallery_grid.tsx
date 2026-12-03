@@ -303,4 +303,5 @@ export const styles = `
   & .gg-cap { margin-top: var(--uk-space-3); }
   & .gg-bar { align-items: center; }
 }
+@media (hover:none){& .gg-alt{display:none}& .gg-link:hover .gg-frame:has(.gg-alt) > .uk-image, & .gg-link:focus-visible .gg-frame:has(.gg-alt) > .uk-image{opacity:1}}
 `;
