@@ -65,6 +65,20 @@
           "description": "A link that writes to the store's support email, under the red dot."
         }
       ]
+    },
+    {
+      "type": "field_group",
+      "label": "Cart",
+      "fields": [
+        {
+          "id": "cart_after_add", "label": "After adding to cart", "type": "select", "default": "drawer", "controls": "cart_after_add",
+          "options": [
+            { "value": "drawer", "label": "Open the cart drawer" },
+            { "value": "page", "label": "Go to the cart page" },
+            { "value": "notification", "label": "Show a notification" }
+          ]
+        }
+      ]
     }
   ]
 }
