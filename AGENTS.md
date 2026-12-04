@@ -17,7 +17,7 @@ Never edit `app/` by hand: change the source, rebuild, and commit both in the sa
 
 Swell's deploy server releases this app from GitLab master. Pushing to master is the release.
 
-- Never run `swell app push`, `swell app version` or `swell app release` for this app yourself. The deploy server runs them after every push to master.
+- You can always run `swell app push` to try a change: it makes a development version on the store you push to (for Swell's own apps and themes, the `swell-apps` store), which doesn't affect versions or releases. Never run `swell app version` or `swell app release` for this app yourself: the deploy server makes and releases versions after every push to master.
 - Write release notes in `RELEASE_NOTES.md` at the root of this repo, in the same merge as the change. Say what changed for merchants, in plain words. Add your lines to what's already there; don't replace another change's notes.
 - The first line is the version's short description. The whole file becomes the release notes on the App Store or Theme Store page. For example:
 
