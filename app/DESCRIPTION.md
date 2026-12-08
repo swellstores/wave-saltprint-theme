@@ -17,3 +17,5 @@ Saltprint is a gallery theme for artists, photographers, print shops, ceramicist
 **Quiet for every visitor.** Size choices, zoom, filters and pins work without JavaScript and by keyboard. The default colors meet WCAG AA contrast, and motion stops for visitors who ask for less. The theme adds no script of its own.
 
 **Good to know.** It runs on your Swell data: attributes such as Artist, Medium, Dimensions and Edition size, sizes in option names ("A2 (42 × 59.4 cm)") and a category per artist. It shows "Edition of 50" but not how many are left yet, and cards don't show "From" prices. Commission requests open an email rather than a form, and exhibitions are typed into the section, as Swell has no events. The drawn wall is a guide; your room photo is more convincing, and objects with three measurements get no wall view. There is no quick view, wishlist, recently viewed, video or slideshow hero, and reviews need an app.
+
+**Free and open source.** Saltprint costs nothing to install, customize or publish, and its source is open under the MIT license.
