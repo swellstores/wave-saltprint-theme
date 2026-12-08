@@ -1,0 +1,9 @@
+{
+  "name": "wave-saltprint-theme",
+  "private": true,
+  "description": "Saltprint, a free theme for Swell storefronts: a gallery for artists, photographers, print shops and makers.",
+  "license": "MIT",
+  "devDependencies": {
+    "@swell/wave-theme-core": "1.3.0"
+  }
+}

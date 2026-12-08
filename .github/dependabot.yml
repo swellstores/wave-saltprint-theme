@@ -1,0 +1,11 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: daily
+    allow:
+      - dependency-name: "@swell/wave-theme-core"
+    versioning-strategy: increase
+    commit-message:
+      prefix: Theme core

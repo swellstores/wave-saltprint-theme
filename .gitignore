@@ -1,2 +1,4 @@
 .DS_Store
 node_modules/
+# Built by `swell theme build`, and on every release
+/app/

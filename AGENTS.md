@@ -4,14 +4,15 @@ Saltprint is a gallery Wave theme for artists, photographers, print shops and ma
 
 ## Building
 
-The theme's source is `theme/` (its own sections, blocks, templates and settings) and the root files the app takes (`swell.json`, `DESCRIPTION.md`, `LICENSE`, `assets/`). `app/` is the installable theme app, built from them on Swell's shared theme core (`theme-core/` in the Wave repo) by Wave's `dev/build-theme.mjs`:
+The theme's source is `theme/` (its own sections, blocks, templates and settings) and the root files the app takes (`swell.json`, `DESCRIPTION.md`, `LICENSE`, `assets/`). `app/` is the installable theme app, built from them on Swell's shared theme core, `@swell/wave-theme-core`, at the version `package.json` pins:
 
 ```
-node dev/build-theme.mjs --theme <this repo> --out <this repo>/app            # from the Wave repo
-node dev/build-theme.mjs --check --theme <this repo> --out <this repo>/app    # is app/ current?
+npm install
+swell theme check   # the theme's own files against the core's rules
+swell theme build   # writes app/
 ```
 
-Never edit `app/` by hand: change the source, rebuild, and commit both in the same change.
+`app/` isn't kept in git: Swell builds it again for every release, from the pinned core version. To move to a newer core, change that version (Dependabot opens a pull request for each core release), build to check the theme, and add release notes for what it gains. Never edit `app/` by hand.
 
 ## Releases
 
