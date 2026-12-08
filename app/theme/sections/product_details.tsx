@@ -81,7 +81,7 @@ export const schema = {
   blocks: {
     types: [
       'product_breadcrumbs', 'product_title', 'product_rating', 'product_price', 'variant_picker', 'purchase_options', 'product_quantity', 'add_to_cart',
-      'product_description', 'product_specs', 'product_stock', 'collapsible_row', 'text', 'pairs_with', 'bundle_items', 'promises', 'product_addons', 'app_block',
+      'product_description', 'product_specs', 'product_stock', 'collapsible_row', 'text', 'video', 'pairs_with', 'bundle_items', 'promises', 'product_addons', 'app_block',
     ],
     max: 30,
     default: [

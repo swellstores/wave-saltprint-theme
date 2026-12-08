@@ -66,7 +66,8 @@ type Props = {
 // The box (ui-kit's SearchBox, with the store's suggestions) shows the shopper's query; with results, their count ("{count} results for “{query}”"), the sort and the page
 // links (which open the other page at the results: their bar's id, from useId, prefixed by the platform with the
 // section's id); after a search with none, the no-results
-// text. Without a query, only the box and the suggestions.
+// text. Without a query, only the box and the suggestions. The results' photos in view first load at once (2026-12-03:
+// the page's largest image was a lazy card): the first two cards' at high priority, the rest of the first row's eager.
 export default function SearchResults(p: Props) {
   const { t } = p;
   const anchor = useId();
@@ -115,7 +116,7 @@ export default function SearchResults(p: Props) {
         ) : null}
         {items.length || blocks.length ? (
           <ul className={columns === '4' ? 'uk-grid uk-grid--4 uk-grid--products' : 'uk-grid uk-grid--3 uk-grid--products'} style={{ marginTop: countLabel || sort ? undefined : 'var(--uk-space-7)' }}>
-            {items.map((x) => <li key={x.id}><ProductCard product={x} pricesHidden={pricesHiddenFor(p.site, t('product.sign_in_prices'), { label: t('product.prices_pending'), href: p.site?.theme_settings?.apply_page })} labels={{ was: t('product.was'), now: t('product.now'), sold_out: t('product.sold_out'), sale: t('product.sale'), rating: (average, count) => t('product.rated', { average, count }) }} columns={columns === '4' ? 4 : 3} badges={p.card === 'badges' || p.card === 'both'} swap={p.card === 'swap' || p.card === 'both'} swatches={cards.swatches} />{cards.quick ? <QuickAdd product={x} full pricesHidden={pricesHiddenFor(p.site, t('product.sign_in_prices'), { label: t('product.prices_pending'), href: p.site?.theme_settings?.apply_page })} labels={{ add: t('product.quick_add'), choose: t('product.choose') }} /> : null}</li>)}
+            {items.map((x, i) => <li key={x.id}><ProductCard product={x} pricesHidden={pricesHiddenFor(p.site, t('product.sign_in_prices'), { label: t('product.prices_pending'), href: p.site?.theme_settings?.apply_page })} labels={{ was: t('product.was'), now: t('product.now'), sold_out: t('product.sold_out'), sale: t('product.sale'), rating: (average, count) => t('product.rated', { average, count }) }} columns={columns === '4' ? 4 : 3} priority={i < 2} eager={i < (columns === '4' ? 4 : 3)} badges={p.card === 'badges' || p.card === 'both'} swap={p.card === 'swap' || p.card === 'both'} swatches={cards.swatches} />{cards.quick ? <QuickAdd product={x} full pricesHidden={pricesHiddenFor(p.site, t('product.sign_in_prices'), { label: t('product.prices_pending'), href: p.site?.theme_settings?.apply_page })} labels={{ add: t('product.quick_add'), choose: t('product.choose') }} /> : null}</li>)}
             {blocks.map((b) => <li key={b.key}>{b}</li>)}
           </ul>
         ) : null}
