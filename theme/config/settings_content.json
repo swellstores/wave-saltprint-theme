@@ -79,6 +79,13 @@
           ]
         }
       ]
+    },
+    {
+      "type": "field_group",
+      "label": "Footer",
+      "fields": [
+        { "id": "show_powered_by", "label": "Show Powered by Swell", "type": "toggle", "default": true }
+      ]
     }
   ]
 }

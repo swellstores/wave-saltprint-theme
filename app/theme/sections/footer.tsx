@@ -89,7 +89,8 @@ function column(item: MenuItem, i: number) {
 // centered row) or wordmark (columns, ending with the store's name set as large as the page's width allows). brand: the store's name, or the theme
 // settings' logo (the name without one). The bottom bar shows the store's payment methods as their brands' marks
 // (ui-kit PaymentIcons), never words; show_payments hide: none. It also credits Swell with a link to swell.is, in the
-// merchant's words (Store text footer.powered_by; blanked: no credit). Its "Cookie settings" link (ui-kit
+// merchant's words (Store text footer.powered_by; blanked: no credit), unless the theme settings turn show_powered_by
+// off (a theme declares it as a toggle, default on; without it, shown). Its "Cookie settings" link (ui-kit
 // ConsentSettingsLink, Store text consent.settings_link) shows only while the storefront's cookie banner is on.
 export default function Footer({ t, menu, layout, brand, show_payments, show_email, show_phone, tagline, note, newsletter, social = [], site, blocks, ...colours
 }: Props) {
@@ -107,7 +108,7 @@ export default function Footer({ t, menu, layout, brand, show_payments, show_ema
   ).filter((l) => l.href && l.name);
   const policies = (store?.policies ?? []).map((p) => ({ id: p.id, title: p.title, url: safeUrl(p.url) })).filter((p) => p.url);
   const payments = show_payments === 'hide' ? [] : paymentMarks(store?.payment_methods);
-  const credit = t('footer.powered_by');
+  const credit = site?.theme_settings?.show_powered_by === false ? '' : t('footer.powered_by');
   const signup = newsletter === 'show' && newsletterOpen(site);
   // the shopper's language and currency switcher: a store with two or more languages or currencies
   const currencies = (store?.currencies ?? []).length >= 2 || (site?.languages ?? []).length >= 2;
