@@ -15,7 +15,7 @@ export const schema = {
     { id: 'link_label', type: 'text', label: 'Link label', default: 'View all' },
     { id: 'link_href', type: 'url', label: 'Link', default: '/products' },
     { id: 'columns', type: 'select', label: 'Columns', options: ['4', '3'], default: '4' },
-    { id: 'card', type: 'select', label: 'Product cards (badges: sale, sold out; swap: 2nd photo on hover)', options: ['plain', 'badges', 'swap', 'both'], default: 'plain' },
+    { id: 'card', type: 'select', label: 'Product cards', options: ['plain', 'badges', 'swap', 'both'], default: 'plain' },
     { id: 'tone', type: 'select', label: 'Background', options: ['page', 'sand'], default: 'page' },
     { id: 'products', type: 'product_list', label: 'Store products', max: 24, filters: true, default: { from: 'all', sort: 'best_selling', limit: 4 } },
     { id: 'count_label', type: 'text', label: 'Product count ({count} is filled in; empty: no count)', retired: true },

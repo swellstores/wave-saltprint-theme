@@ -25,7 +25,7 @@ export const schema = {
     { id: 'badge', type: 'text', label: 'Badge' },
     { id: 'href', type: 'url', label: 'Link' },
     { id: 'image', type: 'image', label: 'Image' },
-    { id: 'artwork', type: 'select', label: 'Artwork (without an image)', options: ARTWORK },
+    { id: 'artwork', type: 'select', label: 'Artwork', options: ARTWORK },
     { id: 'colour', type: 'select', label: 'Artwork color', options: COLOUR_NAMES },
   ],
 } as const;

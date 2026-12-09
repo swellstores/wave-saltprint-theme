@@ -37,7 +37,8 @@
       "note_saved": "Message after the order note is saved",
       "updating": "Line in the cart drawer while the cart is being updated",
       "added_title": "Heading of the notification after adding to cart (when the theme shows one)",
-      "view_cart": "Cart link in that notification ({count} is filled in)"
+      "view_cart": "Cart link in that notification ({count} is filled in)",
+      "added_more": "In that notification after an app adds several lines at once: how many more besides the one shown ({count} is filled in)"
     },
     "subtotal": "Subtotal",
     "discount": "Discount",
@@ -73,7 +74,8 @@
     "note_saved": "Note saved.",
     "updating": "Updating your cart…",
     "added_title": "Added to your cart",
-    "view_cart": "View cart ({count})"
+    "view_cart": "View cart ({count})",
+    "added_more": "+{count} more"
   },
   "product": {
     "$label": "Product",

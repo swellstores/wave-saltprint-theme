@@ -25,7 +25,7 @@ export const schema = {
       default: [],
     },
     { id: 'columns', type: 'select', label: 'Columns', options: ['3', '4'], default: '3' },
-    { id: 'card', type: 'select', label: 'Product cards (badges: sale, sold out; swap: 2nd photo on hover)', options: ['plain', 'badges', 'swap', 'both'], default: 'plain' },
+    { id: 'card', type: 'select', label: 'Product cards', options: ['plain', 'badges', 'swap', 'both'], default: 'plain' },
     { id: 'products', type: 'product_list', label: 'Store products', max: 24, default: { from: 'search', limit: 12 } },
     { id: 'empty_label', type: 'text', label: 'No results text', retired: true },
     { id: 'show_sort', type: 'select', label: 'Sort', options: ['show', 'hide'], default: 'show' },

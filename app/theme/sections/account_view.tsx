@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import type { AccountView as Account, SiteInfo, Translate } from 'ui-kit';
 import { AccountBody, AccountNav, accountHeading, Container, Heading, Notice } from 'ui-kit';
 
@@ -8,7 +9,9 @@ import { AccountBody, AccountNav, accountHeading, Container, Heading, Notice } f
 // to pause, resume or cancel it). The parts and their forms are ui-kit's (AccountNav, AccountBody and the pieces it
 // uses), so a fix to them reaches every theme; this section lays them out and gives them the store's words (Store
 // text). What happened (a code, never Swell's text) shows in those words too. An account Swell couldn't read shows its
-// message, never an empty one.
+// message, never an empty one. Apps' inline blocks (app_block, at most 6) go in the main column after the account's parts,
+// on every view, in the merchant's order; each block decides per view from its page context (with no account, nothing
+// shows: they're in a hidden div, as Wave checks every block is rendered). The sign-in page is login_form's.
 const STATUSES = ['pending', 'draft', 'payment_pending', 'delivery_pending', 'hold', 'complete', 'canceled', 'active', 'trial', 'paused', 'pastdue', 'unpaid'];
 const CODES = [
   'invalid', 'unavailable', 'rate_limited', 'session_reset', 'not_found', 'address_added', 'address_updated', 'address_deleted', 'address_default', 'subscription_paused',
@@ -74,14 +77,15 @@ export const schema = {
       ],
     },
   ],
+  blocks: { types: ['app_block'], max: 6 },
 } as const;
 
-type Props = { t: Translate; account?: Account | null; site?: SiteInfo };
+type Props = { t: Translate; account?: Account | null; site?: SiteInfo; blocks?: ReactElement[] };
 
 export default function AccountView(p: Props) {
   const { t } = p;
   const account = p.account && typeof p.account === 'object' ? p.account : null;
-  if (!account) return null;
+  if (!account) return Array.isArray(p.blocks) && p.blocks.length ? <div hidden>{p.blocks}</div> : null;
   const messages = {
     invalid: t('account.message_invalid'), unavailable: t('account.message_unavailable'), rate_limited: t('errors.rate_limited'),
     session_reset: t('account.message_session_reset'), not_found: t('account.message_not_found'), address_added: t('account.message_address_added'),
@@ -105,6 +109,7 @@ export default function AccountView(p: Props) {
     previous: t('pagination.previous'), next: t('pagination.next'), pagination: t('pagination.label'), page: t('pagination.page'), of: t('pagination.of'),
   };
   const heading = accountHeading(account, labels);
+  const blocks = Array.isArray(p.blocks) ? p.blocks : [];
   return (
     <section style={{ padding: 'var(--uk-space-7) 0 var(--uk-section-sm)' }}>
       <Container>
@@ -114,6 +119,7 @@ export default function AccountView(p: Props) {
             {heading ? <Heading level={1} size="lg">{heading}</Heading> : null}
             <Notice notice={account.notice} messages={messages} />
             <AccountBody account={account} labels={labels} site={p.site} />
+            {blocks.length ? <div style={{ display: 'grid', gap: 'var(--uk-space-6)', marginTop: 'var(--uk-space-6)' }}>{blocks}</div> : null}
           </div>
         </div>
       </Container>

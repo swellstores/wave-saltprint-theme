@@ -41,6 +41,9 @@ export const styles = `
 & .ca-photo { width: 64px; height: 64px; overflow: hidden; border-radius: var(--uk-radius-sm); background: var(--uk-color-tile); }
 & .ca-photo [data-site-added-slot]:not([hidden]) { display: block; width: 100%; height: 100%; }
 & .ca-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+& .ca-line:has(.ca-photo > [hidden]) { grid-template-columns: minmax(0, 1fr); }
+& .ca-photo:has(> [hidden]) { display: none; }
+& .ca-line:not(:has([data-site-added-slot]:not([hidden]))) { display: none; }
 & .ca-info { display: grid; gap: 2px; min-width: 0; }
 & .ca-info [data-site-added-slot]:not([hidden]) { display: block; }
 & .ca-info [data-site-added-slot="name"]:not([hidden]) { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: var(--uk-color-ink); font-weight: 600; }

@@ -23,7 +23,7 @@ export const schema = {
     { id: 'align', type: 'select', label: 'Words', options: ['left', 'center', 'right'], default: 'left' },
     { id: 'scrim', type: 'select', label: 'Shade over the image', options: ['medium', 'light', 'strong', 'none'], default: 'medium' },
     { id: 'text_colour', type: 'color', label: 'Text color' },
-    { id: 'background_colour', type: 'color', label: 'Background color (without an image)' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
   ],
 } as const;
 

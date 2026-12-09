@@ -9,11 +9,13 @@ import { CartDrawerFoot, CartNote, CartTotals, Container, CouponForm, Icon, Noti
 // forms name it (notice_at: an id from useId), so a no-JS answer opens at it (TD23 verification). With no
 // lines (an empty cart, or one that couldn't be read) there is nothing to sum up, so nothing shows. The subtotal and the
 // total are ui-kit CartAmounts, so the platform script changes them the moment a quantity changes (the optimistic cart).
-// Upsell blocks sit beside the totals, and show with no lines too.
+// Upsell blocks sit beside the totals, and show with no lines too. Apps' inline blocks (app_block) go right above
+// Checkout, after the totals, the coupon and the note, and show only with lines. Every block is in the HTML, each type in
+// the merchant's order, as Wave checks: one that doesn't show is in a hidden div.
 // In the theme's own cart drawer (site.page.drawer; theme/templates/cart-drawer.json) it is the drawer's foot (ui-kit
 // CartDrawerFoot: the section stays at the drawer's bottom while the lines scroll): the coupon and the order note folded
-// away (open when a coupon was refused), the totals and Checkout. Its cross-sells and upsell blocks stay on the cart page:
-// give the drawer a product carousel for them. Everywhere else it is as it always was.
+// away (open when a coupon was refused), the totals, the app blocks and Checkout. Its cross-sells and upsell blocks stay on
+// the cart page: give the drawer a product carousel for them. Everywhere else it is as it always was.
 export const schema = {
   label: 'Cart summary',
   fields: [
@@ -36,7 +38,7 @@ export const schema = {
     { id: 'coupon_applied_message', type: 'text', label: 'Message: the coupon was applied', retired: true },
     { id: 'coupon_removed_message', type: 'text', label: 'Message: the coupon was removed', retired: true },
   ],
-  blocks: { types: ['upsell_product'], max: 3 },
+  blocks: { types: ['upsell_product', 'app_block'], max: 6 },
 } as const;
 
 type Props = {
@@ -49,7 +51,12 @@ export default function CartSummary(p: Props) {
   const { t } = p;
   const noticeId = `${useId()}-notice`;
   const cart = p.cart && typeof p.cart === 'object' ? p.cart : null;
-  const blocks = Array.isArray(p.blocks) ? p.blocks : [];
+  const all = Array.isArray(p.blocks) ? p.blocks : [];
+  // each block's slot names its type (data-block-type): the upsells beside the totals, the apps' above Checkout
+  const isApp = (b: ReactElement) => (b.props as Record<string, unknown> | null)?.['data-block-type'] === 'app_block';
+  const blocks = all.filter((b) => !isApp(b));
+  const apps = all.filter(isApp);
+  const hidden = (list: ReactElement[]) => (list.length ? <div hidden>{list}</div> : null);
   // the cart's cross-sells (theme-lineup §2.3, "Add to your order"), then the products typed in as blocks
   const sells = p.cross_sells?.items?.length ? (
     <div style={{ display: 'grid', gap: 'var(--uk-space-3)' }}>
@@ -66,10 +73,11 @@ export default function CartSummary(p: Props) {
     <div style={{ flex: '1 1 320px', minWidth: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 'var(--uk-space-4)', alignItems: 'start' }}>{blocks}</div>
   ) : null;
   if (!cart || cart.unavailable || !Array.isArray(cart.items) || !cart.items.length) {
-    if (!upsells || p.site?.page.drawer) return null;
+    if (!upsells || p.site?.page.drawer) return hidden(all);
     return (
       <section style={{ padding: '0 0 var(--uk-section-sm)' }}>
         <Container><div style={{ display: 'flex' }}>{upsells}</div></Container>
+        {hidden(apps)}
       </section>
     );
   }
@@ -91,10 +99,12 @@ export default function CartSummary(p: Props) {
             {p.show_note === 'show' ? fold(t('cart.note'), !!cart.note || cart.notice?.code === 'note_saved', <CartNote cart={cart} noticeId={noticeId} labels={{ note: t('cart.note'), save: t('cart.note_save'), hint: t('cart.note_hint') }} />) : null}
             <Notice id={noticeId} notice={cart.notice} messages={messages} />
             <CartTotals cart={cart} labels={totals} />
+            {apps}
             {t('cart.checkout') ? <a className="uk-button uk-button--primary uk-button--full" href={cart.checkout_url}>{t('cart.checkout')}</a> : null}
             {p.note ? <p style={{ margin: 0, fontSize: 'var(--uk-text-xs)', color: 'var(--uk-color-text-subtle)', textAlign: 'center' }}>{p.note}</p> : null}
           </CartDrawerFoot>
         </Container>
+        {hidden(blocks)}
       </section>
     );
   }
@@ -109,6 +119,7 @@ export default function CartSummary(p: Props) {
             <Notice id={noticeId} notice={cart.notice} messages={messages} />
             <CouponForm cart={cart} noticeId={noticeId} labels={coupon} />
             {p.show_note === 'show' ? <CartNote cart={cart} noticeId={noticeId} labels={{ note: t('cart.note'), save: t('cart.note_save'), hint: t('cart.note_hint') }} /> : null}
+            {apps}
             {t('cart.checkout') ? <a className="uk-button uk-button--primary uk-button--full" href={cart.checkout_url}>{t('cart.checkout')}</a> : null}
             {p.note ? <p style={{ margin: 0, fontSize: 'var(--uk-text-xs)', color: 'var(--uk-color-text-subtle)' }}>{p.note}</p> : null}
           </div>
