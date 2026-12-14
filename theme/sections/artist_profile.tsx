@@ -9,9 +9,9 @@ import { Breadcrumbs, Container, Icon, Image, RichText, sectionColours } from 'u
 export const schema = {
   label: 'Artist profile',
   fields: [
-    { id: 'collection', type: 'collection', label: 'Artist (a category)', default: 'current' },
-    { id: 'eyebrow', type: 'text', label: 'Eyebrow (blank: the parent category\'s name)' },
-    { id: 'portrait', type: 'select', label: 'Portrait (the category\'s photo)', options: ['show', 'hide'], default: 'show' },
+    { id: 'collection', type: 'collection', label: 'Artist', help: 'A category.', default: 'current' },
+    { id: 'eyebrow', type: 'text', label: 'Eyebrow', help: 'Leave empty to use the parent category\'s name.' },
+    { id: 'portrait', type: 'select', label: 'Portrait', help: 'Shows the category\'s photo.', options: ['show', 'hide'], default: 'show' },
     { id: 'show_count', type: 'select', label: 'Number of works', options: ['show', 'hide'], default: 'show' },
     { id: 'parts', type: 'select', label: 'Headed parts of the description', options: ['first_open', 'all_open', 'folded'], default: 'first_open' },
     { id: 'link_label', type: 'text', label: 'Link label' },

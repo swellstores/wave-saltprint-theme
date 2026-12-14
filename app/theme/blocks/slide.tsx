@@ -13,17 +13,17 @@ export const schema = {
   fields: [
     { id: 'image', type: 'image', label: 'Image' },
     { id: 'heading', type: 'text', label: 'Heading' },
-    { id: 'heading_tag', type: 'select', label: 'Heading level (h1: the page\'s main heading, one per page)', options: ['h2', 'h1'], default: 'h2' },
+    { id: 'heading_tag', type: 'select', label: 'Heading level', help: 'h1 is the page\'s main heading. Use one per page.', options: ['h2', 'h1'], default: 'h2' },
     { id: 'text', type: 'textarea', label: 'Text' },
     { id: 'button_label', type: 'text', label: 'Button label' },
     { id: 'button_link', type: 'url', label: 'Button link' },
     { id: 'button2_label', type: 'text', label: 'Second button label' },
     { id: 'button2_link', type: 'url', label: 'Second button link' },
-    { id: 'link', type: 'url', label: 'Link for the whole slide (without buttons; the image\'s alt text names it)' },
+    { id: 'link', type: 'url', label: 'Link for the whole slide', help: 'Only without buttons. The image\'s alt text names the link.' },
     { id: 'align', type: 'select', label: 'Words', options: ['left', 'center', 'right'], default: 'left' },
     { id: 'scrim', type: 'select', label: 'Shade over the image', options: ['medium', 'light', 'strong', 'none'], default: 'medium' },
     { id: 'text_colour', type: 'color', label: 'Text color' },
-    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'background_colour', type: 'color', label: 'Background color', help: 'Used when the slide has no image.' },
   ],
 } as const;
 

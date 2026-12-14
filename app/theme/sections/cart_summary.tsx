@@ -21,7 +21,7 @@ export const schema = {
   fields: [
     { id: 'cart', type: 'cart', label: 'Cart', default: 'current' },
     { id: 'show_note', type: 'select', label: 'Order note box', options: ['hide', 'show'], default: 'hide' },
-    { id: 'cross_sells', type: 'product_list', label: 'Add to your order (the cart\'s cross-sells)', max: 4, default: { from: 'cart_cross_sells', limit: 4 } },
+    { id: 'cross_sells', type: 'product_list', label: 'Add to your order', help: 'The cart\'s cross-sells.', max: 4, default: { from: 'cart_cross_sells', limit: 4 } },
     { id: 'heading', type: 'text', label: 'Heading', retired: true },
     { id: 'subtotal_label', type: 'text', label: 'Subtotal', retired: true },
     { id: 'discount_label', type: 'text', label: 'Discount', retired: true },

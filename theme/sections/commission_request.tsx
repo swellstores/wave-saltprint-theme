@@ -13,9 +13,9 @@ export const schema = {
     { id: 'eyebrow', type: 'text', label: 'Eyebrow', default: 'Commissions' },
     { id: 'heading', type: 'text', label: 'Heading', default: 'Commission a work' },
     { id: 'text', type: 'textarea', label: 'Text', default: 'Tell us about the piece you have in mind: what it shows, how big it should be and where it will live.' },
-    { id: 'image', type: 'image', label: 'Photo (the studio, a past commission)' },
-    { id: 'availability', type: 'text', label: 'Availability (e.g. Taking commissions for spring)' },
-    { id: 'price_note', type: 'text', label: 'Price guide (e.g. Portraits from $1,200)' },
+    { id: 'image', type: 'image', label: 'Photo', help: 'For example, the studio or a past commission.' },
+    { id: 'availability', type: 'text', label: 'Availability', help: 'For example, Taking commissions for spring.' },
+    { id: 'price_note', type: 'text', label: 'Price guide', help: 'For example, Portraits from $1,200.' },
     {
       id: 'steps', type: 'list', label: 'How it works, step by step', max: 5,
       item: [
@@ -27,8 +27,8 @@ export const schema = {
     { id: 'button_label', type: 'text', label: 'Button label', default: 'Request a commission' },
     { id: 'subject', type: 'text', label: 'Email subject', default: 'Commission request' },
     { id: 'questions', type: 'textarea', label: 'Questions written into the email', default: 'What would you like made?\nSize:\nWhere will it live?\nBudget:\nWhen would you like it?' },
-    { id: 'link_href', type: 'url', label: 'Send requests to a page instead (blank: email the store)' },
-    { id: 'deposit', type: 'product', label: 'A deposit product (optional)' },
+    { id: 'link_href', type: 'url', label: 'Send requests to a page instead', help: 'Leave empty to email the store.' },
+    { id: 'deposit', type: 'product', label: 'A deposit product', help: 'Optional.' },
     { id: 'deposit_heading', type: 'text', label: 'Heading above the deposit', default: 'Place a deposit' },
     { id: 'tone', type: 'select', label: 'Background', options: ['muted', 'page'], default: 'muted' },
     { id: 'background_colour', type: 'color', label: 'Background color' },

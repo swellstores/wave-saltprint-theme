@@ -8,7 +8,7 @@ export const schema = {
   icon: 'truck',
   fields: [
     {
-      id: 'promises', type: 'list', label: 'Service lines (shipping, framing, returns)', max: 4,
+      id: 'promises', type: 'list', label: 'Service lines', help: 'For example, shipping, framing and returns.', max: 4,
       item: [
         { id: 'icon', type: 'select', label: 'Icon', options: ['box', 'truck', 'clock', 'return', 'shield', 'check', 'ruler', 'gift'], default: 'check' },
         { id: 'text', type: 'text', label: 'Text' },

@@ -11,7 +11,7 @@ export const schema = {
     { id: 'show_count', type: 'select', label: 'Number of works', options: ['show', 'hide'], default: 'show' },
     { id: 'show_children', type: 'select', label: 'Subcategories', options: ['show', 'hide'], default: 'show' },
     { id: 'image', type: 'select', label: 'The category\'s photo', options: ['hide', 'beside'], default: 'hide' },
-    { id: 'heading', type: 'text', label: 'Heading (when there is no collection)' },
+    { id: 'heading', type: 'text', label: 'Heading', help: 'Shown when there is no collection.' },
     { id: 'background_colour', type: 'color', label: 'Background color' },
     { id: 'text_colour', type: 'color', label: 'Text color' },
     { id: 'accent_colour', type: 'color', label: 'Accent color' },

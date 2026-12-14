@@ -9,9 +9,9 @@ import { CartDrawerHead, sectionColours } from 'ui-kit';
 export const schema = {
   label: 'Cart drawer head',
   fields: [
-    { id: 'title', type: 'text', label: 'Title (blank: the cart\'s, from Store text)' },
+    { id: 'title', type: 'text', label: 'Title', help: 'Leave empty to use the cart\'s title from Store text.' },
     { id: 'count', type: 'select', label: 'Item count beside the title', options: ['show', 'hide'], default: 'show' },
-    { id: 'note', type: 'text', label: 'Line under the title (e.g. a shipping offer)' },
+    { id: 'note', type: 'text', label: 'Line under the title', help: 'For example, a shipping offer.' },
     { id: 'background_colour', type: 'color', label: 'Background color' },
     { id: 'text_colour', type: 'color', label: 'Text color' },
   ],

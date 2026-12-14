@@ -16,9 +16,9 @@ export const schema = {
     {
       id: 'videos', type: 'list', label: 'Videos', max: 4,
       item: [
-        { id: 'video', type: 'url', label: 'Video link (YouTube, Vimeo, TikTok, Wistia, Loom or a video file)' },
-        { id: 'title', type: 'text', label: 'Title (read out by screen readers)' },
-        { id: 'poster', type: 'image', label: 'Cover photo (video files only)' },
+        { id: 'video', type: 'url', label: 'Video link', help: 'A YouTube, Vimeo, TikTok, Wistia or Loom link, or a video file.' },
+        { id: 'title', type: 'text', label: 'Title', help: 'Read out by screen readers.' },
+        { id: 'poster', type: 'image', label: 'Cover photo', help: 'For video files only.' },
       ],
       default: [],
     },

@@ -7,12 +7,12 @@ import { Container, Eyebrow, Image, sectionColours } from 'ui-kit';
 export const schema = {
   label: 'Studio note',
   fields: [
-    { id: 'page', type: 'content_page', label: 'Story from a content page (its title and opening)', default: 'about' },
-    { id: 'image', type: 'image', label: 'Portrait or studio photo (blank: the page\'s first photo)' },
+    { id: 'page', type: 'content_page', label: 'Story from a content page', help: 'Uses its title and opening.', default: 'about' },
+    { id: 'image', type: 'image', label: 'Portrait or studio photo', help: 'Leave empty to use the page\'s first photo.' },
     { id: 'eyebrow', type: 'text', label: 'Eyebrow', default: 'The studio' },
-    { id: 'heading', type: 'text', label: 'Heading (blank: the page\'s title)' },
-    { id: 'text', type: 'textarea', label: 'Text (blank: the page\'s opening paragraphs)' },
-    { id: 'signature', type: 'text', label: 'Signature (e.g. the artist\'s name)' },
+    { id: 'heading', type: 'text', label: 'Heading', help: 'Leave empty to use the page\'s title.' },
+    { id: 'text', type: 'textarea', label: 'Text', help: 'Leave empty to use the page\'s opening paragraphs.' },
+    { id: 'signature', type: 'text', label: 'Signature', help: 'For example, the artist\'s name.' },
     { id: 'link_label', type: 'text', label: 'Link to the page', default: 'About the studio' },
     { id: 'layout', type: 'select', label: 'Photo side', options: ['left', 'right'], default: 'left' },
     { id: 'tone', type: 'select', label: 'Background', options: ['page', 'muted'], default: 'page' },

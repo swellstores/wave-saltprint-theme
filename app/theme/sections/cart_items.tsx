@@ -21,7 +21,7 @@ export const schema = {
     { id: 'empty_label', type: 'text', label: 'Empty cart text', retired: true },
     { id: 'continue_label', type: 'text', label: 'Continue shopping link', retired: true },
     { id: 'continue_href', type: 'url', label: 'Continue shopping link address', default: '/products' },
-    { id: 'products', type: 'product_list', label: 'The cart\'s products (their plans: switch a line to a subscription)', max: 8, default: { from: 'cart_products', limit: 8 } },
+    { id: 'products', type: 'product_list', label: 'The cart\'s products', help: 'Their plans let a shopper switch a line to a subscription.', max: 8, default: { from: 'cart_products', limit: 8 } },
     { id: 'quantity_label', type: 'text', label: 'Quantity (for screen readers)', retired: true },
     { id: 'update_label', type: 'text', label: 'Update button', retired: true },
     { id: 'decrease_label', type: 'text', label: '"−" button (for screen readers)', retired: true },

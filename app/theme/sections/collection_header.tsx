@@ -5,8 +5,8 @@ export const schema = {
   label: 'Collection header',
   fields: [
     { id: 'collection', type: 'collection', label: 'Collection', default: 'current' },
-    { id: 'heading', type: 'text', label: 'Heading (when there is no collection)' },
-    { id: 'description', type: 'textarea', label: 'Description (when there is no collection)' },
+    { id: 'heading', type: 'text', label: 'Heading', help: 'Shown when the page has no collection.' },
+    { id: 'description', type: 'textarea', label: 'Description', help: 'Shown when the page has no collection.' },
     { id: 'home_label', type: 'text', label: 'Breadcrumb: home link', retired: true },
     { id: 'breadcrumb_label', type: 'text', label: 'Breadcrumb name (for screen readers)', retired: true },
     { id: 'show_children', type: 'select', label: 'Subcategories', options: ['show', 'hide'], default: 'show' },

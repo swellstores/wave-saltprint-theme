@@ -12,7 +12,7 @@ export const schema = {
     { id: 'text', type: 'textarea', label: 'Text' },
     { id: 'href', type: 'url', label: 'Link' },
     { id: 'image', type: 'image', label: 'Image' },
-    { id: 'artwork', type: 'select', label: 'Artwork', options: ['day', 'overnight', 'rain', 'none'] },
+    { id: 'artwork', type: 'select', label: 'Artwork', help: 'Shown when the card has no image.', options: ['day', 'overnight', 'rain', 'none'] },
   ],
 } as const;
 

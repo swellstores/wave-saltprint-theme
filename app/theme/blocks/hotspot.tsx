@@ -10,8 +10,8 @@ export const schema = {
   icon: 'pin',
   fields: [
     { id: 'product', type: 'product', label: 'Product' },
-    { id: 'x', type: 'select', label: 'Across the photo (%)', options: STEPS, default: '50' },
-    { id: 'y', type: 'select', label: 'Down the photo (%)', options: STEPS, default: '50' },
+    { id: 'x', type: 'select', label: 'Across the photo', help: 'How far from the left edge, in percent.', options: STEPS, default: '50' },
+    { id: 'y', type: 'select', label: 'Down the photo', help: 'How far from the top edge, in percent.', options: STEPS, default: '50' },
   ],
 } as const;
 

@@ -12,7 +12,7 @@ export const schema = {
   fields: [
     { id: 'title', type: 'text', label: 'Title' },
     { id: 'text', type: 'richtext', label: 'Text' },
-    { id: 'policies', type: 'select', label: 'Store policies (links to the refund policy and terms)', options: ['hide', 'show'], default: 'hide' },
+    { id: 'policies', type: 'select', label: 'Store policies', help: 'Links to the refund policy and terms.', options: ['hide', 'show'], default: 'hide' },
     { id: 'open', type: 'select', label: 'At first', options: ['closed', 'open'], default: 'closed' },
   ],
   presets: [

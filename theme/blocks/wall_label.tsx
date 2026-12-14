@@ -12,9 +12,9 @@ export const schema = {
   label: 'Wall label',
   icon: 'list',
   fields: [
-    { id: 'details', type: 'text', label: 'Attributes on the wall label, in order (comma-separated)', default: 'Year, Medium, Dimensions', fill: true },
-    { id: 'dimensions', type: 'text', label: 'Attribute that holds the size (e.g. 50 × 70 cm)', default: 'Dimensions', fill: true },
-    { id: 'facts', type: 'text', label: 'Attributes shown as ticked facts (comma-separated)', default: 'Signed, Certificate', fill: true },
+    { id: 'details', type: 'text', label: 'Attributes on the wall label, in order', help: 'Separate names with commas.', default: 'Year, Medium, Dimensions', fill: true },
+    { id: 'dimensions', type: 'text', label: 'Attribute that holds the size', help: 'For example, 50 × 70 cm.', default: 'Dimensions', fill: true },
+    { id: 'facts', type: 'text', label: 'Attributes shown as ticked facts', help: 'Separate names with commas.', default: 'Signed, Certificate', fill: true },
   ],
 } as const;
 

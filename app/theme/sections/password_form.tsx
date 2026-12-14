@@ -12,7 +12,7 @@ import { Container, Heading, NewsletterFields, newsletterOpen, Notice, PasswordF
 export const schema = {
   label: 'Password form',
   fields: [
-    { id: 'heading', type: 'text', label: 'Heading (blank: "Enter" and the store\'s name)' },
+    { id: 'heading', type: 'text', label: 'Heading', help: 'Leave empty to show "Enter" and the store\'s name.' },
     { id: 'text', type: 'textarea', label: 'Message when the store has none of its own' },
     { id: 'logo', type: 'select', label: 'Logo', options: ['show', 'hide'], default: 'show' },
     { id: 'look', type: 'select', label: 'Look', options: ['card', 'plain'], default: 'card' },

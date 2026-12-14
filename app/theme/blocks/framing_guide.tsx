@@ -7,7 +7,7 @@ export const schema = {
   label: 'Sizes and framing guide',
   icon: 'ruler',
   fields: [
-    { id: 'guide', type: 'content_page', label: 'Guide (a content page)' },
+    { id: 'guide', type: 'content_page', label: 'Guide', help: 'A content page.' },
   ],
 } as const;
 

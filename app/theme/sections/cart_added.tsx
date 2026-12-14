@@ -15,7 +15,7 @@ export const schema = {
   fields: [
     { id: 'position', type: 'select', label: 'Position', options: ['top', 'bottom'], default: 'top' },
     { id: 'photo', type: 'select', label: 'Product photo', options: ['show', 'hide'], default: 'show' },
-    { id: 'note', type: 'text', label: 'Line under the product (e.g. a shipping offer)' },
+    { id: 'note', type: 'text', label: 'Line under the product', help: 'For example, a shipping offer.' },
     { id: 'continue', type: 'select', label: 'Continue shopping button', options: ['show', 'hide'], default: 'show' },
     { id: 'background_colour', type: 'color', label: 'Background color' },
     { id: 'text_colour', type: 'color', label: 'Text color' },

@@ -8,7 +8,7 @@ export const schema = {
     { id: 'menu', type: 'menu', label: 'Menu', default: 'main_menu' },
     // split (2026-12-02): the logo on the left, the menu in the middle of the row, search, account and cart on the right
     { id: 'layout', type: 'select', label: 'Layout', options: ['left', 'centered', 'split'], default: 'left' },
-    { id: 'over_hero', type: 'select', label: 'Over the home page\'s first section (a full-width hero image)', options: ['no', 'yes'], default: 'no' },
+    { id: 'over_hero', type: 'select', label: 'Over the home page\'s first section', help: 'For a full-width hero image.', options: ['no', 'yes'], default: 'no' },
     // the shopper's language and currency switcher, here too (the footer always has it); shown only to stores with two or
     // more languages or currencies
     { id: 'localization', type: 'select', label: 'Language and currency switcher', options: ['hide', 'show'], default: 'hide' },

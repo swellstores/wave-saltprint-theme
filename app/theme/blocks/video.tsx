@@ -9,9 +9,9 @@ export const schema = {
   label: 'Video',
   icon: 'video',
   fields: [
-    { id: 'video', type: 'url', label: 'Video link (YouTube, Vimeo, TikTok, Wistia, Loom or a video file)' },
-    { id: 'title', type: 'text', label: 'Title (read out by screen readers)' },
-    { id: 'poster', type: 'image', label: 'Cover photo (video files only)' },
+    { id: 'video', type: 'url', label: 'Video link', help: 'A YouTube, Vimeo, TikTok, Wistia or Loom link, or a video file.' },
+    { id: 'title', type: 'text', label: 'Title', help: 'Read out by screen readers.' },
+    { id: 'poster', type: 'image', label: 'Cover photo', help: 'For video files only.' },
     { id: 'ratio', type: 'select', label: 'Shape', options: ['16:9', '4:3', '1:1', '4:5', '9:16'], default: '16:9' },
   ],
 } as const;

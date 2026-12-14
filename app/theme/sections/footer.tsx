@@ -23,7 +23,7 @@ export const schema = {
     { id: 'subscribed_message', type: 'text', label: 'Message after subscribing', retired: true },
     { id: 'subscribe_failed_message', type: 'text', label: 'Message when subscribing fails', retired: true },
     {
-      id: 'social', type: 'list', label: 'Social links (when the theme settings have none)', max: 5,
+      id: 'social', type: 'list', label: 'Social links', help: 'Shown when the theme settings have none.', max: 5,
       item: [
         { id: 'icon', type: 'select', label: 'Icon', options: ['instagram', 'youtube', 'facebook'], default: 'instagram' },
         { id: 'label', type: 'text', label: 'Label' },

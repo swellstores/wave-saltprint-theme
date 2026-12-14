@@ -12,9 +12,9 @@ import { Carousel, carouselLabels, Container, sectionColours } from 'ui-kit';
 export const schema = {
   label: 'Slideshow',
   fields: [
-    { id: 'autoplay', type: 'select', label: 'Change slides by themselves, every (seconds; shoppers can pause)', options: ['off', '4', '5', '6', '8', '10'], default: 'off' },
+    { id: 'autoplay', type: 'select', label: 'Autoplay', help: 'Seconds between slides. Shoppers can pause it.', options: ['off', '4', '5', '6', '8', '10'], default: 'off' },
     { id: 'loop', type: 'select', label: 'Arrows go round from the last slide to the first', options: ['yes', 'no'], default: 'yes' },
-    { id: 'height', type: 'select', label: 'Height (banner: a wide 16:5 strip, for photos with their own words)', options: ['medium', 'short', 'tall', 'screen', 'banner'], default: 'medium' },
+    { id: 'height', type: 'select', label: 'Height', help: 'Banner is a wide 16:5 strip, for photos with their own words.', options: ['medium', 'short', 'tall', 'screen', 'banner'], default: 'medium' },
     { id: 'width', type: 'select', label: 'Width', options: ['full', 'page'], default: 'full' },
     { id: 'peek', type: 'select', label: 'Show the edge of the next slide', options: ['off', 'on'], default: 'off' },
     { id: 'background_colour', type: 'color', label: 'Background color' },

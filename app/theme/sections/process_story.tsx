@@ -20,7 +20,7 @@ export const schema = {
       ],
       default: [],
     },
-    { id: 'post', type: 'blog_post', label: 'The full story (a journal post)' },
+    { id: 'post', type: 'blog_post', label: 'The full story', help: 'A journal post.' },
     { id: 'link_label', type: 'text', label: 'Link to the story', default: 'Read the full story' },
     { id: 'tone', type: 'select', label: 'Background', options: ['page', 'muted', 'dark'], default: 'page' },
     { id: 'background_colour', type: 'color', label: 'Background color' },

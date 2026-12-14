@@ -7,7 +7,7 @@ export const schema = {
   label: 'Pairs with',
   icon: 'grid',
   fields: [
-    { id: 'products', type: 'product_list', label: 'Products (the product\'s up-sells)', max: 4, default: { from: 'up_sells', limit: 3 } },
+    { id: 'products', type: 'product_list', label: 'Products', help: 'The product\'s up-sells.', max: 4, default: { from: 'up_sells', limit: 3 } },
   ],
 } as const;
 

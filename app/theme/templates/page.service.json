@@ -1,0 +1,29 @@
+{
+  "title": "Service page",
+  "sections": [
+    {
+      "id": "content",
+      "type": "page_content",
+      "props": {
+        "page": "current",
+        "width": "narrow"
+      }
+    },
+    {
+      "id": "booking",
+      "type": "service_booking",
+      "props": {
+        "heading": "Book {service}",
+        "button_label": "Book now",
+        "button_href": "/pages/contact"
+      }
+    },
+    {
+      "id": "visit",
+      "type": "contact_details",
+      "props": {
+        "heading": "Where to find us"
+      }
+    }
+  ]
+}

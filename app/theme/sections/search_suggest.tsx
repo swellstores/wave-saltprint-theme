@@ -16,7 +16,7 @@ export const schema = {
     { id: 'categories', type: 'collection_list', label: 'Categories to match', max: 24, default: { from: 'top', limit: 24 } },
     { id: 'category_count', type: 'select', label: 'Matching categories shown', options: ['0', '2', '3', '4'], default: '3' },
     { id: 'prices', type: 'select', label: 'Prices', options: ['show', 'hide'], default: 'show' },
-    { id: 'width', type: 'select', label: 'Width (wide: lined up with the search box\'s end)', options: ['wide', 'box'], default: 'wide' },
+    { id: 'width', type: 'select', label: 'Width', help: 'Wide lines up with the end of the search box.', options: ['wide', 'box'], default: 'wide' },
     { id: 'background_colour', type: 'color', label: 'Background color' },
     { id: 'text_colour', type: 'color', label: 'Text color' },
   ],
