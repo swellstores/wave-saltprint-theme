@@ -1,0 +1,1 @@
+- **Service pages.** A new Service page template gives each service its own page: its description, a Book band with your booking link and phone number, and where to find you. Search engines and AI assistants read it as a service with its price.
