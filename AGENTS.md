@@ -21,7 +21,7 @@ This repository is the source of Saltprint on the Swell Theme Store. Swell relea
 
 - Don't run `swell app version` or `swell app release` against Swell's copy of the theme. Swell releases it after every merge to master.
 - Write release notes in `RELEASE_NOTES.md` at the root of this repo, in the same pull request as the change. Say what changed for merchants, in plain words. Add your lines to what's already there; don't replace another change's notes.
-- The first line is the version's short description. The whole file becomes the release notes on the theme's Swell Theme Store page. For example:
+- The first line is the version's short description: one plain sentence, not a bullet or a heading. The whole file becomes the release notes on the theme's Swell Theme Store page. For example:
 
   ```
   A cart drawer that shows the total while it updates.
