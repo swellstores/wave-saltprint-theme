@@ -3,20 +3,25 @@ import { Container, Heading, safeUrl, telHref } from 'ui-kit';
 
 // The wall (Store access, the storefront's setting: never the theme's). While the whole store is for approved customers
 // only, Wave shows this page in place of any other to a shopper who isn't approved, except on the sign-in pages, the
-// store's application page and its policies; while prices are for approved customers only, on the cart. Wave decides who
+// policies and the pages the merchant opens to everyone; while prices are for approved customers only, on the cart; and
+// on a page for approved customers only to a signed-in shopper who isn't one (page audience). Wave decides who
 // sees it, before the theme renders; the theme only styles it (templates/store-access.json, this section). It stands
 // alone, without the header and footer groups (their menus, search and cart would show the store), so it brings the
 // store's logo or name, its phone and email (from Swell, when set) and its policies. A guest can sign in, create an
 // account when the store takes them, or apply; a signed-in customer who isn't approved yet can apply or sign out (signing
 // in again would only bring them back here). The words are Store text (store_access).
+// apply_href: the Apply button's page (usually one the merchant opens to everyone in Store access); none: no Apply button
+// (until 2026-12-15 releases, the store's legacy application page, site.store_access.apply, when it has one).
 export const schema = {
   label: 'Store access',
-  fields: [],
+  fields: [
+    { id: 'apply_href', type: 'url', label: 'Apply link', help: 'The page where customers apply for an account. Open it to everyone in Store access.' },
+  ],
 } as const;
 
-type Props = { site?: SiteInfo; t: Translate };
+type Props = { site?: SiteInfo; t: Translate; apply_href?: string };
 
-export default function StoreAccess({ site, t }: Props) {
+export default function StoreAccess({ site, t, apply_href }: Props) {
   const access = site?.store_access;
   const signedIn = site?.shopper?.signed_in === true;
   const prices = access?.mode === 'prices';
@@ -30,7 +35,7 @@ export default function StoreAccess({ site, t }: Props) {
   const ret = `${encodeURIComponent(`${back}${query}`.length <= 512 ? `${back}${query}` : back)}&reason=store_access`; // the sign-in page says why (site.sign_in)
   const phone = site?.store.support_phone ?? null;
   const email = site?.store.support_email ?? null;
-  const to = { apply: safeUrl(access?.apply ?? undefined), tel: telHref(phone) };
+  const to = { apply: safeUrl(apply_href || (access?.apply ?? undefined)), tel: telHref(phone) };
   const apply = to.apply;
   const tel = to.tel;
   const policies = (site?.store.policies ?? []).map((p) => ({ id: p.id, title: p.title, url: safeUrl(p.url) })).filter((p) => p.title && p.url);
