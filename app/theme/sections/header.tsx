@@ -88,8 +88,13 @@ function foldOf(menu: MenuData | null | undefined, links: number, logo: number, 
 // uk-header-sticky (uk-header-sticky--centered for the taller centered layout) sets --uk-header-sticky, which anchors and
 // other sticky pieces clear (ui-kit.css).
 // layout centered: the logo in the middle of its row (search on the left, account and cart on the right), the menu on a
-// row of its own under it. layout split: the logo on the left and the menu in the middle of the row from 901 px (under it,
-// the menu's button beside the logo, as the left layout has it), the search button, account and cart on the right. over_hero yes: on the home page only, the header sits over the page's first section with no
+// row of its own under it from 1200 px; under 1200 px, where the menu folds behind its button, the button sits on the
+// logo's row before the search button (the eval of 2026-12-21: alone on a second row on phones). One grid holds both
+// rows: from 1200 px the left cell's box gives way (display: contents) so the menu takes the second row. Its side cells
+// are never narrower than their buttons: a long name wraps (two lines, then an ellipsis) rather than covering them.
+// layout split:
+// the logo on the left and the menu in the middle of the row from 901 px (under it, the menu's button beside the logo,
+// as the left layout has it), the search button, account and cart on the right. over_hero yes: on the home page only, the header sits over the page's first section with no
 // background or rule and light text (its own text color when set), and scrolls away with it; elsewhere it is as ever.
 // It is placed from the top of the platform's wrapper (header-over makes the wrapper its containing block), which is where
 // the header comes in the page: so under the header group's announcement bar when there is one (the bar stays in view,
@@ -104,6 +109,10 @@ export const styles = `
 @media (min-width: 901px) { & { --hdr-logo-shrink: 0; } & .uk-menu-list > li > .uk-nav-link { white-space: nowrap; } }
 & .hdr-split { grid-template-columns: auto minmax(0, 1fr) auto; }
 @media (min-width: 901px) { & .hdr-split { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); } & .hdr-split > .hdr-nav { justify-content: center; } }
+& .hdr-start { display: flex; align-items: center; min-width: 0; }
+& .hdr-centered > a { grid-area: 1 / 2; }
+& .hdr-centered > .hdr-end { grid-area: 1 / 3; }
+@media (min-width: 1200px) { & .hdr-centered > .hdr-start { display: contents; } & .hdr-start > form { grid-area: 1 / 1; margin-left: -8px; } & .hdr-start > .hdr-nav { grid-area: 2 / 1 / 3 / -1; justify-content: center; padding-bottom: var(--uk-space-3); } }
 `;
 
 export default function Header({ t, menu, site, blocks, layout, over_hero, localization, cart_link, load_bar, ...colours }: Props) {
@@ -170,23 +179,23 @@ export default function Header({ t, menu, site, blocks, layout, over_hero, local
         {bar}
         <header className={over ? 'header-over' : sticky ? (centered ? 'uk-header-sticky uk-header-sticky--centered' : 'uk-header-sticky') : undefined} style={{ position: over ? 'absolute' : 'sticky', top: 0, left: over ? 0 : undefined, right: over ? 0 : undefined, zIndex: 50, background: over ? undefined : 'var(--uk-color-bg)', borderBottom: over ? undefined : '1px solid var(--uk-color-line)', ...sectionColours(over ? { ...colours, text_colour: colours.text_colour || '#ffffff' } : colours) }}>
           <Container>
-            <div className={split ? 'hdr-split' : undefined} style={{ display: 'grid', gridTemplateColumns: split ? undefined : centered ? 'minmax(0, 1fr) auto minmax(0, 1fr)' : 'auto minmax(0, 1fr) auto', alignItems: 'center', gap: 'clamp(8px, 3vw, 32px)', minHeight: 76 }}>
+            <div className={split ? 'hdr-split' : centered ? 'hdr-centered' : undefined} style={{ display: 'grid', gridTemplateColumns: split ? undefined : centered ? 'minmax(max-content, 1fr) auto minmax(max-content, 1fr)' : 'auto minmax(0, 1fr) auto', gridTemplateRows: centered ? 'minmax(76px, auto)' : undefined, alignItems: 'center', gap: centered ? '0 clamp(8px, 3vw, 32px)' : 'clamp(8px, 3vw, 32px)', minHeight: 76 }}>
               {centered ? (
-                <form action="/search" role="search" aria-label={t('search.search') || 'Search'} style={{ display: 'flex', alignItems: 'center', marginLeft: -8 }}>{searchButton}</form>
+                <div className="hdr-start">
+                  <div className="uk-fold-lg hdr-nav" style={{ display: 'flex', alignItems: 'center' }}>
+                    <NavMenu menu={menu} label={t('navigation.menu')}>{blocks.map((b) => <li key={b.key}>{b}</li>)}</NavMenu>
+                  </div>
+                  <form action="/search" role="search" aria-label={t('search.search') || 'Search'} style={{ display: 'flex', alignItems: 'center' }}>{searchButton}</form>
+                </div>
               ) : logoLink}
               {centered ? logoLink : <div className={[fold, split ? 'hdr-nav' : ''].filter(Boolean).join(' ') || undefined} style={{ display: 'flex', alignItems: 'center', minWidth: 0 }}><NavMenu menu={menu} label={t('navigation.menu')}>{blocks.map((b) => <li key={b.key}>{b}</li>)}</NavMenu></div>}
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4 }}>
+              <div className={centered ? 'hdr-end' : undefined} style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4 }}>
                 {centered ? null : <form action="/search" role="search" aria-label={t('search.search') || 'Search'} style={{ display: 'flex', alignItems: 'center' }}>{searchButton}</form>}
                 {switcher}
                 {accountLink}
                 <CartLink label={t('cart.title')} opens={cart_link === 'drawer' ? 'drawer' : undefined} />
               </div>
             </div>
-            {centered ? (
-              <div className="uk-fold-lg" style={{ display: 'flex', justifyContent: 'center', paddingBottom: 'var(--uk-space-3)' }}>
-                <NavMenu menu={menu} label={t('navigation.menu')}>{blocks.map((b) => <li key={b.key}>{b}</li>)}</NavMenu>
-              </div>
-            ) : null}
           </Container>
         </header>
         {after}
