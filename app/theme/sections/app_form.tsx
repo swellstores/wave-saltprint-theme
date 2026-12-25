@@ -6,8 +6,11 @@ import { AppAction, Container, Heading, Icon, Section, sectionColours, Text } fr
 // match request, a quote, a sign-up) and the section shows its fields, posting to the app through ui-kit AppAction. The
 // fields are the app's own, in its order and with its rules; the words around them are the section's. After a send the
 // shopper comes back here (or to the page in return_to): a field the app or Wave refused shows its reason under it, with
-// what the shopper typed kept, and once it is sent the section's own words (success) take the form's place, beside the
-// app's message at the top of the page. Nothing while no form is picked, or when its app is gone.
+// what the shopper typed kept, and once it is sent the section's own words (success) take the form's place, with the
+// app's message, when it sent one, under them. A new form starts with STARTER as those words: an app that answers in words
+// of its own says it better, so until the merchant writes theirs the app's take their place. Nothing while no form is
+// picked, or when its app is gone.
+const STARTER = 'Thanks, we got it.';
 export const schema = {
   label: 'App form',
   icon: 'mail',
@@ -16,7 +19,7 @@ export const schema = {
     { id: 'heading', type: 'text', label: 'Heading' },
     { id: 'intro', type: 'textarea', label: 'Text' },
     { id: 'submit', type: 'text', label: 'Button label', default: 'Send' },
-    { id: 'success', type: 'text', label: 'Message once sent' },
+    { id: 'success', type: 'text', label: 'Message once sent', start: 'Thanks, we got it.' },
     { id: 'return_to', type: 'url', label: 'Page after sending' },
     { id: 'align', type: 'select', label: 'Alignment', options: ['left', 'center'], default: 'left' },
     { id: 'background_colour', type: 'color', label: 'Background color' },
@@ -44,7 +47,7 @@ function FormField({ field, value, error }: { field: AppActionField; value?: str
     );
   }
   const errorId = error ? `${id}-error` : undefined;
-  const note = error ? <span id={errorId} className="uk-field-hint" role="alert" style={{ color: 'var(--uk-color-sale-price, var(--uk-color-sale))' }}>{error}</span> : null;
+  const note = error ? <span id={errorId} className="uk-field-hint" role="alert" style={{ color: 'var(--uk-color-error, var(--uk-color-sale-price, var(--uk-color-sale)))' }}>{error}</span> : null;
   if (field.type === 'boolean') {
     return (
       <div className="uk-field-group">
@@ -94,6 +97,8 @@ export default function AppForm({ form, heading, intro, submit, success, return_
   if (!form || form.status !== 'ok' || !form.fields.length) return null;
   const flash = site?.app_flash && site.app_flash.app === form.app && site.app_flash.action === form.action ? site.app_flash : null;
   const sent = !!flash && !flash.errors && !!success;
+  const theirs = !!flash?.message; // (the app's own answer: Wave puts it in the slot below)
+  const words = theirs && (success === STARTER || success === flash.message) ? '' : success;
   const title = heading || form.label;
   const center = align === 'center';
   const back = return_to || `${site?.page.path ?? '/'}#${anchor}`;
@@ -107,8 +112,8 @@ export default function AppForm({ form, heading, intro, submit, success, return_
             <div style={{ marginTop: title || intro ? 'var(--uk-space-6)' : undefined, textAlign: 'start' }}>
               {sent ? (
                 <>
-                  <p className="uk-notice" role="status">{success}</p>
-                  {flash?.message ? <div style={{ marginTop: 'var(--uk-space-3)' }}><div data-site-notice-slot="form" /></div> : null}
+                  {words ? <p className="uk-notice" role="status">{words}</p> : null}
+                  {theirs ? <div style={{ marginTop: words ? 'var(--uk-space-3)' : undefined }}><div data-site-notice-slot="form" /></div> : null}
                 </>
               ) : (
                 <AppAction app={form.app} action={form.action} returnTo={back} flash={flash}>

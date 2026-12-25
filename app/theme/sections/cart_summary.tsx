@@ -9,7 +9,9 @@ import { CartDrawerFoot, CartNote, CartTotals, Container, CouponForm, Icon, Noti
 // forms name it (notice_at: an id from useId), so a no-JS answer opens at it (TD23 verification). With no
 // lines (an empty cart, or one that couldn't be read) there is nothing to sum up, so nothing shows. The subtotal and the
 // total are ui-kit CartAmounts, so the platform script changes them the moment a quantity changes (the optimistic cart).
-// Upsell blocks sit beside the totals, and show with no lines too. Apps' inline blocks (app_block) go right above
+// On a computer it sits beside the cart's lines and stays in view while they scroll (ui-kit.css "the cart on a computer",
+// by the data-cart-* names below), its cross-sells and upsell blocks under the lines. On a phone or a tablet it follows
+// the lines. Upsell blocks show with no lines too. Apps' inline blocks (app_block) go right above
 // Checkout, after the totals, the coupon and the note, and show only with lines. Every block is in the HTML, each type in
 // the merchant's order, as Wave checks: one that doesn't show is in a hidden div.
 // In the theme's own cart drawer (site.page.drawer; theme/templates/cart-drawer.json) it is the drawer's foot (ui-kit
@@ -65,12 +67,12 @@ export default function CartSummary(p: Props) {
     </div>
   ) : null;
   const upsells = sells ? (
-    <div style={{ flex: '1 1 320px', minWidth: 0, display: 'grid', gap: 'var(--uk-space-5)', alignContent: 'start' }}>
+    <div data-cart-more="" style={{ flex: '1 1 320px', minWidth: 0, display: 'grid', gap: 'var(--uk-space-5)', alignContent: 'start' }}>
       {sells}
       {blocks.length ? <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 'var(--uk-space-4)', alignItems: 'start' }}>{blocks}</div> : null}
     </div>
   ) : blocks.length ? (
-    <div style={{ flex: '1 1 320px', minWidth: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 'var(--uk-space-4)', alignItems: 'start' }}>{blocks}</div>
+    <div data-cart-more="" style={{ flex: '1 1 320px', minWidth: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 'var(--uk-space-4)', alignItems: 'start' }}>{blocks}</div>
   ) : null;
   if (!cart || cart.unavailable || !Array.isArray(cart.items) || !cart.items.length) {
     if (!upsells || p.site?.page.drawer) return hidden(all);
@@ -109,11 +111,11 @@ export default function CartSummary(p: Props) {
     );
   }
   return (
-    <section style={{ padding: '0 0 var(--uk-section-sm)' }}>
+    <section data-cart-side={upsells ? 'more' : ''} style={{ padding: '0 0 var(--uk-section-sm)' }}>
       <Container>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'flex-end', gap: 'var(--uk-space-6)' }}>
+        <div data-cart-parts="" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'flex-end', gap: 'var(--uk-space-6)' }}>
           {upsells}
-          <div style={{ display: 'grid', gap: 'var(--uk-space-4)', flex: '0 1 420px', minWidth: 0 }}>
+          <div data-cart-sum="" style={{ display: 'grid', gap: 'var(--uk-space-4)', flex: '0 1 420px', minWidth: 0 }}>
             {t('cart.summary_title') ? <h2 style={{ margin: 0, fontSize: 'var(--uk-text-lg)', fontWeight: 600, color: 'var(--uk-color-heading)' }}>{t('cart.summary_title')}</h2> : null}
             <CartTotals cart={cart} labels={totals} />
             <Notice id={noticeId} notice={cart.notice} messages={messages} />

@@ -6,7 +6,7 @@ import { AccountBody, AccountNav, accountHeading, Container, Heading, Notice } f
 // and email), their orders a page at a time and one order (its lines, totals, what gift cards, credit and refunds took
 // off, shipping address, tracking codes and "Buy again"),
 // their addresses (plain forms to add, change, delete and choose the default) and their subscriptions (one with forms
-// to pause, resume or cancel it). The parts and their forms are ui-kit's (AccountNav, AccountBody and the pieces it
+// to pause, resume, cancel or keep it and to skip its next order, and a link to pay one past due). The parts and their forms are ui-kit's (AccountNav, AccountBody and the pieces it
 // uses), so a fix to them reaches every theme; this section lays them out and gives them the store's words (Store
 // text). What happened (a code, never Swell's text) shows in those words too. An account Swell couldn't read shows its
 // message, never an empty one. Apps' inline blocks (app_block, at most 6) go in the main column after the account's parts,
@@ -92,7 +92,8 @@ export default function AccountView(p: Props) {
     session_reset: t('account.message_session_reset'), not_found: t('account.message_not_found'), address_added: t('account.message_address_added'),
     address_updated: t('account.message_address_updated'), address_deleted: t('account.message_address_deleted'), address_default: t('account.message_address_default'),
     subscription_paused: t('account.message_subscription_paused'), subscription_resumed: t('account.message_subscription_resumed'),
-    subscription_canceled: t('account.message_subscription_canceled'),
+    subscription_canceled: t('account.message_subscription_canceled'), subscription_skipped: t('account.message_subscription_skipped'),
+    subscription_kept: t('account.message_subscription_kept'), subscription_refused: t('account.message_subscription_refused'),
   };
   const labels = {
     title: t('account.title'), orders: t('account.orders'), addresses: t('account.addresses'), subscriptions: t('account.subscriptions'), sign_out: t('account.sign_out'),
@@ -109,6 +110,9 @@ export default function AccountView(p: Props) {
       state: t('address.state'), zip: t('address.zip'), country: t('address.country'), phone: t('common.phone'),
     },
     pause: t('account.pause'), resume: t('account.resume'), cancel: t('account.cancel'), cancel_yes: t('account.cancel_yes'), cancel_confirm: t('account.cancel_confirm'),
+    skip: t('account.skip'), skip_yes: t('account.skip_yes'), skip_confirm: (date: string, next: string) => t('account.skip_confirm', { date, next }), next_order: t('account.next_order'),
+    keep: t('account.keep'), keep_yes: t('account.keep_yes'), keep_confirm: (date: string, price: string) => t('account.keep_confirm', { date, price }),
+    payment_past_due: t('account.payment_past_due'), payment_pending: t('account.payment_pending'), manage_payment: t('account.manage_payment'),
     previous: t('pagination.previous'), next: t('pagination.next'), pagination: t('pagination.label'), page: t('pagination.page'), of: t('pagination.of'),
   };
   const heading = accountHeading(account, labels);

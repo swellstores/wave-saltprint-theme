@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import type { CartData, CartItem, ProductList, SiteInfo, Translate } from 'ui-kit';
-import { CartAmount, cartLineId, cartLineText, CartQuantity, Container, Heading, Image, Notice, SubscribeSwitch } from 'ui-kit';
+import { CartAmount, cartLineId, cartLineText, CartLineNote, CartQuantity, Container, Heading, Image, Notice, SubscribeSwitch } from 'ui-kit';
 
 // The shopper's cart: its lines with their quantities, each changed by plain forms that work without scripts (the
 // platform script sends them without a page load: this section and the cart summary are also the cart drawer). The
@@ -10,6 +10,10 @@ import { CartAmount, cartLineId, cartLineText, CartQuantity, Container, Heading,
 // cart action's outcome is a notice in the store's words (Store text); a cart that couldn't be read shows that notice
 // instead of the empty cart. The unit price and the line total are ui-kit CartAmounts, so the platform script changes
 // them the moment a quantity changes (the optimistic cart), before the cart answers.
+// A quantity that came out different from the one asked for says why under its controls (ui-kit CartLineNote: "Sold from
+// 12"), and a line with more than is in stock says how many are left.
+// On a computer the cart summary sits beside the lines and stays in view (ui-kit.css "the cart on a computer"): the class
+// and data-cart-lines on this section's root, and data-cart-side on the summary's, ask for it.
 // In the theme's own cart drawer (site.page.drawer; theme/templates/cart-drawer.json) it lays itself out for the drawer:
 // no heading (the drawer's head names the cart), the drawer's gutter, closer lines and smaller quantity controls, as
 // Wave's compact drawer has them. Everywhere else it is as it always was.
@@ -53,6 +57,8 @@ function Line({ item, p, anchor, drawer }: { item: CartItem; p: Props; anchor: s
   const labels = {
     subscription: t('cart.subscription'), trial_then: (days: string, price: string) => t('product.trial_then', { days, price }),
     decrease: t('cart.decrease'), increase: t('cart.increase'), quantity: t('common.quantity'), update: t('cart.update'), remove: t('common.remove'),
+    limit_min: (count: number) => t('cart.limit_min', { count }), limit_step: (count: number) => t('cart.limit_step', { count }),
+    limit_max: (count: number) => t('cart.limit_max', { count }), limit_stock: (count: number) => t('cart.limit_stock', { count }), sold_out: t('product.sold_out'),
   };
   const { details, plan } = cartLineText(item, labels, p.site?.locale);
   // the line's own product (its plans and quantity rules), when the cart's products list has it
@@ -78,6 +84,7 @@ function Line({ item, p, anchor, drawer }: { item: CartItem; p: Props; anchor: s
           labels={{ switch: (percent: number | null) => (percent ? t('cart.switch_save', { percent }) : t('cart.switch')) }}
         />
       </div>
+      <CartLineNote item={item} anchor={anchor} labels={labels} style={{ gridColumn: '2 / -1', marginTop: 'calc(var(--uk-space-1) * -1)' }} />
     </li>
   );
 }
@@ -98,7 +105,7 @@ export default function CartItems(p: Props) {
   const drawer = p.site?.page.drawer === true;
   return (
     // (an empty cart has no totals under it: the page's own space instead)
-    <section id={anchor} style={{ padding: drawer ? (items.length ? '0' : 'var(--uk-space-6) 0') : `var(--uk-space-6) 0 var(${items.length ? '--uk-space-4' : '--uk-section-sm'})` }}>
+    <section id={anchor} className={drawer ? undefined : 'uk-cart-main'} data-cart-lines={items.length && !drawer ? '' : undefined} style={{ padding: drawer ? (items.length ? '0' : 'var(--uk-space-6) 0') : `var(--uk-space-6) 0 var(${items.length ? '--uk-space-4' : '--uk-section-sm'})` }}>
       <Container>
         {t('cart.title') && !drawer ? <Heading level={p.site?.page.kind === 'cart' ? 1 : 2} size="lg">{t('cart.title')}</Heading> : null}
         <Notice id={`${anchor}-notice`} notice={cart.notice} messages={messages} />

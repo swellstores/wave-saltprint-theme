@@ -5,10 +5,12 @@ import { Container, Heading, Image, NewsletterFields, newsletterOpen, Notice, Pa
 // The storefront's password page (theme/templates/password.json). While the storefront's password protection keeps a
 // visitor out, Swell sends them here, and only here: the page brings the store's logo, a heading, the store's message
 // (site.password.message, the words the merchant set with the password in Swell; this section's own text when there are
-// none), the password form (ui-kit PasswordForm: posts to /password, works without scripts, says when the password was
-// wrong or there were too many tries), an optional email sign-up and the store owner's way to the dashboard. Nothing on
+// none), an optional email sign-up, the password form (ui-kit PasswordForm: posts to /password, works without scripts, says
+// when the password was wrong or there were too many tries) and the store owner's way to the dashboard. Nothing on
 // it may need another address of the store (a visitor kept out can load none): no menus, search or cart, so the template
 // hides the header and footer groups. The words are Store text (password; newsletter for the sign-up).
+//   sign-up     (2026-12-25) before the password, under a line of its own: most visitors of a page that isn't open yet have
+//               no password. After a wrong one the password's field has the focus (PasswordForm), so nobody looks for it
 //   image       (2026-12-24) the merchant's photo: behind the card, over the whole page; with the plain look beside the
 //               form (above it on a phone), so no words ever stand on it. The owner's link goes into the card then
 //   colors      the section's own (sectionColours); an error note's words take the text color on a background of its own,
@@ -108,11 +110,8 @@ export default function PasswordFormSection({ t, site, heading, text, logo: show
             ) : null}
             {title ? <Heading level={1} size="md">{title}</Heading> : null}
             {message ? <p style={{ margin: '12px 0 0', fontSize: 'var(--uk-text-md)', lineHeight: 1.6, color: 'var(--uk-color-text-muted)', whiteSpace: 'pre-line' }}>{message}</p> : null}
-            <div style={{ marginTop: 28 }}>
-              <PasswordForm site={site} labels={{ password: t('password.label'), enter: t('password.enter'), wrong: t('password.wrong'), limit: t('password.limit'), beside: signupShown ? t('newsletter.subscribe') : undefined }} />
-            </div>
             {signupShown ? (
-              <div id={anchor} style={{ marginTop: 32, paddingTop: 28, borderTop: '1px solid var(--uk-color-line)', textAlign: 'start' }}>
+              <div id={anchor} style={{ marginTop: 28, textAlign: 'start' }}>
                 {t('password.signup_heading') ? <p style={{ margin: '0 0 12px', fontFamily: 'var(--uk-font-heading)', fontSize: 'var(--uk-text-md)', fontWeight: 600, color: 'var(--uk-color-heading)' }}>{t('password.signup_heading')}</p> : null}
                 <Notice notice={site?.notice} messages={{ subscribed: t('newsletter.subscribed'), subscribe_failed: t('newsletter.failed') }} />
                 <form method="post" action="/newsletter" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
@@ -122,6 +121,9 @@ export default function PasswordFormSection({ t, site, heading, text, logo: show
                 </form>
               </div>
             ) : null}
+            <div style={{ marginTop: signupShown ? 32 : 28, paddingTop: signupShown ? 28 : 0, borderTop: signupShown ? '1px solid var(--uk-color-line)' : 0 }}>
+              <PasswordForm site={site} labels={{ password: t('password.label'), enter: t('password.enter'), wrong: t('password.wrong'), limit: t('password.limit'), beside: signupShown ? t('newsletter.subscribe') : undefined }} />
+            </div>
             {photo && card && ownerLink ? <div style={{ marginTop: 28 }}>{ownerLink}</div> : null}
           </div>
         </Container>
