@@ -12,11 +12,11 @@ export const schema = {
     { id: 'link_label', type: 'text', label: 'Link label' },
     { id: 'link_href', type: 'url', label: 'Link', default: '/categories' },
     { id: 'collections', type: 'collection_list', label: 'Store collections', max: 24, default: { from: 'top', limit: 3 } },
-    { id: 'page_list', type: 'select', label: 'The categories page\'s own list', help: 'Its heading is the page\'s.', options: ['no', 'yes'], default: 'no' },
+    { id: 'page_list', type: 'select', label: 'The categories page’s own list', help: 'Its heading is the page’s.', options: ['no', 'yes'], default: 'no' },
     { id: 'background_colour', type: 'color', label: 'Background color' },
     { id: 'text_colour', type: 'color', label: 'Text color' },
     { id: 'accent_colour', type: 'color', label: 'Accent color' },
-    { id: 'empty_label', type: 'text', label: 'The page\'s own list with no categories', retired: true },
+    { id: 'empty_label', type: 'text', label: 'The page’s own list with no categories', retired: true },
     { id: 'source', type: 'select', label: 'Show', options: ['cards', 'store'], retired: true },
   ],
   // Collection cards typed in before the list showed the store's categories: still shown after them.

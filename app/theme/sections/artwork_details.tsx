@@ -131,7 +131,7 @@ export const styles = `
 & .aw--page .aw-wall { background: transparent; padding: 0; }
 & .aw-wall > .uk-image { width: 100%; height: 100%; object-fit: contain; background: transparent; filter: drop-shadow(0 14px 24px color-mix(in srgb, var(--uk-color-ink) 18%, transparent)); }
 & .aw-empty { display: grid; place-items: center; width: 100%; height: 100%; color: var(--uk-color-text-subtle); }
-& .aw-zoom { position: absolute; top: 12px; right: 12px; z-index: 2; }
+& .aw-zoom { position: absolute; top: 12px; inset-inline-end: 12px; z-index: 2; }
 & .aw-zoom > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: var(--uk-radius-pill); background: var(--uk-color-surface); color: var(--uk-color-ink); font-size: 13px; font-weight: 500; list-style: none; cursor: zoom-in; box-shadow: 0 1px 2px color-mix(in srgb, var(--uk-color-ink) 14%, transparent); }
 & .aw-zoom > summary::-webkit-details-marker { display: none; }
 & .aw-zoom[open] > summary { cursor: zoom-out; background: var(--uk-color-ink); color: var(--uk-color-bg); }
@@ -162,7 +162,7 @@ export const styles = `
 & .aw-promises li { display: flex; align-items: center; gap: 10px; }
 & .aw-info .uk-product-price { font-size: var(--uk-text-xl); font-weight: 400; font-variant-numeric: tabular-nums; }
 & .aw-info .uk-option--swatches .uk-choice > span { gap: 0; }
-& .aw-info .uk-option--swatches .uk-swatch { width: 22px; height: 22px; border-radius: 1px; margin-right: 10px; }
+& .aw-info .uk-option--swatches .uk-swatch { width: 22px; height: 22px; border-radius: 1px; margin-inline-end: 10px; }
 & .aw-promises { display: grid; gap: var(--uk-space-2); margin: 0; padding: 0; list-style: none; font-size: var(--uk-text-sm); color: var(--uk-color-text-muted); }
 & .aw-promises .uk-icon { color: var(--uk-color-ink); }
 & .aw-info .uk-pairs-heading { margin: 0 0 var(--uk-space-3); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--uk-color-text-muted); }
@@ -176,7 +176,7 @@ export const styles = `
   & .aw-grid { grid-template-columns: minmax(0, 1fr); gap: var(--uk-space-6); }
   & .aw-media { position: relative; top: auto; margin: 0 calc(-1 * var(--uk-gutter)); }
   & .aw-wall { aspect-ratio: 4 / 5; max-height: 74vh; padding: var(--uk-space-6); }
-  & .aw-zoom { top: 10px; right: calc(var(--uk-gutter) / 2 + 2px); }
+  & .aw-zoom { top: 10px; inset-inline-end: calc(var(--uk-gutter) / 2 + 2px); }
   & .aw-thumbs { flex-wrap: nowrap; overflow-x: auto; padding: 0 var(--uk-gutter) 4px; scrollbar-width: none; }
   & .aw-thumb { flex: none; width: 64px; height: 64px; }
 }

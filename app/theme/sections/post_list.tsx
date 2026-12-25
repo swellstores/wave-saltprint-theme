@@ -1,12 +1,13 @@
 import { useId } from 'react';
 import type { ReactNode } from 'react';
 import type { PostData, PostList as Posts, SiteInfo, Translate } from 'ui-kit';
-import { Container, DateText, Heading, Image, Pagination } from 'ui-kit';
+import { Container, DateText, Heading, Icon, Image, Pagination } from 'ui-kit';
 
 // The store's blog posts (Content › Blogs in the dashboard), newest first: on a blog page the blog's own posts, a page
 // at a time with links to the other pages (they open at the list: its id, from useId, which the platform prefixes with
 // the section's id); on a post page the post's blog's other posts. Each card: the post's image, date, title, summary and
-// author, all from the post.
+// author, all from the post. Among posts with an image, one without has a tile in its place (as a product without a photo
+// has), so the dates and titles of a row line up; a list whose posts have none is words only.
 export const schema = {
   label: 'Post list',
   fields: [
@@ -14,7 +15,7 @@ export const schema = {
     { id: 'posts', type: 'blog_posts', label: 'Posts', max: 24, default: { from: 'blog', blog: 'current', limit: 12 } },
     { id: 'columns', type: 'select', label: 'Columns', options: ['3', '2'], default: '3' },
     { id: 'by_label', type: 'text', label: 'Author ({author} is filled in)', retired: true },
-    { id: 'empty_label', type: 'text', label: 'The blog page\'s own list with no posts', retired: true },
+    { id: 'empty_label', type: 'text', label: 'The blog page’s own list with no posts', retired: true },
     { id: 'pagination_label', type: 'text', label: 'Pages (for screen readers)', retired: true },
     { id: 'prev_label', type: 'text', label: 'Previous page link', retired: true },
     { id: 'next_label', type: 'text', label: 'Next page link', retired: true },
@@ -36,12 +37,13 @@ function Title({ level, children }: { level: 2 | 3; children?: ReactNode }) {
 }
 
 // The image is decorative (alt=""): the title beside it names the post.
-function Card({ post, level, by, locale, sizes }: { post: PostData; level: 2 | 3; by?: string; locale?: string; sizes: string }) {
+function Card({ post, level, by, locale, sizes, tile }: { post: PostData; level: 2 | 3; by?: string; locale?: string; sizes: string; tile: boolean }) {
   return (
     <article style={{ display: 'grid', alignContent: 'start' }}>
-      {post.image ? (
+      {post.image || tile ? (
         <div className="uk-media" style={{ aspectRatio: '16 / 10', borderRadius: 'var(--uk-radius-image, var(--uk-radius-md))', marginBottom: 'var(--uk-space-2)' }}>
-          <Image image={post.image} alt="" sizes={sizes} />
+          {post.image ? <Image image={post.image} alt="" sizes={sizes} />
+            : <span className="uk-media-icon" style={{ display: 'inline-grid', color: 'var(--uk-color-text-subtle)' }}><Icon name="mountain" size={44} /></span>}
         </div>
       ) : null}
       {post.published_at ? (
@@ -70,7 +72,7 @@ export default function PostList(p: Props) {
         {p.heading ? <div style={{ marginBottom: 'var(--uk-space-6)' }}><Heading>{p.heading}</Heading></div> : null}
         {items.length ? (
           <ul className={p.columns === '2' ? 'uk-grid uk-grid--2' : 'uk-grid uk-grid--3'} style={{ rowGap: 'var(--uk-space-7)' }}>
-            {items.map((x) => <li key={x.id}><Card post={x} level={p.heading ? 3 : 2} by={t('blog.by', { author: x.author ?? '' })} locale={p.site?.locale} sizes={p.columns === '2' ? '(max-width: 560px) calc(100vw - 48px), (max-width: 900px) calc(50vw - 36px), (max-width: 1200px) calc(50vw - 60px), 540px' : '(max-width: 560px) calc(100vw - 48px), (max-width: 900px) calc(50vw - 36px), (max-width: 1200px) calc(33.33vw - 48px), 352px'} /></li>)}
+            {items.map((x) => <li key={x.id}><Card post={x} tile={items.some((i) => i.image)} level={p.heading ? 3 : 2} by={t('blog.by', { author: x.author ?? '' })} locale={p.site?.locale} sizes={p.columns === '2' ? '(max-width: 560px) calc(100vw - 48px), (max-width: 900px) calc(50vw - 36px), (max-width: 1200px) calc(50vw - 60px), 540px' : '(max-width: 560px) calc(100vw - 48px), (max-width: 900px) calc(50vw - 36px), (max-width: 1200px) calc(33.33vw - 48px), 352px'} /></li>)}
           </ul>
         ) : <p style={{ margin: 0, fontSize: 'var(--uk-text-md)', color: 'var(--uk-color-text-muted)' }}>{t('blog.empty')}</p>}
         {list && list.pages > 1 && (list.prev_url || list.next_url) ? (

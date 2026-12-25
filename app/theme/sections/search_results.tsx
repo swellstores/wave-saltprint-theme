@@ -97,7 +97,7 @@ export default function SearchResults(p: Props) {
         <SearchBox query={query} labels={{ field: t('search.field'), button: t('search.search') }} />
         {links.length ? (
           <div className="uk-cluster" style={{ gap: 8, marginTop: 'var(--uk-space-4)' }}>
-            {t('search.popular') ? <span style={{ marginRight: 4, fontSize: 'var(--uk-text-sm)', color: 'var(--uk-color-text-muted)' }}>{t('search.popular')}</span> : null}
+            {t('search.popular') ? <span style={{ marginInlineEnd: 4, fontSize: 'var(--uk-text-sm)', color: 'var(--uk-color-text-muted)' }}>{t('search.popular')}</span> : null}
             {links.map((s, i) => (
               <a key={i} href={s.href} className="uk-chip">{s.label}</a>
             ))}

@@ -28,9 +28,9 @@ type Props = { t: Translate; site?: SiteInfo; position?: string; photo?: string;
 // bottom, its right edge on the page's (the container's, as the header's cart link); on a phone the window's width less 8 px a side, or a sheet at the bottom. An error (data-site-added-error on the
 // section, set by the platform script) keeps the title and the line and hides the rest.
 export const styles = `
-& .ca { position: absolute; top: calc(var(--uk-header-sticky, 0px) + 12px); right: max(var(--uk-gutter, 16px), calc((100% - var(--uk-container-wide, 1200px)) / 2 + var(--uk-gutter, 16px))); box-sizing: border-box; display: grid; gap: 16px; width: min(400px, calc(100% - 32px)); max-height: calc(100% - var(--uk-header-sticky, 0px) - 28px); overflow-y: auto; overscroll-behavior: contain; padding: 18px 18px 20px; border: 1px solid var(--uk-color-line); border-radius: var(--uk-radius-md); background: var(--uk-color-bg); color: var(--uk-color-ink); box-shadow: var(--uk-shadow-raised); box-shadow: 0 1px 2px color-mix(in srgb, var(--uk-color-ink) 6%, transparent), 0 24px 56px -12px color-mix(in srgb, var(--uk-color-ink) 24%, transparent); font-family: var(--uk-font-body); font-size: var(--uk-text-sm); line-height: 1.45; }
+& .ca { position: absolute; top: calc(var(--uk-header-sticky, 0px) + 12px); inset-inline-end: max(var(--uk-gutter, 16px), calc((100% - var(--uk-container-wide, 1200px)) / 2 + var(--uk-gutter, 16px))); box-sizing: border-box; display: grid; gap: 16px; width: min(400px, calc(100% - 32px)); max-height: calc(100% - var(--uk-header-sticky, 0px) - 28px); overflow-y: auto; overscroll-behavior: contain; padding: 18px 18px 20px; border: 1px solid var(--uk-color-line); border-radius: var(--uk-radius-md); background: var(--uk-color-bg); color: var(--uk-color-ink); box-shadow: var(--uk-shadow-raised); box-shadow: 0 1px 2px color-mix(in srgb, var(--uk-color-ink) 6%, transparent), 0 24px 56px -12px color-mix(in srgb, var(--uk-color-ink) 24%, transparent); font-family: var(--uk-font-body); font-size: var(--uk-text-sm); line-height: 1.45; }
 & .ca[data-at="bottom"] { top: auto; bottom: 16px; max-height: calc(100% - 32px); }
-& .ca-head { display: flex; align-items: center; gap: 10px; margin: -4px -6px 0 0; }
+& .ca-head { display: flex; align-items: center; gap: 10px; margin: -4px 0 0; margin-inline-end: -6px; }
 & .ca-mark { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--uk-color-success); color: var(--uk-color-bg); font-size: 13px; font-weight: 700; line-height: 1; }
 & .ca-mark .ca-bad { display: none; }
 & [data-site-added-title] { flex: 1; min-width: 0; margin: 0; color: var(--uk-color-heading); font-family: var(--uk-font-heading); font-size: var(--uk-text-md); font-weight: 600; line-height: 1.3; }
@@ -60,8 +60,8 @@ export const styles = `
 &[data-site-added-error] [data-site-added-title] { color: var(--uk-color-sale); }
 &[data-site-added-error] .ca-note, &[data-site-added-error] .ca-actions, &[data-site-added-error] .ca-continue { display: none; }
 @media (max-width: 599px) {
-  & .ca { top: calc(var(--uk-header-sticky, 0px) + 8px); right: 8px; width: calc(100% - 16px); max-height: calc(100% - var(--uk-header-sticky, 0px) - 16px); padding: 16px 16px 18px; }
-  & .ca[data-at="bottom"] { top: auto; right: 0; bottom: 0; width: 100%; max-height: calc(100% - 48px); padding-bottom: max(18px, env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: var(--uk-radius-md) var(--uk-radius-md) 0 0; }
+  & .ca { top: calc(var(--uk-header-sticky, 0px) + 8px); inset-inline-end: 8px; width: calc(100% - 16px); max-height: calc(100% - var(--uk-header-sticky, 0px) - 16px); padding: 16px 16px 18px; }
+  & .ca[data-at="bottom"] { top: auto; inset-inline-end: 0; bottom: 0; width: 100%; max-height: calc(100% - 48px); padding-bottom: max(18px, env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: var(--uk-radius-md) var(--uk-radius-md) 0 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   & .ca { animation: drop .22s cubic-bezier(.2, .7, .3, 1); }

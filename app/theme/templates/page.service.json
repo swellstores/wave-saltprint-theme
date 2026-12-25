@@ -19,7 +19,7 @@
       }
     },
     {
-      "id": "visit",
+      "id": "contact-details",
       "type": "contact_details",
       "props": {
         "heading": "Where to find us"

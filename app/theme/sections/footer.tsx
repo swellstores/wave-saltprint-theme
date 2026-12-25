@@ -91,8 +91,7 @@ function column(item: MenuItem, i: number) {
 // (ui-kit PaymentIcons), never words; show_payments hide: none. It also credits Swell with a link to swell.is, in the
 // merchant's words (Store text footer.powered_by; blanked: no credit), unless the theme settings turn show_powered_by
 // off (a theme declares it as a toggle, default on; without it, shown). Its "Cookie settings" link (ui-kit
-// ConsentSettingsLink, Store text consent.settings_link) shows only while the storefront's cookie banner is on. Its
-// withdrawal link (EU law: easy to find, so bolder than the policies) shows only while the store has it on, in the law's words.
+// ConsentSettingsLink, Store text consent.settings_link) shows only while the storefront's cookie banner is on.
 export default function Footer({ t, menu, layout, brand, show_payments, show_email, show_phone, tagline, note, newsletter, social = [], site, blocks, ...colours
 }: Props) {
   const store = site?.store;
@@ -108,14 +107,13 @@ export default function Footer({ t, menu, layout, brand, show_payments, show_ema
     : social.map((s) => ({ icon: s.icon ?? '', name: s.label || (s.icon ? NETWORKS[s.icon] : '') || '', href: safeUrl(s.href) }))
   ).filter((l) => l.href && l.name);
   const policies = (store?.policies ?? []).map((p) => ({ id: p.id, title: p.title, url: safeUrl(p.url) })).filter((p) => p.url);
-  const withdrawal = store?.withdrawal;
   const payments = show_payments === 'hide' ? [] : paymentMarks(store?.payment_methods);
   const credit = site?.theme_settings?.show_powered_by === false ? '' : t('footer.powered_by');
   const signup = newsletter === 'show' && newsletterOpen(site);
   // the shopper's language and currency switcher: a store with two or more languages or currencies
   const currencies = (store?.currencies ?? []).length >= 2 || (site?.languages ?? []).length >= 2;
   // nothing to show (an empty store, nothing typed in): no footer at all
-  const shown = name || tagline || note || contact.email || contact.phone || currencies || items.length || blocks.length || signup || policies.length || links.length || payments.length || withdrawal;
+  const shown = name || tagline || note || contact.email || contact.phone || currencies || items.length || blocks.length || signup || policies.length || links.length || payments.length;
   if (!shown) return null;
   const centered = layout === 'centered';
   const logo = brand === 'logo' ? site?.brand.logo ?? null : null;
@@ -143,7 +141,7 @@ export default function Footer({ t, menu, layout, brand, show_payments, show_ema
                 {contact.phone ? (
                   <a href={contact.phone} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 'var(--uk-text-sm)', color: 'var(--uk-color-ink)', textDecoration: 'none' }}>
                     <Icon name="phone" size={18} />
-                    {store?.support_phone}
+                    <bdi>{store?.support_phone}</bdi>
                   </a>
                 ) : null}
               </address>
@@ -158,7 +156,7 @@ export default function Footer({ t, menu, layout, brand, show_payments, show_ema
           ) : null}
         </div>
         {signup ? (
-          <div id={NEWSLETTER_ID} style={{ marginTop: 'var(--uk-space-7)', maxWidth: 520, marginInline: centered ? 'auto' : undefined, textAlign: centered ? 'left' : undefined }}>
+          <div id={NEWSLETTER_ID} style={{ marginTop: 'var(--uk-space-7)', maxWidth: 520, marginInline: centered ? 'auto' : undefined, textAlign: centered ? 'start' : undefined }}>
             {t('newsletter.title') ? (
               <h2 style={{ margin: '0 0 var(--uk-space-4)', fontSize: 'var(--uk-text-xs)', fontWeight: 700, lineHeight: 1.4, letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--uk-color-text-subtle)' }}>{t('newsletter.title')}</h2>
             ) : null}
@@ -172,7 +170,7 @@ export default function Footer({ t, menu, layout, brand, show_payments, show_ema
             </form>
           </div>
         ) : null}
-        {name || note || credit || policies.length || links.length || payments.length || withdrawal ? (
+        {name || note || credit || policies.length || links.length || payments.length ? (
           <div style={{ display: 'flex', flexWrap: 'wrap', flexDirection: centered ? 'column-reverse' : undefined, alignItems: 'center', justifyContent: centered ? 'center' : 'space-between', gap: '16px 24px', marginTop: 'var(--uk-space-8)', paddingTop: 'var(--uk-space-5)', borderTop: '1px solid var(--uk-color-line)', fontSize: 'var(--uk-text-xs)', color: 'var(--uk-color-text-subtle)' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px 20px' }}>
               {name || note ? (
@@ -189,11 +187,10 @@ export default function Footer({ t, menu, layout, brand, show_payments, show_ema
                 </ul>
               ) : null}
               <ConsentSettingsLink label={t('consent.settings_link')} />
-              {withdrawal ? <a href={withdrawal.url} style={{ fontWeight: 700, color: 'var(--uk-color-ink)' }}>{withdrawal.title}</a> : null}
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 20px' }}>
               {links.length ? (
-                <ul style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 2, margin: 0, padding: 0, listStyle: 'none' }}>
+                <ul style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 2, margin: '0 -8px', padding: 0, listStyle: 'none' }}>
                   {links.map((l, i) => (
                     <li key={i}>
                       <a href={l.href} aria-label={l.name} style={{ display: 'inline-grid', placeItems: 'center', width: 36, height: 36, borderRadius: 'var(--uk-radius-pill)', color: 'var(--uk-color-ink)' }}>

@@ -41,7 +41,7 @@ export const schema = {
     { id: 'one_time_label', type: 'text', label: 'One-time purchase', retired: true },
     { id: 'subscribe_label', type: 'text', label: 'Subscription', retired: true },
     { id: 'trial_label', type: 'text', label: 'Trial', retired: true },
-    { id: 'pairs', type: 'product_list', label: 'Pairs with (the product\'s up-sells)', max: 4, retired: true },
+    { id: 'pairs', type: 'product_list', label: 'Pairs with (the product’s up-sells)', max: 4, retired: true },
     { id: 'show_attributes', type: 'select', label: 'Product attributes', options: ['show', 'hide'], retired: true },
     { id: 'bundle_label', type: 'text', label: 'Bundle items heading', retired: true },
     { id: 'rating_label', type: 'text', label: 'Rating ({average} and {count} are filled in)', retired: true },
@@ -111,6 +111,7 @@ export const schema = {
 // whole photo in its shape). A zoom is [data-site-zoom] on a large photo: "hover" zooms where the pointer is while it is
 // over the photo, "click" from a click to the next (a tap in either); the platform script moves the zoom's center with
 // the pointer (--uk-zoom-x, --uk-zoom-y) and keeps data-zoomed after a click; without it a hover zooms on the middle.
+// The thumbnail of the photo shown has a ring, drawn over its photo (a column of thumbnails that scrolls clips one around it).
 export const styles = `
 & .uk-product-head > [data-block-type="product_title"]:has(~ [data-block]:not(:empty)) > .uk-heading:last-child { margin-bottom: .45em; }
 @media (min-width: 901px) { & .uk-split:not(.pd-stick-details):not(.pd-stick-neither) > .pd-gallery:not(.pd-stacked) { position: sticky; top: calc(var(--uk-header-sticky, 0px) + 24px); } }
@@ -121,6 +122,7 @@ export const styles = `
 @media (min-width: 901px) { & .pd-beside > .pd-thumbs { order: -1; grid-template-columns: minmax(0, 1fr); align-content: start; align-self: stretch; margin: 0; overflow-y: auto; contain: size; scrollbar-width: thin; } }
 @media (min-width: 901px) { & .pd-right .pd-beside { grid-template-columns: minmax(0, 1fr) 88px; } }
 @media (min-width: 901px) { & .pd-right .pd-beside > .pd-thumbs { order: 1; } }
+& a[data-site-photo][aria-current="true"]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px var(--uk-color-ink), inset 0 0 0 4px var(--uk-color-bg); }
 & .pd-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; margin: 12px 0 0; padding: 0; list-style: none; }
 & .pd-contain .uk-media > img { object-fit: contain; }
 & [data-site-zoom] { cursor: zoom-in; }

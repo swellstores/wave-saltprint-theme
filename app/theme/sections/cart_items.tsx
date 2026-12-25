@@ -21,7 +21,7 @@ export const schema = {
     { id: 'empty_label', type: 'text', label: 'Empty cart text', retired: true },
     { id: 'continue_label', type: 'text', label: 'Continue shopping link', retired: true },
     { id: 'continue_href', type: 'url', label: 'Continue shopping link address', default: '/products' },
-    { id: 'products', type: 'product_list', label: 'The cart\'s products', help: 'Their plans let a shopper switch a line to a subscription.', max: 8, default: { from: 'cart_products', limit: 8 } },
+    { id: 'products', type: 'product_list', label: 'The cart’s products', help: 'Their plans let a shopper switch a line to a subscription.', max: 8, default: { from: 'cart_products', limit: 8 } },
     { id: 'quantity_label', type: 'text', label: 'Quantity (for screen readers)', retired: true },
     { id: 'update_label', type: 'text', label: 'Update button', retired: true },
     { id: 'decrease_label', type: 'text', label: '"−" button (for screen readers)', retired: true },
@@ -29,13 +29,13 @@ export const schema = {
     { id: 'remove_label', type: 'text', label: 'Remove button', retired: true },
     { id: 'subscription_label', type: 'text', label: 'Subscription line', retired: true },
     { id: 'invalid_message', type: 'text', label: 'Message: the change was refused', retired: true },
-    { id: 'unavailable_message', type: 'text', label: 'Message: the cart couldn\'t be read or changed', retired: true },
+    { id: 'unavailable_message', type: 'text', label: 'Message: the cart couldn’t be read or changed', retired: true },
     { id: 'rate_limited_message', type: 'text', label: 'Message: too many tries', retired: true },
     { id: 'session_reset_message', type: 'text', label: 'Message: the session was reset', retired: true },
-    { id: 'checkout_unavailable_message', type: 'text', label: 'Message: checkout isn\'t available', retired: true },
-    { id: 'item_unavailable_message', type: 'text', label: 'Message: the item can\'t be added', retired: true },
-    { id: 'quantity_unavailable_message', type: 'text', label: 'Message: the quantity isn\'t available', retired: true },
-    { id: 'partial_message', type: 'text', label: 'Message: some changes weren\'t saved', retired: true },
+    { id: 'checkout_unavailable_message', type: 'text', label: 'Message: checkout isn’t available', retired: true },
+    { id: 'item_unavailable_message', type: 'text', label: 'Message: the item can’t be added', retired: true },
+    { id: 'quantity_unavailable_message', type: 'text', label: 'Message: the quantity isn’t available', retired: true },
+    { id: 'partial_message', type: 'text', label: 'Message: some changes weren’t saved', retired: true },
   ],
 } as const;
 
@@ -85,7 +85,8 @@ export default function CartItems(p: Props) {
   const cart = p.cart && typeof p.cart === 'object' ? p.cart : null;
   if (!cart) return null;
   const messages = {
-    invalid: t('errors.try_again'), unavailable: t('cart.unavailable'), rate_limited: t('errors.rate_limited'), session_reset: t('errors.session_reset'),
+    // (the cart itself not read, or a change to it that didn't go through)
+    invalid: t('errors.try_again'), unavailable: cart.unavailable ? t('cart.unavailable') : t('errors.try_again'), rate_limited: t('errors.rate_limited'), session_reset: t('errors.session_reset'),
     checkout_unavailable: t('cart.checkout_unavailable'), item_unavailable: t('cart.item_unavailable'), quantity_unavailable: t('cart.quantity_unavailable'),
     partial: t('cart.partial'),
   };
@@ -93,7 +94,8 @@ export default function CartItems(p: Props) {
   const anchor = useId();
   const drawer = p.site?.page.drawer === true;
   return (
-    <section id={anchor} style={{ padding: drawer ? (items.length ? '0' : 'var(--uk-space-6) 0') : 'var(--uk-space-6) 0 var(--uk-space-4)' }}>
+    // (an empty cart has no totals under it: the page's own space instead)
+    <section id={anchor} style={{ padding: drawer ? (items.length ? '0' : 'var(--uk-space-6) 0') : `var(--uk-space-6) 0 var(${items.length ? '--uk-space-4' : '--uk-section-sm'})` }}>
       <Container>
         {t('cart.title') && !drawer ? <Heading level={p.site?.page.kind === 'cart' ? 1 : 2} size="lg">{t('cart.title')}</Heading> : null}
         <Notice id={`${anchor}-notice`} notice={cart.notice} messages={messages} />

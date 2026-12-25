@@ -44,7 +44,7 @@ export default function ServiceBooking({ eyebrow, heading, text, button_label, b
           {contact.book || contact.phone ? (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--uk-space-3)', marginTop: 'var(--uk-space-2)' }}>
               {contact.book ? <a className="uk-button uk-button--primary" href={contact.book}>{button_label}</a> : null}
-              {contact.phone ? <a className="uk-button uk-button--secondary" href={contact.phone}>{number}</a> : null}
+              {contact.phone ? <a className="uk-button uk-button--secondary" href={contact.phone}><bdi>{number}</bdi></a> : null}
             </div>
           ) : null}
         </div>

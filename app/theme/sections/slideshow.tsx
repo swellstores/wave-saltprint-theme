@@ -34,7 +34,7 @@ export const schema = {
 // rounded as the theme's images are.
 export const styles = `
 & .slideshow--full .uk-carousel-dots { padding: 0 var(--uk-space-2); }
-& .slideshow--full .uk-carousel-play { margin-right: var(--uk-space-3); }
+& .slideshow--full .uk-carousel-play { margin-inline-end: var(--uk-space-3); }
 & .slideshow--page .uk-carousel-slide { overflow: hidden; border-radius: var(--uk-radius-image, var(--uk-radius-lg)); }
 `;
 

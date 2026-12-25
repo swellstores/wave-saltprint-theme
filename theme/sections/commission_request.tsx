@@ -54,6 +54,9 @@ export default function CommissionRequest(p: Props) {
   const query = [p.subject ? `subject=${encodeURIComponent(p.subject)}` : '', p.questions ? `body=${encodeURIComponent(p.questions)}` : ''].filter(Boolean).join('&');
   const request = { href: p.link_href ? safeUrl(p.link_href) : email ? safeUrl(`mailto:${email}${query ? `?${query}` : ''}`) : undefined };
   const call = { href: telHref(store?.support_phone) };
+  // the words around the number, so it stands in <bdi>: a page read right to left keeps its + in front
+  const number = store?.support_phone ?? '';
+  const [before, after] = ((number && t('commission.call', { phone: number })) || number).split(number);
   if (!p.heading && !steps.length && !request.href && !deposit) return null;
   const paragraphs = String(p.text ?? '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
   const photo = p.image && typeof p.image === 'object' && p.image.url ? { url: p.image.url, alt: p.image.alt ?? '', width: p.image.width, height: p.image.height } : null;
@@ -89,7 +92,7 @@ export default function CommissionRequest(p: Props) {
             {request.href || call.href ? (
               <div className="cr-actions">
                 {request.href && p.button_label ? <a className="uk-button uk-button--primary" href={request.href}>{p.button_label}</a> : null}
-                {call.href && store?.support_phone ? <a className="cr-call" href={call.href}>{t('commission.call', { phone: store.support_phone }) || store.support_phone}</a> : null}
+                {call.href && number ? <a className="cr-call" href={call.href}>{before}{after === undefined ? null : <><bdi>{number}</bdi>{after}</>}</a> : null}
               </div>
             ) : null}
             {deposit ? (

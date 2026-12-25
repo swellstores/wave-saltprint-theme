@@ -294,14 +294,14 @@ export default function ProductCard({ title, price, compare_price, note, swatche
           </svg>
         )}
         {badge ? (
-          <span style={{ position: 'absolute', top: 12, left: 12 }}>
+          <span style={{ position: 'absolute', top: 12, insetInlineStart: 12 }}>
             <Badge tone={compare_price ? 'sale' : 'neutral'}>{badge}</Badge>
           </span>
         ) : null}
       </div>
       <h3 style={{ margin: '14px 0 2px', fontSize: 'var(--uk-text-md)', fontWeight: 600, lineHeight: 1.35, color: 'var(--uk-color-ink)' }}>{title}</h3>
       <p style={{ margin: 0, fontSize: 'var(--uk-text-sm)', color: 'var(--uk-color-text-muted)' }}>
-        {compare_price ? <s style={{ marginRight: 8, color: 'var(--uk-color-text-subtle)' }}>{compare_price}</s> : null}
+        {compare_price ? <s style={{ marginInlineEnd: 8, color: 'var(--uk-color-text-subtle)' }}>{compare_price}</s> : null}
         <span style={{ color: compare_price ? 'var(--uk-color-sale)' : undefined, fontWeight: compare_price ? 600 : undefined }}>{price}</span>
       </p>
       {swatches.length || note ? (

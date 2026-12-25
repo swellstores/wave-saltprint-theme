@@ -37,7 +37,7 @@ export default function WorkDetails({ t, section, attributes: shown }: Props) {
             {attributes.map((a, i) => (
               <div key={a.id} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 3fr)', gap: 'var(--uk-space-4)', padding: '8px 0', borderTop: i ? '1px solid var(--uk-color-line)' : 0 }}>
                 <dt style={{ color: 'var(--uk-color-text-muted)' }}>{a.name}</dt>
-                <dd style={{ margin: 0, color: 'var(--uk-color-ink)' }}>{a.values.join(', ')}</dd>
+                <dd style={{ margin: 0, color: 'var(--uk-color-ink)' }}><bdi>{a.values.join(', ')}</bdi></dd>
               </div>
             ))}
           </dl>

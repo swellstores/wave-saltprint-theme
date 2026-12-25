@@ -104,7 +104,7 @@ export default function AppForm({ form, heading, intro, submit, success, return_
           <div style={{ maxWidth: 560, margin: center ? '0 auto' : undefined }}>
             {title ? <Heading level={2} size="lg">{title}</Heading> : null}
             {intro ? <div style={{ marginTop: 'var(--uk-space-3)', whiteSpace: 'pre-line' }}><Text tone="muted">{intro}</Text></div> : null}
-            <div style={{ marginTop: title || intro ? 'var(--uk-space-6)' : undefined, textAlign: 'left' }}>
+            <div style={{ marginTop: title || intro ? 'var(--uk-space-6)' : undefined, textAlign: 'start' }}>
               {sent ? (
                 <p className="uk-notice" role="status">{success}</p>
               ) : (

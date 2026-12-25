@@ -83,7 +83,7 @@ function Work({ p, level, priority, sizes, o, t }: {
   const ratio = img && img.width && img.height ? img.width / img.height : 0.8;
   const box = Math.max(ratio, o.cap);
   const artist = o.artist ? attrOf(p, o.artist) : '';
-  const meta = o.details.map((d) => attrOf(p, d)).filter(Boolean).join(' · ');
+  const meta = o.details.map((d) => attrOf(p, d)).filter(Boolean);
   const edition = editionText(p, o.edition, t);
   const sold = !!p.price && !p.available;
   const status = sold ? soldWord(p, o.edition, t) : p.stock === 'preorder' ? t('product.preorder') : p.stock === 'backorder' ? t('product.backorder') : '';
@@ -100,7 +100,7 @@ function Work({ p, level, priority, sizes, o, t }: {
           {artist ? <p className="gg-artist">{artist}</p> : null}
           {level === 3 ? <h3 className="gg-title">{p.name}</h3> : <h2 className="gg-title">{p.name}</h2>}
           <CardRating rating={p.rating} label={(average, count) => t('product.rated', { average, count })} />
-          {meta ? <p className="gg-meta">{meta}</p> : null}
+          {meta.length ? <p className="gg-meta">{meta.map((m, i) => <span key={i}>{i ? ' · ' : null}<bdi>{m}</bdi></span>)}</p> : null}
           {edition ? <p className="gg-meta gg-edition">{edition}</p> : null}
           {(o.price && p.price) || status ? (
             <p className="gg-buy">
@@ -224,9 +224,9 @@ export const styles = `
 & .gg--headless { padding-top: var(--uk-space-5); }
 & .gg-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--uk-space-3) var(--uk-space-6); margin-bottom: var(--uk-space-7); }
 & .gg-head .uk-heading { margin: 0; }
-& .gg-search { display: grid; gap: var(--uk-space-4); max-width: 720px; margin: calc(-1 * var(--uk-space-4)) 0 var(--uk-space-7); }
+& .gg-search { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--uk-space-4); max-width: 720px; margin: calc(-1 * var(--uk-space-4)) 0 var(--uk-space-7); }
 & .gg-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--uk-space-4); padding-bottom: var(--uk-space-4); border-bottom: 1px solid var(--uk-color-line); }
-& .gg-count, & .gg-empty-text { margin: 0; font-size: var(--uk-text-sm); color: var(--uk-color-text-muted); font-variant-numeric: tabular-nums; }
+& .gg-count, & .gg-empty-text { margin: 0; overflow-wrap: anywhere; font-size: var(--uk-text-sm); color: var(--uk-color-text-muted); font-variant-numeric: tabular-nums; }
 & .gg-empty-text { font-size: var(--uk-text-md); margin-top: var(--uk-space-6); }
 & .gg-sort .uk-inline-form { flex-wrap: nowrap; align-items: center; }
 & .gg-sort .uk-field { display: flex; align-items: center; gap: var(--uk-space-2); }

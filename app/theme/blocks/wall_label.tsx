@@ -60,13 +60,13 @@ export default function WallLabel({ t, site, section, details, dimensions, facts
   const lines = namesOf(details).flatMap((name) => {
     const value = attrOf(name);
     if (!value) return [];
-    if (name !== dimName || site?.theme_settings?.size_units === 'as_written') return [value];
+    if (name !== dimName || site?.theme_settings?.size_units === 'as_written') return [[value]];
     const size = sizeOf(value, inches);
-    if (!size) return [value];
+    if (!size) return [[value]];
     const other = size.unit === 'cm'
       ? t('artwork.size_in', { width: number(size.w / 2.54), height: number(size.h / 2.54) })
       : t('artwork.size_cm', { width: number(size.w), height: number(size.h) });
-    return [other ? `${value} · ${other}` : value];
+    return [other ? [value, other] : [value]];
   });
   // the edition (none once the work has sold)
   const sold = !!item.price && !item.available;
@@ -99,7 +99,8 @@ export default function WallLabel({ t, site, section, details, dimensions, facts
     <div style={{ display: 'grid', gap: 'var(--uk-space-2)' }}>
       {lines.length ? (
         <p style={{ display: 'grid', gap: 2, margin: 'var(--uk-space-2) 0 0', fontSize: 'var(--uk-text-sm)', color: 'var(--uk-color-text-muted)' }}>
-          {lines.map((x, i) => <span key={i}>{i ? <span className="uk-visually-hidden">, </span> : null}{x}</span>)}
+          {/* each in <bdi>: "50 × 70 cm" keeps its order on a page read right to left */}
+          {lines.map(([x, other], i) => <span key={i}>{i ? <span className="uk-visually-hidden">, </span> : null}<bdi>{x}</bdi>{other ? <> · <bdi>{other}</bdi></> : null}</span>)}
         </p>
       ) : null}
       {edition ? (

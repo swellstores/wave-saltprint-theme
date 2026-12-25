@@ -23,7 +23,7 @@ export default function NotFound({ t }: Props) {
       <Container width="narrow" align="center">
         {t('not_found.title') ? <Heading level={1} size="xl">{t('not_found.title')}</Heading> : null}
         {t('not_found.text') ? <Text size="lg" tone="muted">{t('not_found.text')}</Text> : null}
-        <form action="/search" role="search" aria-label={t('search.field') || t('search.search') || undefined} className="uk-focus-within" style={{ display: 'flex', alignItems: 'center', gap: 12, maxWidth: 520, margin: 'var(--uk-space-6) auto 0', padding: '8px 8px 8px 20px', borderRadius: 'var(--uk-radius-pill)', background: 'var(--uk-color-surface)', boxShadow: 'var(--uk-shadow-raised)' }}>
+        <form action="/search" role="search" aria-label={t('search.field') || t('search.search') || undefined} className="uk-focus-within" style={{ display: 'flex', alignItems: 'center', gap: 12, maxWidth: 520, margin: 'var(--uk-space-6) auto 0', padding: 8, paddingInlineStart: 20, borderRadius: 'var(--uk-radius-pill)', background: 'var(--uk-color-surface)', boxShadow: 'var(--uk-shadow-raised)' }}>
           <span style={{ flex: 'none', color: 'var(--uk-color-text-muted)' }}><Icon name="search" size={20} /></span>
           <input
             type="search"

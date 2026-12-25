@@ -1,5 +1,5 @@
 import type { CollectionData, Translate } from 'ui-kit';
-import { Breadcrumbs, Container, Heading, Image } from 'ui-kit';
+import { Breadcrumbs, Container, Heading, Image, RichText } from 'ui-kit';
 
 export const schema = {
   label: 'Collection header',
@@ -19,13 +19,13 @@ type Props = {
   collection?: CollectionData | null; heading?: string; description?: string; show_children?: string;
   };
 
-// A store collection's trail (Home › its parent category › it), name, description (as plain text), image and links to
-// its subcategories: on a collection page the page's own collection by default. Without a collection it shows the
-// heading and description set here, and nothing when they are empty.
+// A store collection's trail (Home › its parent category › it), name, description (as the merchant wrote it: links,
+// lists, images, tables), image and links to its subcategories: on a collection page the page's own collection by
+// default. Without a collection it shows the heading and description set here, and nothing when they are empty.
 export default function CollectionHeader({ t, collection, heading, description, show_children }: Props) {
   const c = collection && typeof collection === 'object' ? collection : null;
   const title = c ? c.name : heading;
-  const text = c ? (Array.isArray(c.description) ? c.description.map((b) => b.text).filter(Boolean) : []) : description ? [description] : [];
+  const text = c ? (Array.isArray(c.description) ? c.description : []) : description ? [{ kind: 'p' as const, text: description }] : [];
   const image = c?.image ?? null;
   const children = c && show_children !== 'hide' && Array.isArray(c.children) ? c.children : [];
   if (!title && !text.length && !image) return null;
@@ -37,9 +37,7 @@ export default function CollectionHeader({ t, collection, heading, description, 
         </div>
       ) : null}
       {title ? <Heading level={1} size="xl">{title}</Heading> : null}
-      {text.map((t, i) => (
-        <p key={i} style={{ margin: 'var(--uk-space-3) 0 0', maxWidth: '60ch', fontSize: 'var(--uk-text-md)', color: 'var(--uk-color-text-muted)' }}>{t}</p>
-      ))}
+      {text.length ? <div style={{ marginTop: 'var(--uk-space-3)', maxWidth: '60ch', color: 'var(--uk-color-text-muted)' }}><RichText value={text} /></div> : null}
       {children.length ? (
         <nav aria-label={t('collection.subcategories') || undefined} style={{ marginTop: 'var(--uk-space-5)' }}>
           <ul className="uk-cluster" style={{ gap: 8, margin: 0, padding: 0, listStyle: 'none' }}>

@@ -13,8 +13,8 @@ export const schema = {
     { id: 'eyebrow', type: 'text', label: 'Eyebrow' },
     { id: 'heading', type: 'text', label: 'Heading', default: 'Contact us' },
     { id: 'intro', type: 'textarea', label: 'Intro' },
-    { id: 'email', type: 'text', label: 'Email', help: 'Leave empty to use the store\'s email.' },
-    { id: 'phone', type: 'text', label: 'Phone', help: 'Leave empty to use the store\'s phone number.' },
+    { id: 'email', type: 'text', label: 'Email', help: 'Leave empty to use the store’s email.' },
+    { id: 'phone', type: 'text', label: 'Phone', help: 'Leave empty to use the store’s phone number.' },
     { id: 'email_label', type: 'text', label: 'Email label', retired: true },
     { id: 'phone_label', type: 'text', label: 'Phone label', retired: true },
     { id: 'address_label', type: 'text', label: 'Address label', retired: true },
@@ -73,12 +73,12 @@ export default function ContactDetails({ t, eyebrow, heading, intro, email, phon
           <address style={{ display: 'grid', gap: 'var(--uk-space-5)', fontStyle: 'normal' }}>
             {contact.email ? (
               <Detail icon="mail" label={t('common.email')}>
-                <a className="uk-button uk-button--secondary" href={contact.email}>{mail}</a>
+                <a className="uk-button uk-button--secondary" href={contact.email} style={{ textTransform: 'none' }}>{mail}</a>
               </Detail>
             ) : null}
             {contact.phone ? (
               <Detail icon="phone" label={t('common.phone')}>
-                <a className="uk-button uk-button--secondary" href={contact.phone}>{call}</a>
+                <a className="uk-button uk-button--secondary" href={contact.phone}><bdi>{call}</bdi></a>
               </Detail>
             ) : null}
             {place.length ? <Detail icon="pin" label={t('contact.address')}>{place.map((t, i) => <span key={i} style={{ color: 'var(--uk-color-text-muted)' }}>{t}</span>)}</Detail> : null}

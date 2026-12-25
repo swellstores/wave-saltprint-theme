@@ -17,7 +17,7 @@ export default function ProductSpecs({ section }: Props) {
       {attributes.map((a) => (
         <div key={a.id}>
           <dt className="uk-spec-name">{a.name}</dt>
-          <dd className="uk-spec-value">{a.values.join(', ')}</dd>
+          <dd className="uk-spec-value"><bdi>{a.values.join(', ')}</bdi></dd>
         </div>
       ))}
     </dl>

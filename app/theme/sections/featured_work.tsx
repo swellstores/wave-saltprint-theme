@@ -101,7 +101,7 @@ export default function FeaturedWork(p: Props) {
                 : <Title top={top} className="fw-title fw-title--work"><a href={work.url}>{work.name}</a></Title>
             ) : null}
             <CardRating rating={work?.rating} label={(average, count) => t('product.rated', { average, count })} />
-            {meta.length ? <p className="fw-meta">{meta.map((m, i) => <span key={i}>{i ? <span className="uk-visually-hidden">, </span> : null}{m}</span>)}</p> : null}
+            {meta.length ? <p className="fw-meta">{meta.map((m, i) => <span key={i}>{i ? <span className="uk-visually-hidden">, </span> : null}<bdi>{m}</bdi></span>)}</p> : null}
             {edition ? <p className="fw-edition">{edition}</p> : null}
             {paragraphs.map((x, i) => <p key={i} className="fw-text">{x}</p>)}
             {work && (p.show_price !== 'hide' || sold) ? (

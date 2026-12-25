@@ -26,7 +26,7 @@ export default function Announcement({ text, link_label, link_href, site, ...col
       <div className="uk-container uk-container--wide" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', columnGap: 14, rowGap: 2, minHeight: 40, paddingTop: 8, paddingBottom: 8, textAlign: 'center' }}>
         <span>
           {shown.text}
-          {shown.label && shown.href ? <span aria-hidden="true" className="uk-hide-sm" style={{ marginLeft: 14, opacity: 0.6 }}>·</span> : null}
+          {shown.label && shown.href ? <span aria-hidden="true" className="uk-hide-sm" style={{ marginInlineStart: 14, opacity: 0.6 }}>·</span> : null}
         </span>
         {shown.label && shown.href ? (
           <a href={shown.href} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap', color: 'var(--uk-color-on-accent)', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}>

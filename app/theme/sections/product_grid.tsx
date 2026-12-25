@@ -130,7 +130,7 @@ export default function ProductGrid(p: Props) {
                 {chosen ? `${t('filter.button')} (${chosen})` : t('filter.button')}
                 <Icon name="chevron" size={18} />
               </summary>
-              <div style={{ maxWidth: 560 }}>{form}</div>
+              {form}
             </details>
             <ActiveFilters list={list} labels={{ remove: t('filter.remove') }} anchor={anchor} />
           </>

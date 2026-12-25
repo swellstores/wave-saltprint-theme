@@ -75,7 +75,7 @@ export default function ContactForm({ eyebrow, heading, intro, email_label, phon
             ) : null}
             {contact.phone ? (
               <Detail icon="phone" label={phone_label}>
-                <a href={contact.phone} style={{ color: 'inherit', textUnderlineOffset: 3 }}>{store?.support_phone}</a>
+                <a href={contact.phone} style={{ color: 'inherit', textUnderlineOffset: 3 }}><bdi>{store?.support_phone}</bdi></a>
               </Detail>
             ) : null}
             {address ? <Detail icon="pin" label={address_label}>{address}</Detail> : null}

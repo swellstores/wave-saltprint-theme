@@ -13,13 +13,13 @@ export const schema = {
   fields: [
     { id: 'image', type: 'image', label: 'Image' },
     { id: 'heading', type: 'text', label: 'Heading' },
-    { id: 'heading_tag', type: 'select', label: 'Heading level', help: 'h1 is the page\'s main heading. Use one per page.', options: ['h2', 'h1'], default: 'h2' },
+    { id: 'heading_tag', type: 'select', label: 'Heading level', help: 'h1 is the page’s main heading. Use one per page.', options: ['h2', 'h1'], default: 'h2' },
     { id: 'text', type: 'textarea', label: 'Text' },
     { id: 'button_label', type: 'text', label: 'Button label' },
     { id: 'button_link', type: 'url', label: 'Button link' },
     { id: 'button2_label', type: 'text', label: 'Second button label' },
     { id: 'button2_link', type: 'url', label: 'Second button link' },
-    { id: 'link', type: 'url', label: 'Link for the whole slide', help: 'Only without buttons. The image\'s alt text names the link.' },
+    { id: 'link', type: 'url', label: 'Link for the whole slide', help: 'Only without buttons. The image’s alt text names the link.' },
     { id: 'align', type: 'select', label: 'Words', options: ['left', 'center', 'right'], default: 'left' },
     { id: 'scrim', type: 'select', label: 'Shade over the image', options: ['medium', 'light', 'strong', 'none'], default: 'medium' },
     { id: 'text_colour', type: 'color', label: 'Text color' },
@@ -53,8 +53,8 @@ export default function Slide(p: Props) {
       {shade ? <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: `linear-gradient(180deg, rgba(0, 0, 0, ${shade * 0.6}) 0%, rgba(0, 0, 0, ${shade}) 100%)` }} /> : null}
       {whole ? <a href={p.link} aria-label={name} style={{ position: 'absolute', inset: 0, zIndex: 2 }} /> : null}
       {words ? (
-        <div className="uk-container uk-container--wide" style={{ position: 'relative', zIndex: 1, padding: 'var(--uk-space-8) max(var(--uk-gutter), var(--uk-carousel-inset, 0px))', textAlign: align }}>
-          <div style={{ maxWidth: 640, marginLeft: align === 'left' ? undefined : 'auto', marginRight: align === 'right' ? undefined : 'auto' }}>
+        <div className="uk-container uk-container--wide" style={{ position: 'relative', zIndex: 1, padding: 'var(--uk-space-8) max(var(--uk-gutter), var(--uk-carousel-inset, 0px))', textAlign: align === 'center' ? align : align === 'right' ? 'end' : 'start' }}>
+          <div style={{ maxWidth: 640, marginInlineStart: align === 'left' ? undefined : 'auto', marginInlineEnd: align === 'right' ? undefined : 'auto' }}>
             {p.heading ? <Heading level={p.heading_tag === 'h1' ? 1 : 2} size="xl">{p.heading}</Heading> : null}
             {p.text ? <div style={{ whiteSpace: 'pre-line' }}><Text size="lg">{p.text}</Text></div> : null}
             {buttons ? (

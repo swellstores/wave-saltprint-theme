@@ -21,7 +21,7 @@ export const schema = {
   fields: [
     { id: 'cart', type: 'cart', label: 'Cart', default: 'current' },
     { id: 'show_note', type: 'select', label: 'Order note box', options: ['hide', 'show'], default: 'hide' },
-    { id: 'cross_sells', type: 'product_list', label: 'Add to your order', help: 'The cart\'s cross-sells.', max: 4, default: { from: 'cart_cross_sells', limit: 4 } },
+    { id: 'cross_sells', type: 'product_list', label: 'Add to your order', help: 'The cart’s cross-sells.', max: 4, default: { from: 'cart_cross_sells', limit: 4 } },
     { id: 'heading', type: 'text', label: 'Heading', retired: true },
     { id: 'subtotal_label', type: 'text', label: 'Subtotal', retired: true },
     { id: 'discount_label', type: 'text', label: 'Discount', retired: true },
@@ -34,7 +34,7 @@ export const schema = {
     { id: 'remove_coupon_label', type: 'text', label: 'Coupon remove button', retired: true },
     { id: 'checkout_label', type: 'text', label: 'Checkout button', retired: true },
     { id: 'note', type: 'textarea', label: 'Note under the button' },
-    { id: 'coupon_invalid_message', type: 'text', label: 'Message: the coupon wasn\'t accepted', retired: true },
+    { id: 'coupon_invalid_message', type: 'text', label: 'Message: the coupon wasn’t accepted', retired: true },
     { id: 'coupon_applied_message', type: 'text', label: 'Message: the coupon was applied', retired: true },
     { id: 'coupon_removed_message', type: 'text', label: 'Message: the coupon was removed', retired: true },
   ],

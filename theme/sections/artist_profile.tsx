@@ -104,7 +104,7 @@ export const styles = `
 & .ap-lead > :last-child, & .ap-part > :last-child { margin-bottom: 0; }
 & .ap-parts { margin-top: var(--uk-space-6); border-top: 1px solid var(--uk-color-line); }
 & .ap-part { font-size: var(--uk-text-md); }
-& .ap-part ul, & .ap-part ol { margin: 0; padding-left: 1.1em; }
+& .ap-part ul, & .ap-part ol { margin: 0; padding-inline-start: 1.1em; }
 & .ap-part li + li { margin-top: 4px; }
 & .ap-link { margin: var(--uk-space-6) 0 0; }
 @media (max-width: 899px) {

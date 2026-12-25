@@ -29,8 +29,9 @@ type Props = {
 // from useId, which the platform prefixes with the section's id), where the outcome shows in the store's words.
 // Shown only when the store takes email sign-ups (its settings' email opt-in isn't off) and its settings could be read.
 // With neither a heading nor a text of its own it is headed by the Store text's newsletter heading (2026-11-23 usability
-// test: a build that emptied the theme's words left a bare email box). tone muted: the page's muted band (a theme's
-// quiet band, which follows the merchant's colors) with the page's text and the main button, in place of the accent band.
+// test: a build that emptied the theme's words left a bare email box); with no button label the button says the Store
+// text's Subscribe (2026-12-24: it stood there without a name). tone muted: the page's muted band (a theme's quiet band,
+// which follows the merchant's colors) with the page's text and the main button, in place of the accent band.
 export default function EmailSignup({ t, heading, text, button_label, note, site, tone, ...colours }: Props) {
   const anchor = useId();
   if (!site || !newsletterOpen(site)) return null;
@@ -60,9 +61,9 @@ export default function EmailSignup({ t, heading, text, button_label, note, site
                   className="uk-input"
                   style={{ flex: '1 1 220px', minWidth: 0, minHeight: 50, padding: '0 22px', borderRadius: 'var(--uk-radius-pill)', borderColor: !muted && band?.background ? 'var(--uk-color-on-accent-muted)' : undefined }}
                 />
-                <button type="submit" className={muted ? 'uk-button uk-button--primary' : 'uk-button uk-button--inverse'} style={{ flex: 'none', minHeight: 50 }}>{button_label}</button>
+                <button type="submit" className={muted ? 'uk-button uk-button--primary' : 'uk-button uk-button--inverse'} style={{ flex: 'none', minHeight: 50 }}>{button_label || t('newsletter.subscribe')}</button>
               </form>
-              {note ? <p style={{ margin: '12px 0 0 22px', fontSize: 'var(--uk-text-xs)', color: muted ? 'var(--uk-color-text-muted)' : 'var(--uk-color-on-accent-muted)' }}>{note}</p> : null}
+              {note ? <p style={{ margin: '12px 0 0', marginInlineStart: 22, fontSize: 'var(--uk-text-xs)', color: muted ? 'var(--uk-color-text-muted)' : 'var(--uk-color-on-accent-muted)' }}>{note}</p> : null}
             </div>
           </div>
         </Container>

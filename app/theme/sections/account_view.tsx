@@ -36,7 +36,7 @@ export const schema = {
     { id: 'total_label', type: 'text', label: 'Total', retired: true },
     { id: 'shipping_address_label', type: 'text', label: 'Shipping address', retired: true },
     { id: 'tracking_label', type: 'text', label: 'Tracking', retired: true },
-    { id: 'period_end_label', type: 'text', label: 'A subscription\'s current period end', retired: true },
+    { id: 'period_end_label', type: 'text', label: 'A subscription’s current period end', retired: true },
     { id: 'default_label', type: 'text', label: 'The default address', retired: true },
     { id: 'add_address_label', type: 'text', label: 'Add an address', retired: true },
     { id: 'edit_label', type: 'text', label: 'Edit an address', retired: true },
@@ -87,7 +87,8 @@ export default function AccountView(p: Props) {
   const account = p.account && typeof p.account === 'object' ? p.account : null;
   if (!account) return Array.isArray(p.blocks) && p.blocks.length ? <div hidden>{p.blocks}</div> : null;
   const messages = {
-    invalid: t('account.message_invalid'), unavailable: t('account.message_unavailable'), rate_limited: t('errors.rate_limited'),
+    // (the account itself not read, or a change to it that didn't go through)
+    invalid: t('account.message_invalid'), unavailable: account.unavailable ? t('account.message_unavailable') : t('errors.try_again'), rate_limited: t('errors.rate_limited'),
     session_reset: t('account.message_session_reset'), not_found: t('account.message_not_found'), address_added: t('account.message_address_added'),
     address_updated: t('account.message_address_updated'), address_deleted: t('account.message_address_deleted'), address_default: t('account.message_address_default'),
     subscription_paused: t('account.message_subscription_paused'), subscription_resumed: t('account.message_subscription_resumed'),
@@ -98,6 +99,7 @@ export default function AccountView(p: Props) {
     empty: t('account.empty'), order: (number: string) => t('account.order', { number }), status: (s: string) => t(`order_status.${s}`),
     subtotal: t('cart.subtotal'), discount: t('cart.discount'), shipping: t('cart.shipping'), tax: t('cart.tax'), total: t('cart.total'),
     shipping_address: t('account.shipping_address'), tracking: t('account.tracking'), period_end: t('account.period_end'), buy_again: t('account.buy_again'),
+    request_return: t('account.request_return'),
     default_address: t('account.default_address'), make_default: t('account.make_default'), edit: t('common.edit'), save: t('common.save'), delete: t('common.delete'),
     delete_confirm: t('account.delete_confirm'), delete_yes: t('account.delete_yes'), add_address: t('account.add_address'),
     // (a label of white space only is none: the English name, as the publish review counts it)

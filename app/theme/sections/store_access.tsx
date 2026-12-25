@@ -55,7 +55,7 @@ export default function StoreAccess({ site, t, apply_href }: Props) {
               {mark ? (
                 <img
                   src={mark.src} alt={logo?.alt || name} width={mark.w} height={mark.h}
-                  style={{ display: 'block', width: width ? `min(${width}px, 100%)` : 'auto', height: 'auto', maxHeight: 44, objectFit: 'contain', objectPosition: 'left center' }}
+                  style={{ display: 'block', width: width ? `min(${width}px, 100%)` : 'auto', height: 'auto', maxHeight: 44, objectFit: 'contain', objectPosition: 'calc(50% - 50% * var(--uk-dir, 1)) center' }}
                 />
               ) : name}
             </a>
@@ -80,7 +80,7 @@ export default function StoreAccess({ site, t, apply_href }: Props) {
             {(phone && tel) || email ? (
               <p style={{ margin: '20px 0 0', fontSize: 13, color: 'var(--uk-color-text-muted)' }}>
                 {t('store_access.questions')}{' '}
-                {phone && tel ? <a href={to.tel} style={{ color: 'inherit', fontWeight: 600 }}>{phone}</a> : null}
+                {phone && tel ? <a href={to.tel} style={{ color: 'inherit', fontWeight: 600 }}><bdi>{phone}</bdi></a> : null}
                 {phone && tel && email ? ' · ' : null}
                 {email ? <a href={`mailto:${email}`} style={{ color: 'inherit', fontWeight: 600 }}>{email}</a> : null}
               </p>
