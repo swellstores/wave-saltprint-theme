@@ -20,7 +20,7 @@ export const schema = {
     { id: 'peek', type: 'select', label: 'Show the edge of the next product', options: ['on', 'off'], default: 'on' },
     { id: 'loop', type: 'select', label: 'Arrows go round from the last product to the first', options: ['no', 'yes'], default: 'no' },
     { id: 'autoplay', type: 'select', label: 'Autoplay', help: 'Seconds between moves. Shoppers can pause it.', options: ['off', '4', '5', '6', '8', '10'], default: 'off' },
-    { id: 'tone', type: 'select', label: 'Background', options: ['page', 'sand'], default: 'page' },
+    { id: 'tone', type: 'select', label: 'Background', help: 'Used when Background color is empty.', options: ['page', 'sand'], default: 'page' },
     { id: 'background_colour', type: 'color', label: 'Background color' },
     { id: 'text_colour', type: 'color', label: 'Text color' },
     { id: 'accent_colour', type: 'color', label: 'Accent color' },

@@ -44,7 +44,7 @@ function FormField({ field, value, error }: { field: AppActionField; value?: str
     );
   }
   const errorId = error ? `${id}-error` : undefined;
-  const note = error ? <span id={errorId} className="uk-field-hint" role="alert" style={{ color: 'var(--uk-color-sale)' }}>{error}</span> : null;
+  const note = error ? <span id={errorId} className="uk-field-hint" role="alert" style={{ color: 'var(--uk-color-sale-price, var(--uk-color-sale))' }}>{error}</span> : null;
   if (field.type === 'boolean') {
     return (
       <div className="uk-field-group">
@@ -103,10 +103,13 @@ export default function AppForm({ form, heading, intro, submit, success, return_
         <Container width="narrow" align={center ? 'center' : 'left'}>
           <div style={{ maxWidth: 560, margin: center ? '0 auto' : undefined }}>
             {title ? <Heading level={2} size="lg">{title}</Heading> : null}
-            {intro ? <div style={{ marginTop: 'var(--uk-space-3)', whiteSpace: 'pre-line' }}><Text tone="muted">{intro}</Text></div> : null}
+            {intro ? <div style={{ marginTop: 'var(--uk-space-3)' }}><Text tone="muted">{intro}</Text></div> : null}
             <div style={{ marginTop: title || intro ? 'var(--uk-space-6)' : undefined, textAlign: 'start' }}>
               {sent ? (
-                <p className="uk-notice" role="status">{success}</p>
+                <>
+                  <p className="uk-notice" role="status">{success}</p>
+                  {flash?.message ? <div style={{ marginTop: 'var(--uk-space-3)' }}><div data-site-notice-slot="form" /></div> : null}
+                </>
               ) : (
                 <AppAction app={form.app} action={form.action} returnTo={back} flash={flash}>
                   {({ values, errors }) => (

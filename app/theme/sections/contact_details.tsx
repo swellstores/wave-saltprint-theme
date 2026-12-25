@@ -44,7 +44,7 @@ function Detail({ icon, label, children }: { icon: 'mail' | 'phone' | 'pin' | 'c
       <span style={{ display: 'inline-grid', placeItems: 'center', flex: 'none', width: 40, height: 40, borderRadius: 'var(--uk-radius-pill)', background: 'var(--uk-color-accent-soft)', color: 'var(--uk-color-accent)' }}>
         <Icon name={icon} size={20} />
       </span>
-      <div style={{ display: 'grid', gap: 6, justifyItems: 'start', fontSize: 'var(--uk-text-sm)', lineHeight: 1.5 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', flex: 1, minWidth: 0, gap: 6, justifyItems: 'start', overflowWrap: 'anywhere', fontSize: 'var(--uk-text-sm)', lineHeight: 1.5 }}>
         {label ? <strong style={{ color: 'var(--uk-color-ink)' }}>{label}</strong> : null}
         {children}
       </div>
@@ -73,7 +73,7 @@ export default function ContactDetails({ t, eyebrow, heading, intro, email, phon
           <address style={{ display: 'grid', gap: 'var(--uk-space-5)', fontStyle: 'normal' }}>
             {contact.email ? (
               <Detail icon="mail" label={t('common.email')}>
-                <a className="uk-button uk-button--secondary" href={contact.email} style={{ textTransform: 'none' }}>{mail}</a>
+                <a className="uk-button uk-button--secondary" href={contact.email} style={{ maxWidth: '100%', whiteSpace: 'normal', overflowWrap: 'anywhere', textTransform: 'none' }}>{mail}</a>
               </Detail>
             ) : null}
             {contact.phone ? (

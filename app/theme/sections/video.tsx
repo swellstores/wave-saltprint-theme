@@ -38,8 +38,12 @@ type Props = {
 export default function VideoSection({ eyebrow, heading, text, videos = [], ratio = '16:9', width = 'wide', ...colours }: Props) {
   const shown = videos.filter((v) => v && typeof v.video === 'string' && v.video.trim());
   if (!shown.length && !heading && !text) return null;
-  // upright videos sit narrower, so a 9:16 clip never fills a desktop screen's height
-  const column = ratio === '9:16' || ratio === '4:5' ? 360 : shown.length > 1 ? 420 : 0;
+  // Upright videos sit narrower, so a 9:16 clip never fills a desktop screen's height: all in one row, each at most 360
+  // px wide, two to a row where they'd be under 200. The others: two to a row (four are two rows), three in one.
+  const n = shown.length;
+  const upright = ratio === '9:16' || ratio === '4:5';
+  const least = upright ? `max(200px, (100% - ${n - 1} * var(--uk-space-5)) / ${n} - 1px)` : `${n === 3 && width !== 'narrow' ? 300 : 420}px`;
+  const columns = n > 1 ? `repeat(auto-fit, minmax(min(100%, ${least}), 1fr))` : 'minmax(0, 1fr)';
   return (
     <section style={{ padding: 'var(--uk-section-md) 0', ...sectionColours(colours) }}>
       <Container width={width === 'narrow' ? 'narrow' : 'wide'}>
@@ -47,11 +51,11 @@ export default function VideoSection({ eyebrow, heading, text, videos = [], rati
           <div style={{ maxWidth: 720, marginBottom: shown.length ? 'var(--uk-space-6)' : 0 }}>
             {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
             {heading ? <Heading>{heading}</Heading> : null}
-            {text ? <div style={{ whiteSpace: 'pre-line' }}><Text tone="muted">{text}</Text></div> : null}
+            {text ? <Text tone="muted">{text}</Text> : null}
           </div>
         ) : null}
         {shown.length ? (
-          <div style={{ display: 'grid', gridTemplateColumns: column ? `repeat(auto-fit, minmax(min(100%, ${column}px), ${shown.length > 1 ? '1fr' : `${column}px`}))` : 'minmax(0, 1fr)', justifyContent: 'center', gap: 'var(--uk-space-5)' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: columns, gap: 'var(--uk-space-5)', maxWidth: upright ? `calc(${n} * 360px + ${n - 1} * var(--uk-space-5))` : undefined, marginInline: 'auto' }}>
             {shown.map((v, i) => (
               <Video key={i} video={v.video} title={v.title || heading || undefined} poster={v.poster} ratio={ratio} />
             ))}

@@ -10,7 +10,7 @@ export const schema = {
   label: 'Service booking',
   fields: [
     { id: 'eyebrow', type: 'text', label: 'Eyebrow' },
-    { id: 'heading', type: 'text', label: 'Heading', default: 'Book {service}' },
+    { id: 'heading', type: 'text', label: 'Heading', help: '{service} is the page’s title.', default: 'Book {service}' },
     { id: 'text', type: 'textarea', label: 'Text', default: 'Choose a time that suits you. New here? Tell us when you book and we will help you pick the right treatment.' },
     { id: 'button_label', type: 'text', label: 'Button label', default: 'Book now' },
     { id: 'button_href', type: 'url', label: 'Button link', default: '/pages/contact' },
@@ -28,7 +28,7 @@ type Props = {
 
 export default function ServiceBooking({ eyebrow, heading, text, button_label, button_href, phone = 'show', site, ...colours }: Props) {
   const service = site?.page.title?.trim() || '';
-  const fill = (s: string | undefined) => (s ?? '').replace(/\{service\}/g, service || 'an appointment').replace(/\s+/g, ' ').trim();
+  const fill = (s: string | undefined) => (s ?? '').replace(/\{service\}/g, service || 'an appointment').replace(/[^\S\n]+/g, ' ').trim();
   const title = fill(heading);
   const words = fill(text);
   const number = phone === 'hide' ? '' : site?.store.support_phone ?? '';
@@ -37,12 +37,12 @@ export default function ServiceBooking({ eyebrow, heading, text, button_label, b
   return (
     <section style={{ padding: 'var(--uk-section-sm) 0', background: 'var(--uk-color-muted-bg)', ...sectionColours(colours) }}>
       <Container>
-        <div style={{ display: 'grid', gap: 'var(--uk-space-4)', justifyItems: 'start', maxWidth: '62ch' }}>
+        <div style={{ maxWidth: '62ch' }}>
           {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
           {title ? <Heading>{title}</Heading> : null}
           {words ? <Text tone="muted">{words}</Text> : null}
           {contact.book || contact.phone ? (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--uk-space-3)', marginTop: 'var(--uk-space-2)' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--uk-space-3)', marginTop: 'var(--uk-space-5)' }}>
               {contact.book ? <a className="uk-button uk-button--primary" href={contact.book}>{button_label}</a> : null}
               {contact.phone ? <a className="uk-button uk-button--secondary" href={contact.phone}><bdi>{number}</bdi></a> : null}
             </div>

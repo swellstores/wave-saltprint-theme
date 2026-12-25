@@ -19,9 +19,9 @@ export const schema = {
     { id: 'button_link', type: 'url', label: 'Button link' },
     { id: 'button2_label', type: 'text', label: 'Second button label' },
     { id: 'button2_link', type: 'url', label: 'Second button link' },
-    { id: 'link', type: 'url', label: 'Link for the whole slide', help: 'Only without buttons. The image’s alt text names the link.' },
-    { id: 'align', type: 'select', label: 'Words', options: ['left', 'center', 'right'], default: 'left' },
-    { id: 'scrim', type: 'select', label: 'Shade over the image', options: ['medium', 'light', 'strong', 'none'], default: 'medium' },
+    { id: 'link', type: 'url', label: 'Link for the whole slide', help: 'Used when Button label and Second button label are empty. The image’s alt text names it.' },
+    { id: 'align', type: 'select', label: 'Text alignment', options: ['left', 'center', 'right'], default: 'left' },
+    { id: 'scrim', type: 'select', label: 'Shade over the image', help: 'Used when Image is set.', options: ['medium', 'light', 'strong', 'none'], default: 'medium' },
     { id: 'text_colour', type: 'color', label: 'Text color' },
     { id: 'background_colour', type: 'color', label: 'Background color', help: 'Used when the slide has no image.' },
   ],
@@ -46,7 +46,7 @@ export default function Slide(p: Props) {
   const words = p.heading || p.text || buttons;
   const justify = align === 'center' ? 'center' : align === 'right' ? 'flex-end' : 'flex-start';
   return (
-    <div style={{ position: 'relative', display: 'grid', alignItems: 'center', overflow: 'hidden', ...sectionColours(image ? { text_colour: light, accent_colour: light } : { background_colour: p.background_colour, text_colour: p.text_colour }) }}>
+    <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', alignItems: 'center', overflow: 'hidden', ...sectionColours(image ? { text_colour: light, accent_colour: light } : { background_colour: p.background_colour, text_colour: p.text_colour }) }}>
       <div className="uk-media" style={{ position: 'absolute', inset: 0, borderRadius: 0, background: p.background_colour && !image ? 'none' : undefined }}>
         {image ? <Image image={{ ...image, alt: image.alt ?? '' }} sizes="100vw" priority={first} /> : null}
       </div>
@@ -56,7 +56,7 @@ export default function Slide(p: Props) {
         <div className="uk-container uk-container--wide" style={{ position: 'relative', zIndex: 1, padding: 'var(--uk-space-8) max(var(--uk-gutter), var(--uk-carousel-inset, 0px))', textAlign: align === 'center' ? align : align === 'right' ? 'end' : 'start' }}>
           <div style={{ maxWidth: 640, marginInlineStart: align === 'left' ? undefined : 'auto', marginInlineEnd: align === 'right' ? undefined : 'auto' }}>
             {p.heading ? <Heading level={p.heading_tag === 'h1' ? 1 : 2} size="xl">{p.heading}</Heading> : null}
-            {p.text ? <div style={{ whiteSpace: 'pre-line' }}><Text size="lg">{p.text}</Text></div> : null}
+            {p.text ? <Text size="lg">{p.text}</Text> : null}
             {buttons ? (
               <div className="uk-cluster" style={{ marginTop: 'var(--uk-space-5)', justifyContent: justify }}>
                 {p.button_label ? <Button href={p.button_link}>{p.button_label}</Button> : null}

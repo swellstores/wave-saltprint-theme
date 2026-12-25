@@ -3,8 +3,8 @@ import type { AccountView as Account, SiteInfo, Translate } from 'ui-kit';
 import { AccountBody, AccountNav, accountHeading, Container, Heading, Notice } from 'ui-kit';
 
 // The signed-in shopper's account (/account and its pages), every part from their account: the overview (their name
-// and email), their orders a page at a time and one order (its lines, totals, shipping address, tracking codes and
-// "Buy again"),
+// and email), their orders a page at a time and one order (its lines, totals, what gift cards, credit and refunds took
+// off, shipping address, tracking codes and "Buy again"),
 // their addresses (plain forms to add, change, delete and choose the default) and their subscriptions (one with forms
 // to pause, resume or cancel it). The parts and their forms are ui-kit's (AccountNav, AccountBody and the pieces it
 // uses), so a fix to them reaches every theme; this section lays them out and gives them the store's words (Store
@@ -99,7 +99,8 @@ export default function AccountView(p: Props) {
     empty: t('account.empty'), order: (number: string) => t('account.order', { number }), status: (s: string) => t(`order_status.${s}`),
     subtotal: t('cart.subtotal'), discount: t('cart.discount'), shipping: t('cart.shipping'), tax: t('cart.tax'), total: t('cart.total'),
     shipping_address: t('account.shipping_address'), tracking: t('account.tracking'), period_end: t('account.period_end'), buy_again: t('account.buy_again'),
-    request_return: t('account.request_return'),
+    request_return: t('account.request_return'), gift_card: t('account.gift_card'), credit: t('account.credit'), refunded: t('account.refunded'), quantity: t('common.quantity'),
+    trial_then: (days: string, price: string) => t('product.trial_then', { days, price }),
     default_address: t('account.default_address'), make_default: t('account.make_default'), edit: t('common.edit'), save: t('common.save'), delete: t('common.delete'),
     delete_confirm: t('account.delete_confirm'), delete_yes: t('account.delete_yes'), add_address: t('account.add_address'),
     // (a label of white space only is none: the English name, as the publish review counts it)

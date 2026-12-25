@@ -10,7 +10,7 @@ export const schema = {
     { id: 'brand', type: 'select', label: 'Brand', options: ['name', 'logo'], default: 'name' },
     { id: 'show_payments', type: 'select', label: 'Payment icons', options: ['show', 'hide'], default: 'show' },
     { id: 'tagline', type: 'textarea', label: 'Tagline' },
-    { id: 'note', type: 'text', label: 'Second line' },
+    { id: 'note', type: 'text', label: 'Text after the copyright line' },
     { id: 'currency_label', type: 'text', label: 'Currency label', retired: true },
     { id: 'currency_button', type: 'text', label: 'Currency button label', retired: true },
     { id: 'payments_label', type: 'text', label: 'Payment methods label', retired: true },
@@ -129,7 +129,7 @@ export default function Footer({ t, menu, layout, brand, show_payments, show_ema
             ) : name ? (
               <a href="/" style={{ fontFamily: 'var(--uk-font-heading)', fontSize: 'var(--uk-heading-md)', fontWeight: 700, color: 'var(--uk-color-heading)', textDecoration: 'none' }}>{name}</a>
             ) : null}
-            {tagline ? <p style={{ maxWidth: 300, margin: 0, color: 'var(--uk-color-text-muted)' }}>{tagline}</p> : null}
+            {tagline ? <p style={{ maxWidth: 300, margin: 0, color: 'var(--uk-color-text-muted)', whiteSpace: 'pre-line' }}>{tagline}</p> : null}
             {contact.email || contact.phone ? (
               <address style={{ display: 'grid', gap: 8, fontStyle: 'normal' }}>
                 {contact.email ? (
@@ -172,7 +172,7 @@ export default function Footer({ t, menu, layout, brand, show_payments, show_ema
         ) : null}
         {name || note || credit || policies.length || links.length || payments.length ? (
           <div style={{ display: 'flex', flexWrap: 'wrap', flexDirection: centered ? 'column-reverse' : undefined, alignItems: 'center', justifyContent: centered ? 'center' : 'space-between', gap: '16px 24px', marginTop: 'var(--uk-space-8)', paddingTop: 'var(--uk-space-5)', borderTop: '1px solid var(--uk-color-line)', fontSize: 'var(--uk-text-xs)', color: 'var(--uk-color-text-subtle)' }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px 20px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: centered ? 'center' : undefined, gap: '6px 20px' }}>
               {name || note ? (
                 <p style={{ margin: 0 }}>
                   {name ? `© ${site?.year} ${name}` : null}
@@ -182,15 +182,15 @@ export default function Footer({ t, menu, layout, brand, show_payments, show_ema
               ) : null}
               {credit ? <a href="https://www.swell.is" style={{ color: 'inherit' }}>{credit}</a> : null}
               {policies.length ? (
-                <ul style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 16px', margin: 0, padding: 0, listStyle: 'none' }}>
+                <ul style={{ display: 'flex', flexWrap: 'wrap', justifyContent: centered ? 'center' : undefined, gap: '6px 16px', margin: 0, padding: 0, listStyle: 'none' }}>
                   {policies.map((p) => <li key={p.id}><a href={p.url} style={{ color: 'inherit' }}>{p.title}</a></li>)}
                 </ul>
               ) : null}
               <ConsentSettingsLink label={t('consent.settings_link')} />
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 20px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: centered ? 'center' : undefined, gap: '12px 20px' }}>
               {links.length ? (
-                <ul style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 2, margin: '0 -8px', padding: 0, listStyle: 'none' }}>
+                <ul style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: centered ? 'center' : undefined, gap: 2, margin: '0 -8px', padding: 0, listStyle: 'none' }}>
                   {links.map((l, i) => (
                     <li key={i}>
                       <a href={l.href} aria-label={l.name} style={{ display: 'inline-grid', placeItems: 'center', width: 36, height: 36, borderRadius: 'var(--uk-radius-pill)', color: 'var(--uk-color-ink)' }}>

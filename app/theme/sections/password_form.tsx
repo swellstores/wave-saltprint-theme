@@ -17,7 +17,8 @@ import { Container, Heading, Image, NewsletterFields, newsletterOpen, Notice, Pa
 //               column then), and where the page is no such column (the editor's canvas, a theme's own layout) the window
 //               less a band's height
 //   two rows    with the sign-up the page has two fields with a button each: they line up, side by side in a wide box and
-//               each button under its field in a narrow one, so a longer word on one of them never breaks the pair
+//               each button under its field in a narrow one. Each button holds the other's words too, unseen, so both are as
+//               wide as the longer and a longer word on one of them never breaks the pair
 export const schema = {
   label: 'Password form',
   fields: [
@@ -41,6 +42,8 @@ export const styles = `
 & .uk-password--own .uk-notice--error { color: var(--uk-color-ink); }
 & .uk-password-two { container-type: inline-size; --uk-password-field: 170px; --uk-password-button: 150px; }
 @container (max-width: 350px) { & .uk-password-two form { --uk-password-field: 100%; } }
+& .uk-password-two button { display: grid; gap: 0; align-content: center; justify-items: center; }
+& .uk-password-two button::after { content: attr(data-beside); height: 0; overflow: hidden; visibility: hidden; }
 & .uk-password-photo { position: absolute; inset: 0; border-radius: 0; }
 @media (min-width: 900px) {
   & .uk-password--beside { padding-inline-start: 50%; }
@@ -106,7 +109,7 @@ export default function PasswordFormSection({ t, site, heading, text, logo: show
             {title ? <Heading level={1} size="md">{title}</Heading> : null}
             {message ? <p style={{ margin: '12px 0 0', fontSize: 'var(--uk-text-md)', lineHeight: 1.6, color: 'var(--uk-color-text-muted)', whiteSpace: 'pre-line' }}>{message}</p> : null}
             <div style={{ marginTop: 28 }}>
-              <PasswordForm site={site} labels={{ password: t('password.label'), enter: t('password.enter'), wrong: t('password.wrong'), limit: t('password.limit') }} />
+              <PasswordForm site={site} labels={{ password: t('password.label'), enter: t('password.enter'), wrong: t('password.wrong'), limit: t('password.limit'), beside: signupShown ? t('newsletter.subscribe') : undefined }} />
             </div>
             {signupShown ? (
               <div id={anchor} style={{ marginTop: 32, paddingTop: 28, borderTop: '1px solid var(--uk-color-line)', textAlign: 'start' }}>
@@ -115,7 +118,7 @@ export default function PasswordFormSection({ t, site, heading, text, logo: show
                 <form method="post" action="/newsletter" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                   <NewsletterFields site={site} anchor={anchor} />
                   <input type="email" name="email" required autoComplete="email" aria-label={t('newsletter.email') || undefined} placeholder={t('newsletter.placeholder')} className="uk-input" style={{ flex: '999 1 var(--uk-password-field, 200px)', minWidth: 0 }} />
-                  <button type="submit" className="uk-button uk-button--secondary" style={{ flex: '1 0 auto', minWidth: 'var(--uk-password-button, 0px)' }}>{t('newsletter.subscribe')}</button>
+                  <button type="submit" className="uk-button uk-button--secondary" data-beside={t('password.enter') || undefined} style={{ flex: '1 0 auto', minWidth: 'var(--uk-password-button, 0px)' }}>{t('newsletter.subscribe')}</button>
                 </form>
               </div>
             ) : null}

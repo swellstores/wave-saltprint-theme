@@ -50,8 +50,11 @@ type Props = {
 function Line({ item, p, anchor, drawer }: { item: CartItem; p: Props; anchor: string; drawer: boolean }) {
   const { t } = p;
   const name = item.product.name;
-  const labels = { subscription: t('cart.subscription'), decrease: t('cart.decrease'), increase: t('cart.increase'), quantity: t('common.quantity'), update: t('cart.update'), remove: t('common.remove') };
-  const { details, plan } = cartLineText(item, labels);
+  const labels = {
+    subscription: t('cart.subscription'), trial_then: (days: string, price: string) => t('product.trial_then', { days, price }),
+    decrease: t('cart.decrease'), increase: t('cart.increase'), quantity: t('common.quantity'), update: t('cart.update'), remove: t('common.remove'),
+  };
+  const { details, plan } = cartLineText(item, labels, p.site?.locale);
   // the line's own product (its plans and quantity rules), when the cart's products list has it
   const product = p.products?.items?.find((x) => x.url === item.product.url);
   return (

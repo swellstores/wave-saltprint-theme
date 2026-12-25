@@ -25,7 +25,7 @@ export const schema = {
 type Props = { eyebrow?: string; heading?: string; intro?: string; link_label?: string; link_href?: string; items?: { question?: string; answer?: string }[]; background_colour?: string; text_colour?: string; accent_colour?: string; };
 
 // The merchant's own questions and answers. None is made up: a new section has none and shows nothing until the merchant
-// writes one.
+// writes one. A question without its answer, or an answer alone, is a plain line: nothing opens to an empty place.
 export default function Faq({ eyebrow, heading, intro, link_label, link_href, items = [], ...colours }: Props) {
   const shown = items.filter((item) => item && (item.question || item.answer));
   if (!shown.length) return null;
@@ -44,15 +44,17 @@ export default function Faq({ eyebrow, heading, intro, link_label, link_href, it
             ) : null}
           </div>
           <div style={{ borderTop: '1px solid var(--uk-color-line-strong)' }}>
-            {shown.map((item, i) => (
+            {shown.map((item, i) => (item.question && item.answer ? (
               <details key={i} className="uk-disclosure" open={i === 0} style={{ borderColor: 'var(--uk-color-line-strong)' }}>
                 <summary style={{ padding: '20px 0', fontSize: 'var(--uk-text-md)' }}>
                   {item.question}
                   <Icon name="chevron" size={20} />
                 </summary>
-                <p style={{ maxWidth: 620, margin: '0 0 22px', fontSize: 'var(--uk-text-md)' }}>{item.answer}</p>
+                <p style={{ maxWidth: 620, margin: '0 0 22px', fontSize: 'var(--uk-text-md)', whiteSpace: 'pre-line' }}>{item.answer}</p>
               </details>
-            ))}
+            ) : (
+              <p key={i} style={{ margin: 0, padding: '20px 0', borderBottom: '1px solid var(--uk-color-line-strong)', fontSize: 'var(--uk-text-md)', fontWeight: item.question ? 600 : undefined, color: item.question ? undefined : 'var(--uk-color-text-muted)', whiteSpace: 'pre-line' }}>{item.question || item.answer}</p>
+            )))}
           </div>
         </div>
       </Container>

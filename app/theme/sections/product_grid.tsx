@@ -16,7 +16,7 @@ export const schema = {
     { id: 'link_href', type: 'url', label: 'Link', default: '/products' },
     { id: 'columns', type: 'select', label: 'Columns', options: ['4', '3'], default: '4' },
     { id: 'card', type: 'select', label: 'Product cards', help: 'Badges shows sale and sold out. Swap shows the second photo on hover.', options: ['plain', 'badges', 'swap', 'both'], default: 'plain' },
-    { id: 'tone', type: 'select', label: 'Background', options: ['page', 'sand'], default: 'page' },
+    { id: 'tone', type: 'select', label: 'Background', help: 'Used when Background color is empty.', options: ['page', 'sand'], default: 'page' },
     { id: 'products', type: 'product_list', label: 'Store products', max: 24, filters: true, default: { from: 'all', sort: 'best_selling', limit: 4 } },
     { id: 'count_label', type: 'text', label: 'Product count ({count} is filled in; empty: no count)', retired: true },
     { id: 'count_one_label', type: 'text', label: 'Product count for one product', retired: true },
@@ -100,7 +100,7 @@ export default function ProductGrid(p: Props) {
       <Container>
         {head ? (
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', columnGap: 24, rowGap: 12, marginBottom: 'var(--uk-space-6)' }}>
-            <div>
+            <div style={{ minWidth: 0 }}>
               {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
               {heading ? <Heading>{heading}</Heading> : null}
             </div>

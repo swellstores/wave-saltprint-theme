@@ -5,7 +5,7 @@ import { Icon, RichText } from 'ui-kit';
 // text (bold, italic, links, lists, small headings and tables); text saved before it was rich reads as before: a blank
 // line starts a new paragraph, and two or more lines with | between their cells make a table (the first line its
 // heading). With "Store policies" shown, it lists links to the store's refund policy and terms, as the store has them
-// (never words of its own about shipping or returns). Nothing without a title.
+// (never words of its own about shipping or returns). Nothing without a title, or with nothing to open to.
 export const schema = {
   label: 'Collapsible row',
   icon: 'rows',
@@ -27,13 +27,15 @@ export default function CollapsibleRow({ t, site, title, text, policies, open }:
   const name = typeof title === 'string' ? title.trim() : '';
   if (!name) return null;
   const links = policies === 'show' ? (site?.store.policies ?? []).filter((p) => p.id === 'refund' || p.id === 'terms') : [];
+  const words = typeof text === 'string' && !!text.trim();
+  if (!words && !links.length) return null;
   return (
     <details className="uk-disclosure" open={open === 'open'}>
       <summary>
         {name}
         <Icon name="chevron" size={18} />
       </summary>
-      {typeof text === 'string' && text.trim() ? <RichText value={text} /> : null}
+      {words ? <RichText value={text} /> : null}
       {links.length ? (
         <div>
           {t('product.policies_intro') ? <p style={{ margin: '0 0 var(--uk-space-2)' }}>{t('product.policies_intro')}</p> : null}

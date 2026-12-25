@@ -11,7 +11,7 @@ export const schema = {
     { id: 'over_hero', type: 'select', label: 'Over the home page’s first section', help: 'For a full-width hero image.', options: ['no', 'yes'], default: 'no' },
     // the shopper's language and currency switcher, here too (the footer always has it); shown only to stores with two or
     // more languages or currencies
-    { id: 'localization', type: 'select', label: 'Language and currency switcher', options: ['hide', 'show'], default: 'hide' },
+    { id: 'localization', type: 'select', label: 'Language and currency switcher', help: 'Shown when the store has more than one language or currency.', options: ['hide', 'show'], default: 'hide' },
     // the cart icon: the cart page, or the cart drawer (ui-kit CartLink opens="drawer"; while the theme's cart setting
     // opens the drawer after an add, off the cart page; without the script, the cart page)
     { id: 'cart_link', type: 'select', label: 'Cart icon opens', options: ['page', 'drawer'], default: 'page' },

@@ -22,7 +22,7 @@ export const schema = {
     { id: 'image_position', type: 'select', label: 'Photo position', options: ['left', 'right'], default: 'left' },
     { id: 'gallery', type: 'select', label: 'Gallery', options: ['thumbnails below', 'thumbnails beside', 'stacked grid'], default: 'thumbnails below' },
     { id: 'aspect', type: 'select', label: 'Photo shape', options: ['natural', 'square', 'portrait'], default: 'square' },
-    { id: 'fit', type: 'select', label: 'Photo fit', help: 'Cover fills the shape. Contain shows the whole photo.', options: ['cover', 'contain'], default: 'cover' },
+    { id: 'fit', type: 'select', label: 'Photo fit', help: 'Cover fills the shape. Contain shows the whole photo. For the square and portrait shapes.', options: ['cover', 'contain'], default: 'cover' },
     { id: 'zoom', type: 'select', label: 'Photo zoom', options: ['off', 'on hover', 'on click'], default: 'off' },
     { id: 'sticky', type: 'select', label: 'Stays in view while scrolling', help: 'On wide screens.', options: ['photos', 'details', 'neither'], default: 'photos' },
     { id: 'split', type: 'select', label: 'Column widths', options: ['photos wider', 'photos much wider', 'even', 'details wider'], default: 'photos wider' },
@@ -163,7 +163,8 @@ const sizesOf = (share: number, less = 0, half = false) =>
 export default function ProductDetails(p: Props) {
   const { t } = p;
   const item = p.product && typeof p.product === 'object' ? p.product : null;
-  if (!item) return <>{p.blocks}</>;
+  // no product (none chosen, or a deleted one): the blocks that need none, laid out as the info column; none of them, nothing
+  if (!item) return <section className="uk-if-blocks uk-section uk-section--sm"><Container><div className="uk-product-info">{p.blocks}</div></Container></section>;
   const own = p.site?.page.kind === 'product' && item.url === p.site.page.path;
   const main = item.selected?.image ?? item.image;
   const photos = Array.isArray(item.images) ? item.images : [];

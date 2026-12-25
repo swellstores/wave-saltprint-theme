@@ -101,7 +101,7 @@ export default function CartSummary(p: Props) {
             <CartTotals cart={cart} labels={totals} />
             {apps}
             {t('cart.checkout') ? <a className="uk-button uk-button--primary uk-button--full" href={cart.checkout_url}>{t('cart.checkout')}</a> : null}
-            {p.note ? <p style={{ margin: 0, fontSize: 'var(--uk-text-xs)', color: 'var(--uk-color-text-subtle)', textAlign: 'center' }}>{p.note}</p> : null}
+            {p.note ? <p style={{ margin: 0, whiteSpace: 'pre-line', fontSize: 'var(--uk-text-xs)', color: 'var(--uk-color-text-subtle)', textAlign: 'center' }}>{p.note}</p> : null}
           </CartDrawerFoot>
         </Container>
         {hidden(blocks)}
@@ -121,7 +121,7 @@ export default function CartSummary(p: Props) {
             {p.show_note === 'show' ? <CartNote cart={cart} noticeId={noticeId} labels={{ note: t('cart.note'), save: t('cart.note_save'), hint: t('cart.note_hint') }} /> : null}
             {apps}
             {t('cart.checkout') ? <a className="uk-button uk-button--primary uk-button--full" href={cart.checkout_url}>{t('cart.checkout')}</a> : null}
-            {p.note ? <p style={{ margin: 0, fontSize: 'var(--uk-text-xs)', color: 'var(--uk-color-text-subtle)' }}>{p.note}</p> : null}
+            {p.note ? <p style={{ margin: 0, whiteSpace: 'pre-line', fontSize: 'var(--uk-text-xs)', color: 'var(--uk-color-text-subtle)' }}>{p.note}</p> : null}
           </div>
         </div>
       </Container>

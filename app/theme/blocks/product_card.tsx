@@ -302,7 +302,7 @@ export default function ProductCard({ title, price, compare_price, note, swatche
       <h3 style={{ margin: '14px 0 2px', fontSize: 'var(--uk-text-md)', fontWeight: 600, lineHeight: 1.35, color: 'var(--uk-color-ink)' }}>{title}</h3>
       <p style={{ margin: 0, fontSize: 'var(--uk-text-sm)', color: 'var(--uk-color-text-muted)' }}>
         {compare_price ? <s style={{ marginInlineEnd: 8, color: 'var(--uk-color-text-subtle)' }}>{compare_price}</s> : null}
-        <span style={{ color: compare_price ? 'var(--uk-color-sale)' : undefined, fontWeight: compare_price ? 600 : undefined }}>{price}</span>
+        <span style={{ color: compare_price ? 'var(--uk-color-sale-price, var(--uk-color-sale))' : undefined, fontWeight: compare_price ? 600 : undefined }}>{price}</span>
       </p>
       {swatches.length || note ? (
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginTop: 8 }}>
