@@ -595,12 +595,14 @@
       "by": "Author line on a blog post ({author} is filled in)",
       "tags": "Tag list name on a blog post (screen readers)",
       "empty": "Message when the blog has no posts",
-      "all": "Title of the page that lists every blog post"
+      "all": "Title of the page that lists every blog post",
+      "comments": "Heading over a blog post's comments"
     },
     "by": "By {author}",
     "tags": "Tags",
     "empty": "No posts yet.",
-    "all": "All posts"
+    "all": "All posts",
+    "comments": "Comments"
   },
   "not_found": {
     "$label": "Page not found",

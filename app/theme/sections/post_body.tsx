@@ -1,8 +1,8 @@
 import type { PostData, SiteInfo, Translate } from 'ui-kit';
-import { Breadcrumbs, Container, DateText, Heading, Image, RichText } from 'ui-kit';
+import { Breadcrumbs, Container, DateText, Heading, Image, PostComments, RichText } from 'ui-kit';
 
 // A blog post from the store (Content › Blogs in the dashboard): the trail (Home › its blog › it), its title, date,
-// author, image, text and tags, all from the post. On the post's own address it is the page's own (the page's heading,
+// author, image, text, tags and the comments it was moved here with, all from the post. On the post's own address it is the page's own (the page's heading,
 // h1); another post shown here has an h2. The image keeps its alt text only when it is not the post's title again.
 export const schema = {
   label: 'Post',
@@ -23,7 +23,7 @@ export default function PostBody({ t, post, site }: Props) {
   if (!item) return null;
   const own = site?.page.kind === 'post' && item.url === site.page.path;
   const blog = item.blog ? { name: item.blog.title, url: item.blog.url } : null;
-  const tags = Array.isArray(item.tags) ? item.tags.filter(Boolean) : [];
+  const tags = (Array.isArray(item.tags) ? item.tags.filter(Boolean) : []).map((name) => ({ name, url: item.tag_links?.find((x) => x.name === name)?.url }));
   return (
     <article style={{ padding: 'var(--uk-space-7) 0 var(--uk-section-sm)' }}>
       <Container width="narrow">
@@ -34,7 +34,7 @@ export default function PostBody({ t, post, site }: Props) {
         {item.published_at || (item.author && t('blog.by')) ? (
           <p style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 16px', margin: 'var(--uk-space-3) 0 0', fontSize: 'var(--uk-text-sm)', color: 'var(--uk-color-text-muted)' }}>
             {item.published_at ? <DateText iso={item.published_at} locale={site?.locale} /> : null}
-            {item.author && t('blog.by') ? <span>{t('blog.by', { author: item.author! })}</span> : null}
+            {item.author && t('blog.by') ? item.author_url ? <a href={item.author_url} style={{ color: 'inherit' }}>{t('blog.by', { author: item.author! })}</a> : <span>{t('blog.by', { author: item.author! })}</span> : null}
           </p>
         ) : null}
       </Container>
@@ -53,9 +53,10 @@ export default function PostBody({ t, post, site }: Props) {
         ) : null}
         {tags.length ? (
           <ul aria-label={t('blog.tags') || undefined} className="uk-cluster" style={{ gap: 8, margin: 'var(--uk-space-6) 0 0', padding: 0, listStyle: 'none' }}>
-            {tags.map((t, i) => <li key={i} className="uk-chip">{t}</li>)}
+            {tags.map((x) => <li key={x.name}>{x.url ? <a className="uk-chip" href={x.url}>{x.name}</a> : <span className="uk-chip">{x.name}</span>}</li>)}
           </ul>
         ) : null}
+        <PostComments post={item} locale={site?.locale} label={t('blog.comments')} />
       </Container>
     </article>
   );

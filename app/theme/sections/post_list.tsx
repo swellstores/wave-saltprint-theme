@@ -69,6 +69,7 @@ export default function PostList(p: Props) {
   return (
     <section id={anchor} style={{ padding: 'var(--uk-space-5) 0 var(--uk-section-sm)' }}>
       <Container>
+        {list?.only ? <div style={{ marginBottom: 'var(--uk-space-6)' }}><Heading size="md">{list.only}</Heading></div> : null}
         {p.heading ? <div style={{ marginBottom: 'var(--uk-space-6)' }}><Heading>{p.heading}</Heading></div> : null}
         {items.length ? (
           <ul className={p.columns === '2' ? 'uk-grid uk-grid--2' : 'uk-grid uk-grid--3'} style={{ rowGap: 'var(--uk-space-7)' }}>
