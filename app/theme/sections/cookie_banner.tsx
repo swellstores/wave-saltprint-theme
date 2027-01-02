@@ -7,7 +7,7 @@ import { ConsentBanner, consentLabels } from 'ui-kit';
 // when it shows stay Wave's: Accept all and Reject all always look alike, it never blocks the page, and nothing that needs
 // consent runs before an answer. The theme decides where it sits and how it looks: a bar across the window, a box in the
 // middle or a card in the corner, at the bottom or the top, in the theme's colors and fonts. The words are Store text
-// (consent). theme-core ships no cookie-banner.json: a theme that wants its own adds one with this section (or a section
+// (consent; while the site has nothing to sell, the ones that don't speak of a store). theme-core ships no cookie-banner.json: a theme that wants its own adds one with this section (or a section
 // of its own that renders <ConsentBanner> once, with section styles on the Platform UI names .uk-consent*).
 export const schema = {
   label: 'Cookie banner',
@@ -24,7 +24,7 @@ export default function CookieBanner({ site, t, layout, position }: Props) {
     <ConsentBanner
       layout={layout === 'box' || layout === 'corner' ? layout : 'bar'}
       position={position === 'top' ? 'top' : 'bottom'}
-      labels={consentLabels(t)}
+      labels={consentLabels(t, site)}
       site={site}
     />
   );

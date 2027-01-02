@@ -98,11 +98,16 @@ export default function CartItems(p: Props) {
     // (the cart itself not read, or a change to it that didn't go through)
     invalid: t('errors.try_again'), unavailable: cart.unavailable ? t('cart.unavailable') : t('errors.try_again'), rate_limited: t('errors.rate_limited'), session_reset: t('errors.session_reset'),
     checkout_unavailable: t('cart.checkout_unavailable'), item_unavailable: t('cart.item_unavailable'), quantity_unavailable: t('cart.quantity_unavailable'),
-    partial: t('cart.partial'),
+    partial: t('cart.partial'), plan_changed: t('cart.plan_changed'),
   };
   const items = Array.isArray(cart.items) ? cart.items : [];
   const anchor = useId();
   const drawer = p.site?.page.drawer === true;
+  // a site with nothing to sell but plans (site.shop false) has no products page to go on to: an empty cart leads home, in
+  // words that don't speak of shopping, unless the merchant wrote or translated the usual ones and not these
+  const shop = p.site?.shop !== false;
+  const [usual, home] = [t('cart.continue'), t('cart.continue_no_shop')];
+  const onward = shop || !home || (home === 'Back to the home page' && usual && usual !== 'Continue shopping') ? usual : home;
   return (
     // (an empty cart has no totals under it: the page's own space instead)
     <section id={anchor} className={drawer ? undefined : 'uk-cart-main'} data-cart-lines={items.length && !drawer ? '' : undefined} style={{ padding: drawer ? (items.length ? '0' : 'var(--uk-space-6) 0') : `var(--uk-space-6) 0 var(${items.length ? '--uk-space-4' : '--uk-section-sm'})` }}>
@@ -116,7 +121,7 @@ export default function CartItems(p: Props) {
         ) : cart.empty && !cart.unavailable ? (
           <div style={{ display: 'grid', gap: 'var(--uk-space-4)', justifyItems: drawer ? 'center' : 'start', textAlign: drawer ? 'center' : undefined }}>
             {t('cart.empty') ? <p style={{ margin: 0, fontSize: 'var(--uk-text-md)', color: 'var(--uk-color-text-muted)' }}>{t('cart.empty')}</p> : null}
-            {t('cart.continue') ? <a className="uk-button uk-button--primary" href={p.continue_href || '/products'}>{t('cart.continue')}</a> : null}
+            {onward ? <a className="uk-button uk-button--primary" href={shop ? p.continue_href || '/products' : '/'}>{onward}</a> : null}
           </div>
         ) : null}
       </Container>

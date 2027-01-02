@@ -78,6 +78,12 @@ function column(item: MenuItem, i: number) {
   );
 }
 
+// The menu of a site with nothing to sell yet (site.shop false) is often a few single links, which stood alone in wide
+// columns: they are one row beside the brand, ending where the lines end (on a phone, under it).
+// It also leaves out the refund policy, says the store's name once when it ends in it set large, and is as low as its few
+// lines make it.
+const oneRow = (site: SiteInfo | undefined, items: MenuItem[], blocks: ReactElement[]) => site?.shop === false && !blocks.length && items.length > 0 && items.every((i) => !i.items.length);
+
 // The store's name, contacts, policies and payment methods come from its settings, the columns from its footer menu
 // (the support email with show_email show, the phone with show_phone show; both hidden by default, 2026-11-23: a
 // store's support email can be its owner's sign-up address, and the contact page is where shoppers look for them)
@@ -88,7 +94,7 @@ function column(item: MenuItem, i: number) {
 // layout: columns (the brand beside the menu's columns), centered (everything in one centered column, the columns in a
 // centered row) or wordmark (columns, ending with the store's name set as large as the page's width allows). brand: the store's name, or the theme
 // settings' logo (the name without one). The bottom bar shows the store's payment methods as their brands' marks
-// (ui-kit PaymentIcons), never words; show_payments hide: none. It also credits Swell with a link to swell.is, in the
+// (ui-kit PaymentIcons), never words; show_payments hide, or a site with nothing to sell yet (site.shop false): none. It also credits Swell with a link to swell.is, in the
 // merchant's words (Store text footer.powered_by; blanked: no credit), unless the theme settings turn show_powered_by
 // off (a theme declares it as a toggle, default on; without it, shown). Its "Cookie settings" link (ui-kit
 // ConsentSettingsLink, Store text consent.settings_link) shows only while the storefront's cookie banner is on.
@@ -106,8 +112,9 @@ export default function Footer({ t, menu, layout, brand, show_payments, show_ema
     ? brandSocial.map((s) => ({ icon: s.network, name: NETWORKS[s.network] ?? s.network, href: safeUrl(s.url) }))
     : social.map((s) => ({ icon: s.icon ?? '', name: s.label || (s.icon ? NETWORKS[s.icon] : '') || '', href: safeUrl(s.href) }))
   ).filter((l) => l.href && l.name);
-  const policies = (store?.policies ?? []).map((p) => ({ id: p.id, title: p.title, url: safeUrl(p.url) })).filter((p) => p.url);
-  const payments = show_payments === 'hide' ? [] : paymentMarks(store?.payment_methods);
+  const few = site?.shop === false; // (oneRow's comment)
+  const policies = (store?.policies ?? []).filter((p) => !few || p.id !== 'refund').map((p) => ({ id: p.id, title: p.title, url: safeUrl(p.url) })).filter((p) => p.url);
+  const payments = show_payments === 'hide' || site?.shop === false ? [] : paymentMarks(store?.payment_methods);
   const credit = site?.theme_settings?.show_powered_by === false ? '' : t('footer.powered_by');
   const signup = newsletter === 'show' && newsletterOpen(site);
   // the shopper's language and currency switcher: a store with two or more languages or currencies
@@ -116,20 +123,22 @@ export default function Footer({ t, menu, layout, brand, show_payments, show_ema
   const shown = name || tagline || note || contact.email || contact.phone || currencies || items.length || blocks.length || signup || policies.length || links.length || payments.length;
   if (!shown) return null;
   const centered = layout === 'centered';
+  const row = !centered && oneRow(site, items, blocks);
+  const tall = !!(tagline || contact.email || contact.phone || currencies); // the brand's column is more than its name
   const logo = brand === 'logo' ? site?.brand.logo ?? null : null;
   return (
     <footer style={{ padding: 'var(--uk-section-sm) 0 var(--uk-space-6)', overflowWrap: 'anywhere', borderTop: '1px solid var(--uk-color-line)', background: 'var(--uk-color-bg)', textAlign: centered ? 'center' : undefined, ...sectionColours(colours) }}>
       <Container>
-        <div className={centered ? undefined : 'uk-split'} style={{ display: centered ? 'grid' : undefined, justifyItems: centered ? 'center' : undefined, gridTemplateColumns: centered ? undefined : 'minmax(0, 1.2fr) minmax(0, 2fr)', gap: 'var(--uk-space-7)', alignItems: 'start' }}>
+        <div className={centered ? undefined : 'uk-split'} style={{ display: centered ? 'grid' : undefined, justifyItems: centered ? 'center' : undefined, gridTemplateColumns: centered ? undefined : row ? 'minmax(0, auto) minmax(0, 1fr)' : 'minmax(0, 1.2fr) minmax(0, 2fr)', gap: few && centered ? 'var(--uk-space-5)' : 'var(--uk-space-7)', alignItems: row && !tall ? 'center' : 'start' }}>
           <div style={{ display: 'grid', gap: 'var(--uk-space-4)', justifyItems: centered ? 'center' : 'start' }}>
             {logo ? (
               <a href="/" aria-label={logo.alt || name || t('navigation.home') || undefined}>
                 <img src={logo.url} alt="" width={logo.width} height={logo.height} style={{ display: 'block', width: site?.brand.logo_width ?? 'auto', height: site?.brand.logo_width ? 'auto' : 48, maxWidth: 'min(240px, 100%)', objectFit: 'contain' }} />
               </a>
-            ) : name ? (
+            ) : name && !(few && layout === 'wordmark' && (tagline || contact.email || contact.phone)) ? (
               <a href="/" style={{ fontFamily: 'var(--uk-font-heading)', fontSize: 'var(--uk-heading-md)', fontWeight: 700, color: 'var(--uk-color-heading)', textDecoration: 'none' }}>{name}</a>
             ) : null}
-            {tagline ? <p style={{ maxWidth: 300, margin: 0, color: 'var(--uk-color-text-muted)', whiteSpace: 'pre-line' }}>{tagline}</p> : null}
+            {tagline ? <p style={{ maxWidth: few ? 400 : 300, textWrap: few ? 'balance' : undefined, margin: 0, color: 'var(--uk-color-text-muted)', whiteSpace: 'pre-line' }}>{tagline}</p> : null}
             {contact.email || contact.phone ? (
               <address style={{ display: 'grid', gap: 8, fontStyle: 'normal' }}>
                 {contact.email ? (
@@ -148,7 +157,13 @@ export default function Footer({ t, menu, layout, brand, show_payments, show_ema
             ) : null}
             <LocalizationMenu site={site} up labels={{ language: t('footer.language'), currency: t('footer.currency'), label: t('footer.localization') }} />
           </div>
-          {items.length || blocks.length ? (
+          {row ? (
+            <nav aria-label={menu?.name || undefined}>
+              <ul className="uk-footer-row" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px var(--uk-space-6)', margin: 0, padding: 0, listStyle: 'none' }}>
+                {items.map((item, i) => <li key={i}>{menuLink(item)}</li>)}
+              </ul>
+            </nav>
+          ) : items.length || blocks.length ? (
             <nav aria-label={menu?.name || undefined} style={{ display: centered ? 'flex' : 'grid', flexWrap: centered ? 'wrap' : undefined, justifyContent: centered ? 'center' : undefined, gridTemplateColumns: centered ? undefined : 'repeat(auto-fit, minmax(140px, 1fr))', gap: 'var(--uk-space-6)' }}>
               {items.map(column)}
               {blocks}
@@ -171,7 +186,7 @@ export default function Footer({ t, menu, layout, brand, show_payments, show_ema
           </div>
         ) : null}
         {name || note || credit || policies.length || links.length || payments.length ? (
-          <div style={{ display: 'flex', flexWrap: 'wrap', flexDirection: centered ? 'column-reverse' : undefined, alignItems: 'center', justifyContent: centered ? 'center' : 'space-between', gap: '16px 24px', marginTop: 'var(--uk-space-8)', paddingTop: 'var(--uk-space-5)', borderTop: '1px solid var(--uk-color-line)', fontSize: 'var(--uk-text-xs)', color: 'var(--uk-color-text-subtle)' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', flexDirection: centered ? 'column-reverse' : undefined, alignItems: 'center', justifyContent: centered ? 'center' : 'space-between', gap: '16px 24px', marginTop: few && !signup ? 'var(--uk-space-7)' : 'var(--uk-space-8)', paddingTop: 'var(--uk-space-5)', borderTop: '1px solid var(--uk-color-line)', fontSize: 'var(--uk-text-xs)', color: 'var(--uk-color-text-subtle)' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: centered ? 'center' : undefined, gap: '6px 20px' }}>
               {name || note ? (
                 <p style={{ margin: 0 }}>

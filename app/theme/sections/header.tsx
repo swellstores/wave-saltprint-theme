@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import { CartLink, Container, Icon, LocalizationMenu, NavMenu, Notice, PageLoadBar, sectionColours } from 'ui-kit';
+import { CartLink, Container, Icon, LocalizationMenu, NavMenu, Notice, PageLoadBar, safeUrl, sectionColours } from 'ui-kit';
 import type { MenuData, SiteInfo, Translate } from 'ui-kit';
 
 export const schema = {
@@ -18,6 +18,9 @@ export const schema = {
     // the bar while the next page loads: Wave's (standard), or the header's own hairline at the window's top (line: ui-kit
     // PageLoadBar, in the progress tokens or the accent; theme-owned-ui.md Phase 6a)
     { id: 'load_bar', type: 'select', label: 'Page-load bar', options: ['standard', 'line'], default: 'standard' },
+    // a button at the end of the row, for what the site is for ("Get a demo", "Book a visit"); shown once it has both
+    { id: 'button_label', type: 'text', label: 'Button label' },
+    { id: 'button_href', type: 'url', label: 'Button link' },
     { id: 'menu_label', type: 'text', label: 'Menu button label', retired: true },
     { id: 'search_label', type: 'text', label: 'Search label', retired: true },
     { id: 'account_label', type: 'text', label: 'Account label', retired: true },
@@ -35,7 +38,7 @@ export const schema = {
 
 type Props = {
   t: Translate;
-  menu?: MenuData | null; layout?: string; over_hero?: string; localization?: string; cart_link?: string; load_bar?: string; background_colour?: string; text_colour?: string; accent_colour?: string;  site?: SiteInfo; blocks: ReactElement[];
+  menu?: MenuData | null; layout?: string; over_hero?: string; localization?: string; cart_link?: string; load_bar?: string; button_label?: string; button_href?: string; background_colour?: string; text_colour?: string; accent_colour?: string;  site?: SiteInfo; blocks: ReactElement[];
 };
 
 // A text's width at 16 px, generously: 16 px a CJK or other full-width character, 20 an emoji, 10.5 a capital, 8 any
@@ -64,20 +67,25 @@ const textWidth = (s: string) =>
 // The cart's count beside its label once the cart has a line (ui-kit .uk-cart-link [data-site-slot]: at least 20 px and
 // its gap; 2026-11-23 usability test: at 1568 px the count pushed the store's name onto two lines and the last link onto a
 // second row), counted whether or not it shows, so adding to the cart never changes the row. The language and currency
-// switcher is counted where it shows.
+// switcher is counted where it shows, and so is the button (button: its width, 0 without one).
+// shop false (site.shop: the site has nothing to sell yet): no search and no cart, so neither is counted, and the links have
+// as much to spare as beside no box.
 const COUNT = 30;
-function foldOf(menu: MenuData | null | undefined, links: number, logo: number, account: boolean, cart: string, switcher: number, layout?: string): { fold: string; box: number; nav: number } {
+const BUTTON_MAX = 260; // the button's widest: a longer label takes two lines
+const buttonWidth = (label: string) => (label ? Math.min(BUTTON_MAX, textWidth(label) * 0.95 + 36) + 12 : 0); // its padding, and the space before it
+function foldOf(menu: MenuData | null | undefined, links: number, logo: number, account: boolean, cart: string, switcher: number, layout?: string, shop = true, button = 0): { fold: string; box: number; nav: number } {
   const items = (menu?.items ?? []).filter((i) => i && typeof i.name === 'string');
   const n = items.length + links;
   if (!n) return { fold: '', box: 240, nav: 0 };
   const nav = Math.ceil(items.reduce((w, i) => w + textWidth(i.name) + (i.items?.length ? 22 : 0), 0) + links * 100 + 32 * (n - 1));
-  const icons = 40 + (account ? 40 : 0) + 64 + textWidth(cart) * 0.95 + 12 + COUNT + switcher; // search button, account, cart, gaps, the cart's count
+  const icons = (shop ? 40 : 0) + (account ? 40 : 0) + (shop ? 64 + textWidth(cart) * 0.95 : 0) + 12 + (shop ? COUNT : 0) + switcher + button; // search button, account, cart, gaps, the cart's count, the button
   const centered = layout === 'centered';
   const split = layout === 'split';
-  const beside = centered ? 0 : split ? 2 * Math.max(logo, icons) : logo + icons;
+  // split's links stand in the window's middle; beside a button they may stand off it, rather than fold on a wide screen
+  const beside = centered ? 0 : split && !button ? 2 * Math.max(logo, icons) : logo + icons;
   const md = 901 - 96 - (centered ? 0 : 54) - beside - nav; // what the links leave of the row at 901 px, the box not counted
   const lg = Math.floor(1200 - 96 - (centered ? 0 : split ? 64 : 88) - beside - nav); // and from 1200 px
-  const least = centered || split ? 80 : 120;
+  const least = centered || split || !shop ? 80 : 120;
   const spare = 80 - 16 * (n - 1);
   if (md >= least) return { fold: '', box: 240, nav };
   if (md >= spare) return { fold: 'hdr-tight-md', box: 240, nav };
@@ -127,6 +135,7 @@ export const styles = `
 &:has(.header-over) { position: relative; }
 &:has(.uk-header-sticky) [id="main-content"] { scroll-margin-top: 999999px; }
 @media (min-width: 901px) { & { --hdr-logo-shrink: 0; } & .uk-menu-list > li > .uk-nav-link { white-space: nowrap; } }
+& .hdr-over-action { --uk-color-accent-text: var(--uk-color-ink); }
 & .hdr-split { grid-template-columns: auto minmax(0, 1fr) auto; }
 & .hdr-split > .hdr-nav { justify-content: center; }
 & .hdr-bar > a { justify-self: start; }
@@ -143,7 +152,7 @@ export const styles = `
 @media (min-width: 1200px) { & .hdr-tight-lg form > span { display: none; } & .hdr-tight-lg > :last-child { flex-shrink: 0; } & .hdr-tight-lg > .uk-menu-panel { flex: 0 1 auto; min-width: 0; } & .hdr-tight-lg > .uk-menu-panel::after { content: ""; display: block; width: var(--hdr-links); } & .hdr-tight-lg .uk-menu-list { justify-content: space-between; column-gap: 16px; } }
 `;
 
-export default function Header({ t, menu, site, blocks, layout, over_hero, localization, cart_link, load_bar, ...colours }: Props) {
+export default function Header({ t, menu, site, blocks, layout, over_hero, localization, cart_link, load_bar, button_label, button_href, ...colours }: Props) {
   const name = site?.store.name ?? '';
   const logo = site?.brand.logo ?? null;
   const width = site?.brand.logo_width ?? null;
@@ -154,7 +163,13 @@ export default function Header({ t, menu, site, blocks, layout, over_hero, local
     w: logo.width && logo.height ? (width ?? Math.round((40 * logo.width) / logo.height)) : undefined,
     h: logo.width && logo.height ? (width ? Math.round((width * logo.height) / logo.width) : 40) : undefined,
   } : null;
-  const account = site?.store.accounts !== 'disabled';
+  // the site has nothing to sell yet: no search box or button, and no cart (contracts.ts SiteInfo.shop); nor an account
+  // link, as an account has nothing in it there, but on a site whose customers sign in to see it (Store access), on one
+  // that sells plans, where customers manage theirs (site.plans), and for a customer who is signed in
+  const shop = site?.shop !== false;
+  const account = site?.store.accounts !== 'disabled' && (shop || site?.plans === true || !!site?.store_access || site?.shopper?.signed_in === true);
+  const label = typeof button_label === 'string' ? button_label.trim() : '';
+  const action = { label, url: label ? safeUrl(button_href) : undefined };
   // the logo link's width as foldOf counts it: the logo's (its size, else its set width, else 240 px) or the store's
   // name, from 96 to 240 px; a logo's link is never wider (TD21 final check: one of unknown size would otherwise take
   // its image's natural width, past its set width)
@@ -163,14 +178,14 @@ export default function Header({ t, menu, site, blocks, layout, over_hero, local
   const languages = site?.languages ?? [];
   const currencies = site?.store.currencies ?? [];
   const switches = localization === 'show' && (languages.length > 1 || currencies.length > 1);
-  const { fold, box, nav } = foldOf(menu, blocks.length, room, account, t('cart.title'), switches ? 80 + (languages.length > 1 ? textWidth((languages.find((l) => l.current)?.label ?? '').replace(/\s*\(.*\)$/, '')) : 0) + (currencies.length > 1 ? 72 : 0) : 0, layout);
+  const { fold, box, nav } = foldOf(menu, blocks.length, room, account, t('cart.title'), switches ? 80 + (languages.length > 1 ? textWidth((languages.find((l) => l.current)?.label ?? '').replace(/\s*\(.*\)$/, '')) : 0) + (currencies.length > 1 ? 72 : 0) : 0, layout, shop, action.url ? buttonWidth(label) : 0);
   const links = fold.includes('hdr-tight') ? `${nav}px` : undefined;
   const notice = site?.notice;
   const failed = !!t('errors.try_again') && (notice?.code === 'invalid' || notice?.code === 'unavailable');
   const over = over_hero === 'yes' && site?.page.kind === 'home';
   const sticky = !over && site?.theme_settings?.sticky_header !== false;
   const logoLink = mark || name ? (
-    <a href="/" style={{ flex: '0 1 auto', minWidth: 'min(96px, 30vw)', maxWidth: mark ? room : `min(${MAX_NAME_WIDTH}px, 100%)`, overflow: 'hidden', textOverflow: mark ? 'ellipsis' : undefined, whiteSpace: mark ? 'nowrap' : undefined, display: mark ? undefined : '-webkit-box', WebkitBoxOrient: mark ? undefined : 'vertical', WebkitLineClamp: mark ? undefined : 2, lineHeight: mark ? undefined : 1.2, textWrap: mark ? undefined : 'balance', overflowWrap: mark ? undefined : 'anywhere', fontFamily: 'var(--uk-font-heading)', fontSize: 'clamp(21px, 5.4vw, 26px)', fontWeight: 700, letterSpacing: '.01em', color: 'var(--uk-color-heading)', textDecoration: 'none' }}>
+    <a href="/" style={{ flex: '0 1 auto', minWidth: 'min(96px, 30vw)', textAlign: layout === 'centered' ? 'center' : undefined, maxWidth: mark ? room : `min(${MAX_NAME_WIDTH}px, 100%)`, overflow: 'hidden', textOverflow: mark ? 'ellipsis' : undefined, whiteSpace: mark ? 'nowrap' : undefined, display: mark ? undefined : '-webkit-box', WebkitBoxOrient: mark ? undefined : 'vertical', WebkitLineClamp: mark ? undefined : 2, lineHeight: mark ? undefined : 1.2, textWrap: mark ? undefined : 'balance', overflowWrap: mark ? undefined : 'anywhere', fontFamily: 'var(--uk-font-heading)', fontSize: 'clamp(21px, 5.4vw, 26px)', fontWeight: 700, letterSpacing: '.01em', color: 'var(--uk-color-heading)', textDecoration: 'none' }}>
       {mark ? (
         <img src={mark.src} alt={mark.alt} width={mark.w} height={mark.h} style={{ display: 'block', width: mark.w ?? 'auto', height: mark.w || width ? 'auto' : 40, maxWidth: !mark.w && width ? `min(${width}px, 100%)` : '100%', maxHeight: 'min(64px, 12vw)', aspectRatio: mark.w ? `${mark.w} / ${mark.h}` : undefined, objectFit: 'contain', objectPosition: 'calc(50% - 50% * var(--uk-dir, 1)) center', margin: layout === 'centered' ? '0 auto' : undefined }} />
       ) : name}
@@ -189,6 +204,20 @@ export default function Header({ t, menu, site, blocks, layout, over_hero, local
       <Icon name="user" size={20} />
     </a>
   ) : null;
+  // the button, last in the row: beside a cart from 901 px wide only, where there is room for both (under that it ends the
+  // menu: inMenu); without one on phones too, narrow enough there to leave the store's name its room (two lines of each).
+  // Over the first section an outlined or text button takes the header's own text color, as the page's accent may not read
+  // there; its underline (a text button's) stands close to the words, where the label's two lines don't cut it off
+  // On a phone the label stays on one line when a short store name leaves it the room (beside the menu button and the account
+  // link, 102 and 44 px with the gaps; the name's own place is never under 96); otherwise it gets what is left beside a name on two lines
+  const beside = Math.ceil((mark ? room : Math.max(textWidth(name) * 1.35, 96)) + 102 + (account ? 44 : 0));
+  const button = action.url ? (
+    <a href={action.url} className={`uk-button uk-button--primary${shop ? ' uk-hide-sm' : ''}${over && !colours.accent_colour ? ' hdr-over-action' : ''}`} style={{ textUnderlineOffset: '2px', flex: 'none', width: 'max-content', maxWidth: `min(${BUTTON_MAX}px, max(46vw - 68px, 100vw - ${beside}px))`, minHeight: 40, marginInlineStart: 'clamp(0px, 2vw - 4px, 8px)', padding: '6px clamp(10px, 3.4vw - 2px, 18px)', lineHeight: 1.2, textAlign: 'center', whiteSpace: 'normal' }}>
+      <span style={{ display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2, overflow: 'hidden', overflowWrap: 'anywhere', textWrap: 'balance' }}>{action.label}</span>
+    </a>
+  ) : null;
+  const inMenu = button && shop ? [<li key="action" className="uk-only-sm"><a href={action.url} className="uk-button uk-button--primary uk-button--full">{action.label}</a></li>] : [];
+  const extra = [...blocks.map((b) => <li key={b.key}>{b}</li>), ...inMenu];
   const after = (
     <>
       <span id="main-content" tabIndex={-1} />
@@ -216,18 +245,19 @@ export default function Header({ t, menu, site, blocks, layout, over_hero, local
             <div className={[centered ? 'hdr-centered' : nav ? 'hdr-bar' : '', split ? 'hdr-split' : '', unfolds].filter(Boolean).join(' ') || undefined} style={{ display: 'grid', gridTemplateColumns: split ? undefined : centered ? 'minmax(max-content, 1fr) auto minmax(max-content, 1fr)' : 'auto minmax(0, 1fr) auto', gridTemplateRows: centered ? 'minmax(76px, auto)' : undefined, alignItems: 'center', gap: centered ? '0 clamp(8px, 3vw, 32px)' : 'clamp(8px, 3vw, 32px)', minHeight: 76 }}>
               {centered ? (
                 <div className="hdr-start">
-                  <div className={fold ? `${fold} hdr-nav` : 'hdr-nav'} style={{ display: nav ? 'flex' : 'none', alignItems: 'center', '--hdr-links': links }}>
-                    <NavMenu menu={menu} label={t('navigation.menu')}>{blocks.map((b) => <li key={b.key}>{b}</li>)}</NavMenu>
+                  <div className={fold ? `${fold} hdr-nav` : 'hdr-nav'} style={{ display: nav || inMenu.length ? 'flex' : 'none', alignItems: 'center', '--hdr-links': links }}>
+                    <NavMenu menu={menu} label={t('navigation.menu')}>{extra}</NavMenu>
                   </div>
-                  <form action="/search" role="search" aria-label={t('search.search') || 'Search'} style={{ display: 'flex', alignItems: 'center' }}>{searchButton}</form>
+                  {shop ? <form action="/search" role="search" aria-label={t('search.search') || 'Search'} style={{ display: 'flex', alignItems: 'center' }}>{searchButton}</form> : null}
                 </div>
               ) : logoLink}
-              {centered ? logoLink : <div className={fold ? `${fold} hdr-nav` : 'hdr-nav'} style={{ display: 'flex', alignItems: 'center', minWidth: 0, '--hdr-links': links }}><NavMenu menu={menu} label={t('navigation.menu')}>{blocks.map((b) => <li key={b.key}>{b}</li>)}</NavMenu></div>}
+              {centered ? logoLink : <div className={fold ? `${fold} hdr-nav` : 'hdr-nav'} style={{ display: 'flex', alignItems: 'center', minWidth: 0, '--hdr-links': links }}><NavMenu menu={menu} label={t('navigation.menu')}>{extra}</NavMenu></div>}
               <div className={centered ? 'hdr-end' : undefined} style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4 }}>
-                {centered ? null : <form action="/search" role="search" aria-label={t('search.search') || 'Search'} style={{ display: 'flex', alignItems: 'center' }}>{searchButton}</form>}
+                {centered || !shop ? null : <form action="/search" role="search" aria-label={t('search.search') || 'Search'} style={{ display: 'flex', alignItems: 'center' }}>{searchButton}</form>}
                 {switcher}
                 {accountLink}
-                <CartLink label={t('cart.title')} opens={cart_link === 'drawer' ? 'drawer' : undefined} />
+                {shop ? <CartLink label={t('cart.title')} opens={cart_link === 'drawer' ? 'drawer' : undefined} /> : null}
+                {button}
               </div>
             </div>
           </Container>
@@ -249,23 +279,24 @@ export default function Header({ t, menu, site, blocks, layout, over_hero, local
                 ) : name}
               </a>
             ) : null}
-            <NavMenu menu={menu} label={t('navigation.menu')}>{blocks.map((b) => <li key={b.key}>{b}</li>)}</NavMenu>
+            <NavMenu menu={menu} label={t('navigation.menu')}>{extra}</NavMenu>
             <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginInlineStart: 'auto' }}>
-              <form action="/search" role="search" aria-label={t('search.search') || 'Search'} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+              {shop ? <form action="/search" role="search" aria-label={t('search.search') || 'Search'} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                 <span className="uk-hide-sm" style={{ flex: `0 1 clamp(120px, 14vw, ${box}px)`, minWidth: 72 }}>
                   <input className="uk-input" type="search" name="q" aria-label={t('search.search') || 'Search'} placeholder={t('search.search')} data-site-suggest="" style={{ width: '100%', minHeight: 40, padding: '0 16px', borderRadius: 'var(--uk-radius-pill)' }} />
                 </span>
                 <button type="submit" aria-label={t('search.search') || 'Search'} style={{ display: 'inline-grid', placeItems: 'center', width: 'clamp(32px, 10vw, 40px)', height: 40, padding: 0, border: 0, borderRadius: 'var(--uk-radius-pill)', background: 'transparent', color: 'var(--uk-color-ink)', cursor: 'pointer' }}>
                   <Icon name="search" size={20} />
                 </button>
-              </form>
+              </form> : null}
               {switcher}
               {account ? (
                 <a href="/account" aria-label={t('account.title') || 'Account'} style={{ display: 'inline-grid', placeItems: 'center', width: 'clamp(32px, 10vw, 40px)', height: 40, borderRadius: 'var(--uk-radius-pill)', color: 'var(--uk-color-ink)' }}>
                   <Icon name="user" size={20} />
                 </a>
               ) : null}
-              <CartLink label={t('cart.title')} opens={cart_link === 'drawer' ? 'drawer' : undefined} />
+              {shop ? <CartLink label={t('cart.title')} opens={cart_link === 'drawer' ? 'drawer' : undefined} /> : null}
+              {button}
             </div>
           </div>
         </Container>

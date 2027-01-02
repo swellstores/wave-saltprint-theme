@@ -1,0 +1,28 @@
+{
+  "title": "Pricing page",
+  "sections": [
+    {
+      "id": "content",
+      "type": "page_content",
+      "props": {
+        "page": "current",
+        "width": "wide"
+      }
+    },
+    {
+      "id": "plans",
+      "type": "pricing_plans",
+      "props": {
+        "heading": "",
+        "intro": "",
+        "note": "",
+        "align": "left"
+      },
+      "blocks": [
+        { "id": "plan-1", "type": "pricing_plan", "props": {} },
+        { "id": "plan-2", "type": "pricing_plan", "props": {} },
+        { "id": "plan-3", "type": "pricing_plan", "props": {} }
+      ]
+    }
+  ]
+}

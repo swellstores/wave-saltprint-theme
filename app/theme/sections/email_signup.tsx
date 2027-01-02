@@ -24,6 +24,11 @@ type Props = {
   heading?: string; text?: string; button_label?: string; note?: string; tone?: string; background_colour?: string; text_colour?: string; site?: SiteInfo;
 };
 
+// The words a theme's templates come with, which nobody wrote for this site: on a content page (About, Contact) of a site
+// with nothing to sell yet (site.shop false), a sign-up with no others isn't shown.
+const STOCK = ['', 'Stay in touch', 'Sign up to get emails from us.', 'Unsubscribe at any time.'];
+const ownWords = (...words: (string | undefined)[]) => words.some((w) => !STOCK.includes((w ?? '').trim()));
+
 // The store's email sign-up: a plain form that adds the shopper to the store's customers with email marketing on
 // (POST /newsletter, with a field bots fill and people never see), and returns to this page at this section (its id,
 // from useId, which the platform prefixes with the section's id), where the outcome shows in the store's words.
@@ -35,6 +40,7 @@ type Props = {
 export default function EmailSignup({ t, heading, text, button_label, note, site, tone, ...colours }: Props) {
   const anchor = useId();
   if (!site || !newsletterOpen(site)) return null;
+  if (site.shop === false && site.page.kind === 'page' && !ownWords(heading, text, note)) return null;
   const muted = tone === 'muted' && !colours.background_colour;
   const band = sectionColours(colours, muted ? 'page' : 'accent');
   const title = heading || (text ? '' : t('newsletter.heading'));

@@ -11,6 +11,7 @@
       "title": "Cart link in the header, and the cart page heading",
       "empty": "Message in an empty cart",
       "continue": "Continue shopping button in an empty cart",
+      "continue_no_shop": "The same button while the site has no products",
       "update": "Button that saves a typed cart quantity",
       "decrease": "“−” quantity button in the cart (screen readers)",
       "increase": "“+” quantity button in the cart (screen readers)",
@@ -24,6 +25,7 @@
       "limit_max": "Under a cart item whose typed quantity is over the most one item can have ({count} is filled in)",
       "limit_stock": "Under a cart item with more in the cart than in stock ({count} is filled in)",
       "partial": "Error when only some cart changes saved",
+      "plan_changed": "Message when a plan costs something else than its pricing card showed",
       "summary_title": "Heading above the cart totals (blank: none)",
       "coupon": "Coupon code field in the cart",
       "coupon_line": "Applied coupon in the cart ({code} is filled in)",
@@ -52,6 +54,7 @@
     "title": "Cart",
     "empty": "Your cart is empty.",
     "continue": "Continue shopping",
+    "continue_no_shop": "Back to the home page",
     "update": "Update",
     "decrease": "Decrease quantity",
     "increase": "Increase quantity",
@@ -65,6 +68,7 @@
     "limit_max": "Up to {count}",
     "limit_stock": "Only {count} left",
     "partial": "Some changes couldn't be saved.",
+    "plan_changed": "This plan's price or terms aren't the ones you saw. Please check them before you check out.",
     "summary_title": "",
     "coupon": "Coupon code",
     "coupon_line": "Coupon {code}",
@@ -532,7 +536,9 @@
       "remove": "Remove button for a cart item or a coupon",
       "apply": "Apply button for coupons, filters and sorting",
       "email": "Email field on sign in, sign-up and password reset",
-      "close": "Close button on the store’s pop-ups"
+      "close": "Close button on the store’s pop-ups",
+      "choose": "What a list of choices in a form starts with",
+      "new_tab": "Link under an open booking calendar that opens it in its own tab"
     },
     "edit": "Edit",
     "save": "Save",
@@ -542,7 +548,9 @@
     "remove": "Remove",
     "apply": "Apply",
     "email": "Email",
-    "close": "Close"
+    "close": "Close",
+    "choose": "Choose",
+    "new_tab": "Open in a new tab"
   },
   "navigation": {
     "$label": "Navigation",
@@ -609,11 +617,15 @@
     "$notes": {
       "title": "Page not found heading",
       "text": "Text on the page not found page",
-      "back": "Back to the store button on the page not found page"
+      "text_no_search": "Text on the page not found page while the site has no products: the page has no search then",
+      "back": "Back to the store button on the page not found page",
+      "back_no_shop": "The same button while the site has no products"
     },
     "title": "Page not found",
     "text": "The page you were looking for isn't here. Try a search, or go back to the store.",
-    "back": "Back to the store"
+    "text_no_search": "The page you were looking for isn't here.",
+    "back": "Back to the store",
+    "back_no_shop": "Back to the home page"
   },
   "footer": {
     "$label": "Footer",
@@ -716,7 +728,12 @@
       "save": "Button that saves the cookie settings",
       "close": "Close button of the cookie settings (screen readers)",
       "saved": "Read out after the shopper’s cookie choice is saved (screen readers)",
-      "settings_link": "Footer link that opens the cookie settings"
+      "settings_link": "Footer link that opens the cookie settings",
+      "text_no_shop": "Words in the cookie banner while the site has no products",
+      "customize_text_no_shop": "Words under the cookie settings heading while the site has no products",
+      "essential_text_no_shop": "What essential cookies do while the site has no products",
+      "analytics_text_no_shop": "What analytics cookies do while the site has no products",
+      "preferences_text_no_shop": "What preference cookies do while the site has no products"
     },
     "title": "We value your privacy",
     "text": "We use cookies and similar tools to run this store, and with your consent to measure visits, personalize what you see and support our marketing. You can change your choice at any time.",
@@ -738,7 +755,12 @@
     "save": "Save choices",
     "close": "Close",
     "saved": "Your cookie choices are saved.",
-    "settings_link": "Cookie settings"
+    "settings_link": "Cookie settings",
+    "text_no_shop": "We use cookies and similar tools to run this site, and with your consent to measure visits, personalize what you see and support our marketing. You can change your choice at any time.",
+    "customize_text_no_shop": "Choose which cookies we may use. Essential ones keep the site working and are always on.",
+    "essential_text_no_shop": "Needed for forms, sign-in and security.",
+    "analytics_text_no_shop": "Helps us understand how the site is used, so we can improve it.",
+    "preferences_text_no_shop": "Remembers your choices, such as your language."
   },
   "store_access": {
     "$label": "Store access",
@@ -787,6 +809,39 @@
     "signup_heading": "Be the first to know when we open",
     "owner": "Store owner?",
     "log_in": "Log in"
+  },
+  "pricing": {
+    "$label": "Pricing plans",
+    "$notes": {
+      "title": "Heading of pricing plans that have none of their own (screen readers)",
+      "billing": "What the choice between monthly and yearly prices is (screen readers)",
+      "monthly": "Shows the monthly prices of the plans",
+      "yearly": "Shows the yearly prices of the plans",
+      "day": "A plan’s price when it bills every day ({price} is filled in)",
+      "week": "A plan’s price when it bills every week ({price} is filled in)",
+      "month": "A plan’s price when it bills every month, and what a yearly plan comes to by the month ({price} is filled in)",
+      "year": "A plan’s price when it bills every year ({price} is filled in)",
+      "every": "A plan’s price when it bills at another pace ({price} and {period} are filled in, e.g. “3 months”)",
+      "each_month_save": "Under a yearly price: what it comes to by the month, and what it saves against paying monthly ({price} and {percent} are filled in)",
+      "or_year": "Under a monthly price: what a year of the same plan costs ({price} is filled in)",
+      "choose": "A plan’s button ({name} is filled in)",
+      "trial": "The button of a plan that starts with free days",
+      "customer": "Link under the plans to a signed-in customer’s account"
+    },
+    "title": "Plans",
+    "billing": "Billing",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "day": "{price} a day",
+    "week": "{price} a week",
+    "month": "{price} a month",
+    "year": "{price} a year",
+    "every": "{price} every {period}",
+    "each_month_save": "{price} a month, save {percent}%",
+    "or_year": "or {price} a year",
+    "choose": "Choose {name}",
+    "trial": "Start free trial",
+    "customer": "Already a customer? See your plan in your account"
   },
   "artwork": {
     "$label": "Artworks",

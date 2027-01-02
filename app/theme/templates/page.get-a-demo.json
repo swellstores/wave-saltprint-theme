@@ -1,0 +1,34 @@
+{
+  "title": "Get a demo page",
+  "sections": [
+    {
+      "id": "form",
+      "type": "page_form",
+      "props": {
+        "page": "current",
+        "points": [],
+        "form_heading": "",
+        "form_name": "Get a demo",
+        "fields": [
+          { "label": "Work email", "type": "email", "needed": "yes" },
+          { "label": "Company", "type": "company", "needed": "yes" },
+          { "label": "Team size", "type": "choices", "choices": "1–10\n11–50\n51–200\n201–1,000\nMore than 1,000", "needed": "yes" }
+        ],
+        "news": "hide",
+        "submit": "Get a demo",
+        "success": "Thanks. We'll email you to set up your demo."
+      }
+    },
+    {
+      "id": "scheduler",
+      "type": "scheduler",
+      "props": {
+        "heading": "Or pick a time now",
+        "text": "",
+        "link": "",
+        "button_label": "Open the calendar",
+        "width": "wide"
+      }
+    }
+  ]
+}

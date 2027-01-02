@@ -38,10 +38,12 @@ const NETWORKS: Record<string, string> = { instagram: 'Instagram', facebook: 'Fa
 
 const lines = (text: string | undefined) => String(text ?? '').split('\n').map((t) => t.trim()).filter(Boolean);
 
-function Detail({ icon, label, children }: { icon: 'mail' | 'phone' | 'pin' | 'clock' | 'chat'; label?: string; children?: ReactNode }) {
+// plain: on a site with nothing to sell yet (site.shop false) the accent is its button's alone: the icons are in the text's
+// color, and an address or a number is a link, no second button.
+function Detail({ icon, label, plain, children }: { icon: 'mail' | 'phone' | 'pin' | 'clock' | 'chat'; label?: string; plain?: boolean; children?: ReactNode }) {
   return (
     <div style={{ display: 'flex', gap: 14 }}>
-      <span style={{ display: 'inline-grid', placeItems: 'center', flex: 'none', width: 40, height: 40, borderRadius: 'var(--uk-radius-pill)', background: 'var(--uk-color-accent-soft)', color: 'var(--uk-color-accent)' }}>
+      <span style={{ display: 'inline-grid', placeItems: 'center', flex: 'none', width: 40, height: 40, borderRadius: 'var(--uk-radius-pill)', background: plain ? 'var(--uk-color-muted-bg)' : 'var(--uk-color-accent-soft)', color: plain ? 'var(--uk-color-heading)' : 'var(--uk-color-accent)' }}>
         <Icon name={icon} size={20} />
       </span>
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', flex: 1, minWidth: 0, gap: 6, justifyItems: 'start', overflowWrap: 'anywhere', fontSize: 'var(--uk-text-sm)', lineHeight: 1.5 }}>
@@ -54,6 +56,7 @@ function Detail({ icon, label, children }: { icon: 'mail' | 'phone' | 'pin' | 'c
 
 export default function ContactDetails({ t, eyebrow, heading, intro, email, phone, address, hours, site, ...colours }: Props) {
   const store = site?.store;
+  const plain = site?.shop === false;
   const mail = email?.trim() || store?.support_email || '';
   const call = phone?.trim() || store?.support_phone || '';
   const contact = { email: mail ? safeUrl(`mailto:${mail}`) : undefined, phone: telHref(call) };
@@ -64,7 +67,7 @@ export default function ContactDetails({ t, eyebrow, heading, intro, email, phon
   return (
     <section style={{ padding: 'var(--uk-section-sm) 0', ...sectionColours(colours) }}>
       <Container>
-        <div className="uk-split" style={{ gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.2fr)', gap: 'var(--uk-space-8)', alignItems: 'start' }}>
+        <div className="uk-split" style={{ gridTemplateColumns: `minmax(0, 1fr) minmax(0, ${plain ? 1 : 1.2}fr)`, gap: 'var(--uk-space-8)', alignItems: 'start' }}>
           <div>
             {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
             {heading ? <Heading>{heading}</Heading> : null}
@@ -72,19 +75,19 @@ export default function ContactDetails({ t, eyebrow, heading, intro, email, phon
           </div>
           <address style={{ display: 'grid', gap: 'var(--uk-space-5)', fontStyle: 'normal' }}>
             {contact.email ? (
-              <Detail icon="mail" label={t('common.email')}>
-                <a className="uk-button uk-button--secondary" href={contact.email} style={{ maxWidth: '100%', whiteSpace: 'normal', overflowWrap: 'anywhere', textTransform: 'none' }}>{mail}</a>
+              <Detail plain={plain} icon="mail" label={t('common.email')}>
+                {plain ? <a href={contact.email} style={{ color: 'var(--uk-color-ink)', fontSize: 'var(--uk-text-md)', textUnderlineOffset: 3 }}>{mail}</a> : <a className="uk-button uk-button--secondary" href={contact.email} style={{ maxWidth: '100%', whiteSpace: 'normal', overflowWrap: 'anywhere', textTransform: 'none' }}>{mail}</a>}
               </Detail>
             ) : null}
             {contact.phone ? (
-              <Detail icon="phone" label={t('common.phone')}>
-                <a className="uk-button uk-button--secondary" href={contact.phone}><bdi>{call}</bdi></a>
+              <Detail plain={plain} icon="phone" label={t('common.phone')}>
+                {plain ? <a href={contact.phone} style={{ color: 'var(--uk-color-ink)', fontSize: 'var(--uk-text-md)', textUnderlineOffset: 3 }}><bdi>{call}</bdi></a> : <a className="uk-button uk-button--secondary" href={contact.phone}><bdi>{call}</bdi></a>}
               </Detail>
             ) : null}
-            {place.length ? <Detail icon="pin" label={t('contact.address')}>{place.map((t, i) => <span key={i} style={{ color: 'var(--uk-color-text-muted)' }}>{t}</span>)}</Detail> : null}
-            {open.length ? <Detail icon="clock" label={t('contact.hours')}>{open.map((t, i) => <span key={i} style={{ color: 'var(--uk-color-text-muted)' }}>{t}</span>)}</Detail> : null}
+            {place.length ? <Detail plain={plain} icon="pin" label={t('contact.address')}>{place.map((t, i) => <span key={i} style={{ color: 'var(--uk-color-text-muted)' }}>{t}</span>)}</Detail> : null}
+            {open.length ? <Detail plain={plain} icon="clock" label={t('contact.hours')}>{open.map((t, i) => <span key={i} style={{ color: 'var(--uk-color-text-muted)' }}>{t}</span>)}</Detail> : null}
             {social.length ? (
-              <Detail icon="chat" label={t('contact.follow_us')}>
+              <Detail plain={plain} icon="chat" label={t('contact.follow_us')}>
                 <ul style={{ display: 'flex', flexWrap: 'wrap', gap: 2, margin: 0, padding: 0, listStyle: 'none' }}>
                   {social.map((s, i) => (
                     <li key={i}>
